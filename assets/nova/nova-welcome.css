@@ -1,0 +1,122 @@
+/* NOVA Welcome Wave v001 (placeholder art). Uses the site theme variables from styles.css. Safe to delete. */
+.nova-welcome {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  font-family: var(--f-body, system-ui, sans-serif);
+}
+.nova-welcome[hidden] { display: none; }
+.nova-welcome--away { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, visibility 0s .2s; }
+
+.nova-welcome__btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 12px;
+  line-height: 0;
+}
+.nova-welcome__btn:focus-visible { outline: 3px solid var(--accent, #39f4a1); outline-offset: 4px; }
+
+.nova-welcome__img {
+  width: 84px;
+  height: auto;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5));
+  transform-origin: 50% 100%;
+}
+@media (min-width: 700px) { .nova-welcome__img { width: 112px; } }
+
+.nova-welcome--wave .nova-welcome__img { animation: nova-hello 2.2s ease-out 1; }
+.nova-welcome--wave .nova-welcome__bubble { animation: nova-bubble-in .35s ease-out .6s both; }
+
+.nova-welcome__bubble {
+  position: relative;
+  max-width: 220px;
+  box-sizing: border-box;
+  background: #fff;
+  color: var(--ink, #08151c);
+  border-radius: 16px;
+  padding: 10px 48px 10px 14px;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+}
+.nova-welcome__bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  right: 40px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+.nova-welcome__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+.nova-welcome__close:focus-visible { outline: 3px solid #0b1f27; outline-offset: -6px; }
+
+.nova-welcome__menu {
+  width: 200px;
+  box-sizing: border-box;
+  background: var(--surface, #102630);
+  color: var(--text, #f1f8fa);
+  border: 1px solid var(--line, #25404b);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+.nova-welcome__menu strong { font-family: var(--f-display, inherit); font-size: 15px; }
+.nova-welcome__menu[hidden],
+.nova-welcome__bubble[hidden] { display: none; }
+.nova-welcome__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  background: var(--accent, #39f4a1);
+  color: var(--ink, #08151c);
+  font-weight: 700;
+  border-radius: 10px;
+  text-decoration: none;
+}
+.nova-welcome__link:hover { filter: brightness(1.08); }
+.nova-welcome__link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+@keyframes nova-hello {
+  0%   { transform: translateY(28px) rotate(0); opacity: 0; }
+  18%  { transform: translateY(0) rotate(0); opacity: 1; }
+  32%  { transform: rotate(-8deg); }
+  46%  { transform: rotate(7deg); }
+  60%  { transform: rotate(-7deg); }
+  74%  { transform: rotate(5deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes nova-bubble-in {
+  0%   { opacity: 0; transform: translateY(8px) scale(.96); }
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nova-welcome--wave .nova-welcome__img,
+  .nova-welcome--wave .nova-welcome__bubble { animation: none; }
+}
