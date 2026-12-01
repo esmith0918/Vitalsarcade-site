@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assets/nova/nova-welcome.css">
 <link rel="stylesheet" href="assets/nova/nova-lab.css">
+<link rel="stylesheet" href="assets/vote/vote.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -227,6 +228,40 @@
   </div>
 </section>
 
+<section class="vote" id="vote" aria-labelledby="vote-title" data-tally-id="" hidden>
+  <div class="wrap vote-grid">
+    <div class="vote-copy">
+      <p class="eyebrow eyebrow-green">You pick</p>
+      <h2 id="vote-title">Which game should we finish next?</h2>
+      <p class="lead-sm">Vote for the game you most want to play, and tell us what a full version would be worth to you. It takes about 30 seconds.</p>
+      <ul class="vote-points">
+        <li>No account needed. Your vote is anonymous.</li>
+        <li>Email is optional, only if you want launch news.</li>
+        <li>One vote per person, please.</li>
+      </ul>
+    </div>
+    <div class="vote-panel">
+      <div class="vote-start" id="voteStart">
+        <p class="vote-label">On the ballot</p>
+        <ul class="vote-options">
+          <li>pH Rush</li>
+          <li>Ion Squad</li>
+          <li>Rhythm of the Heart</li>
+          <li>Shift Change</li>
+          <li>Something else</li>
+        </ul>
+        <button class="btn btn-ink btn-block" id="voteOpen" type="button">Cast your vote</button>
+        <p class="vote-fine">The vote form is run by Tally and loads only when you tap the button. We collect your game pick and price answer, and your email only if you choose to add it. <a href="privacy.html#vote">How we use it</a></p>
+      </div>
+      <div class="vote-form" id="voteForm" hidden></div>
+      <div class="vote-done" id="voteDone" role="status" hidden>
+        <p class="vote-done-title">Thanks, your vote is in.</p>
+        <p id="voteDoneText">We use the results to decide which game to finish next.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="vr" id="vr" aria-labelledby="vr-title">
   <div class="wrap vr-grid">
     <div>
@@ -326,5 +361,6 @@
 <script src="assets/nova/nova-cases.js" defer></script>
 <script src="assets/nova/nova-lab.js" defer></script>
 <script src="assets/nova/nova-welcome.js" defer></script>
+<script src="assets/vote/vote.js" defer></script>
 </body>
 </html>
