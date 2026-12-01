@@ -4,9 +4,22 @@
   var GAMES_URL = "index.html#games";
   var IMG_URL = "assets/nova/nova-welcome.webp";
   var KEY = "nova-bubble-dismissed";
+  var LAB_KEY = "nova-lab-invite-dismissed-on"; /* local calendar date, so the invitation returns the next day */
+  var LAB = !!(window.NovaLab && window.NovaLab.available());
 
-  function read() { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
-  function write() { try { sessionStorage.setItem(KEY, "1"); } catch (e) {} }
+  function today() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function read() {
+    if (LAB) { try { return localStorage.getItem(LAB_KEY) === today(); } catch (e) { return false; } }
+    try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+  }
+  function write() {
+    if (LAB) { try { localStorage.setItem(LAB_KEY, today()); } catch (e) {} return; }
+    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+  }
 
   function el(tag, cls, attrs) {
     var n = document.createElement(tag);
@@ -23,10 +36,25 @@
     var title = el("strong"); title.textContent = "NOVA";
     var link = el("a", "nova-welcome__link", { href: GAMES_URL });
     link.textContent = "Explore Games";
-    menu.appendChild(title); menu.appendChild(link);
+    menu.appendChild(title);
+    if (LAB) {
+      var menuCase = el("button", "nova-welcome__open", { type: "button" });
+      menuCase.textContent = "Open today's case";
+      menuCase.addEventListener("click", function () { setMenu(false); window.NovaLab.open(btn); });
+      menu.appendChild(menuCase);
+    }
+    menu.appendChild(link);
 
     var bubble = el("div", "nova-welcome__bubble");
-    bubble.appendChild(document.createTextNode("Hey! I'm NOVA. Ready to play?"));
+    if (LAB) {
+      bubble.appendChild(document.createTextNode("New mystery today! Can you crack the case?"));
+      var openCase = el("button", "nova-welcome__open", { type: "button" });
+      openCase.textContent = "Open case";
+      openCase.addEventListener("click", function () { window.NovaLab.open(openCase); });
+      bubble.appendChild(openCase);
+    } else {
+      bubble.appendChild(document.createTextNode("Hey! I'm NOVA. Ready to play?"));
+    }
     var close = el("button", "nova-welcome__close", { type: "button", "aria-label": "Dismiss message" });
     close.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#08151c" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>';
     bubble.appendChild(close);
