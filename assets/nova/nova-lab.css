@@ -1,0 +1,215 @@
+/* NOVA's Mystery Lab v001. Uses the site theme variables from styles.css. Safe to delete. */
+html.nova-lab-open { overflow: hidden; }
+
+.nova-lab {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 13, 18, .78);
+  font-family: var(--f-body, system-ui, sans-serif);
+}
+.nova-lab[hidden] { display: none; }
+
+.nova-lab__panel {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: min(88vh, 860px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface, #102630);
+  color: var(--text, #F1F8FA);
+  border: 1px solid var(--line, #25404B);
+  border-radius: var(--r-lg, 18px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .55);
+  outline: none;
+  animation: nova-lab-in .25s ease-out;
+}
+.nova-lab__body { padding: 16px 24px 20px; display: flex; flex-direction: column; gap: 14px; }
+
+.nova-lab__bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 8px 4px;
+  background: var(--surface, #102630);
+  border-bottom: 1px solid var(--line, #25404B);
+}
+.nova-lab__close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--elevated, #183540);
+  color: var(--text, #F1F8FA);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nova-lab__close:focus-visible,
+.nova-lab__panel button:focus-visible,
+.nova-lab__panel a:focus-visible { outline: 3px solid var(--secondary, #55C9F4); outline-offset: 2px; }
+
+.nova-lab__draft {
+  border: 1px solid var(--highlight, #FFD166);
+  border-radius: var(--r-md, 14px);
+  padding: 10px 12px;
+  color: var(--highlight, #FFD166);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nova-lab__picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.nova-lab__pick {
+  min-width: 48px;
+  min-height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--highlight, #FFD166);
+  background: transparent;
+  color: var(--highlight, #FFD166);
+  font: 600 13px var(--f-mono, monospace);
+  cursor: pointer;
+}
+.nova-lab__pick[aria-pressed="true"] { background: var(--highlight, #FFD166); color: var(--ink, #08151C); }
+
+.nova-lab__head { display: flex; align-items: center; gap: 14px; }
+.nova-lab__nova { width: 64px; height: auto; flex: none; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .45)); transform-origin: 50% 100%; }
+.nova-lab__nova.is-hop { animation: nova-lab-hop .7s ease-out 1; }
+.nova-lab__kicker { font: 600 12px var(--f-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--accent, #39F4A1); }
+.nova-lab__title { font-size: 24px; margin-top: 4px; }
+.nova-lab__subject { font-size: 13px; color: var(--muted, #A9C1CA); margin-top: 2px; }
+
+.nova-lab__scenario { font-size: 16px; line-height: 1.55; color: var(--soft, #C9D8DE); }
+.nova-lab__labs {
+  font: 500 14px/1.5 var(--f-mono, monospace);
+  background: var(--bg, #08151C);
+  border: 1px solid var(--line, #25404B);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.nova-lab__question { font-weight: 700; font-size: 17px; }
+
+.nova-lab__choices { display: flex; flex-direction: column; gap: 8px; }
+.nova-lab__choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 12px;
+  text-align: left;
+  border: 2px solid var(--line, #25404B);
+  border-radius: 12px;
+  background: var(--elevated, #183540);
+  color: var(--text, #F1F8FA);
+  font: 600 15px/1.35 var(--f-body, system-ui, sans-serif);
+  cursor: pointer;
+}
+.nova-lab__choice:hover:not([disabled]) { border-color: var(--secondary, #55C9F4); }
+.nova-lab__choice[disabled] { cursor: default; }
+.nova-lab__letter {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg, #08151C);
+  font: 600 13px var(--f-mono, monospace);
+}
+.nova-lab__text { flex: 1; }
+.nova-lab__mark { flex: none; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.nova-lab__choice.is-wrong { border-color: var(--alert, #FF6978); opacity: .85; }
+.nova-lab__choice.is-wrong .nova-lab__mark { color: var(--alert, #FF6978); }
+.nova-lab__choice.is-correct { border-color: var(--accent, #39F4A1); background: rgba(57, 244, 161, .12); }
+.nova-lab__choice.is-correct .nova-lab__mark { color: var(--accent, #39F4A1); }
+.nova-lab__choice:disabled:not(.is-wrong):not(.is-correct) { opacity: .55; }
+
+.nova-lab__cluebtn {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--highlight, #FFD166);
+  background: transparent;
+  color: var(--highlight, #FFD166);
+  font: 600 14px var(--f-body, system-ui, sans-serif);
+  cursor: pointer;
+}
+.nova-lab__clue { color: var(--highlight, #FFD166); font-size: 15px; border-left: 3px solid var(--highlight, #FFD166); padding-left: 10px; }
+
+.nova-lab__result { border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; border: 1px solid; }
+.nova-lab__result--wrong { border-color: var(--alert, #FF6978); background: rgba(255, 105, 120, .08); }
+.nova-lab__result--correct { border-color: var(--accent, #39F4A1); background: rgba(57, 244, 161, .08); }
+.nova-lab__verdict { font-weight: 700; font-size: 16px; }
+.nova-lab__result--wrong .nova-lab__verdict { color: var(--alert, #FF6978); }
+.nova-lab__result--correct .nova-lab__verdict { color: var(--accent, #39F4A1); }
+.nova-lab__explain { font-size: 15px; line-height: 1.55; color: var(--soft, #C9D8DE); }
+.nova-lab__tomorrow { font-size: 14px; color: var(--muted, #A9C1CA); }
+.nova-lab__games {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: var(--accent, #39F4A1);
+  color: var(--ink, #08151C);
+  font-weight: 700;
+  text-decoration: none;
+}
+.nova-lab__foot { font-size: 12px; color: var(--muted, #A9C1CA); border-top: 1px solid var(--line, #25404B); padding-top: 10px; }
+.nova-lab__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Invitation pieces added to NOVA's bubble and menu (styles for nova-welcome.js) */
+.nova-welcome__open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ink, #08151C);
+  color: #fff;
+  font: 700 14px var(--f-body, system-ui, sans-serif);
+  cursor: pointer;
+}
+.nova-welcome__open:focus-visible { outline: 3px solid var(--secondary, #55C9F4); outline-offset: 2px; }
+.nova-welcome__menu .nova-welcome__open {
+  margin-top: 0;
+  min-height: 44px;
+  background: transparent;
+  color: var(--text, #F1F8FA);
+  border: 1px solid var(--accent, #39F4A1);
+}
+
+/* Phone: full-height sheet */
+@media (max-width: 600px) {
+  .nova-lab { padding: 0; align-items: stretch; }
+  .nova-lab__panel { width: 100%; max-height: none; height: 100%; border-radius: 0; border: 0; }
+  .nova-lab__body { padding: 14px 16px max(24px, env(safe-area-inset-bottom)); }
+  .nova-lab__title { font-size: 21px; }
+  .nova-lab__nova { width: 52px; }
+}
+
+@keyframes nova-lab-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes nova-lab-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(0) scale(1.08, .9); }
+  50% { transform: translateY(-18px) scale(.95, 1.06); }
+  80% { transform: translateY(0) scale(1.04, .96); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nova-lab__panel, .nova-lab__nova.is-hop { animation: none; }
+}
