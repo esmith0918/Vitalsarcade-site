@@ -1,0 +1,71 @@
+/* NOVA Welcome Wave v001 (placeholder art). No dependencies. */
+(function () {
+  "use strict";
+  var GAMES_URL = "index.html#games";
+  var IMG_URL = "assets/nova/nova-welcome.webp";
+  var KEY = "nova-bubble-dismissed";
+
+  function read() { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+  function write() { try { sessionStorage.setItem(KEY, "1"); } catch (e) {} }
+
+  function el(tag, cls, attrs) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+
+  function init() {
+    var root = el("div", "nova-welcome nova-welcome--wave");
+
+    var menu = el("div", "nova-welcome__menu", { role: "dialog", "aria-label": "NOVA menu", id: "nova-menu" });
+    menu.hidden = true;
+    var title = el("strong"); title.textContent = "NOVA";
+    var link = el("a", "nova-welcome__link", { href: GAMES_URL });
+    link.textContent = "Explore Games";
+    menu.appendChild(title); menu.appendChild(link);
+
+    var bubble = el("div", "nova-welcome__bubble");
+    bubble.appendChild(document.createTextNode("Hey! I'm NOVA. Ready to play?"));
+    var close = el("button", "nova-welcome__close", { type: "button", "aria-label": "Dismiss message" });
+    close.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#08151c" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>';
+    bubble.appendChild(close);
+    if (read()) bubble.hidden = true;
+
+    var btn = el("button", "nova-welcome__btn", {
+      type: "button", "aria-label": "NOVA, open menu", "aria-expanded": "false", "aria-controls": "nova-menu"
+    });
+    var img = el("img", "nova-welcome__img", {
+      src: IMG_URL, alt: "NOVA, a cartoon student nurse in a white lab coat", width: "240", height: "373", decoding: "async"
+    });
+    btn.appendChild(img);
+
+    root.appendChild(menu); root.appendChild(bubble); root.appendChild(btn);
+
+    function setMenu(open) {
+      menu.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    close.addEventListener("click", function () { bubble.hidden = true; write(); btn.focus(); });
+    btn.addEventListener("click", function () { setMenu(menu.hidden); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !menu.hidden) { setMenu(false); btn.focus(); }
+    });
+    document.addEventListener("click", function (e) { if (!root.contains(e.target)) setMenu(false); });
+
+    document.body.appendChild(root);
+
+    /* Step aside while the web demo is on screen so NOVA never covers game buttons. */
+    var demo = document.getElementById("play");
+    if (demo && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        var on = entries[0].isIntersecting;
+        root.classList.toggle("nova-welcome--away", on);
+        if (on) setMenu(false);
+      }, { rootMargin: "-72% 0px -8% 0px", threshold: 0 }).observe(demo); /* watches a band near the bottom of the screen, where NOVA sits */
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
