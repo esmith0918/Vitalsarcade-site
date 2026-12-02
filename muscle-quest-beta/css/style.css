@@ -182,3 +182,63 @@ a.brand-kicker:hover { text-decoration: underline; }
 .beta-dialog ul { padding-left: 18px; margin: 8px 0 12px; }
 .beta-dialog li { margin-bottom: 6px; }
 .beta-dialog a { color: var(--sky); }
+
+/* ---- M3: Vitals Arcade theme (2026-12-01). Same colors as the site; fonts and shapes from the homepage. ---- */
+:root {
+  --navy-2: #102630; --navy-3: #183540; --line: #25404B;
+  --text: #F1F8FA; --muted: #A9C1CA; --soft: #C9D8DE;
+  --font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+.bar { background: rgba(8,21,28,.86); border-bottom-color: rgba(37,64,75,.6); }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-home { display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; flex: none; }
+.brand-home:hover .brand-kicker { text-decoration: underline; }
+.brand-home svg { display: block; flex: none; }
+.brand-kicker { font: 600 11px/1 var(--mono); letter-spacing: .18em; color: var(--soft); }
+h1 { font-family: var(--display); font-weight: 700; letter-spacing: .2px; }
+.chip { font-family: var(--mono); letter-spacing: .12em; text-transform: uppercase; border-radius: 6px; }
+.chip-beta { color: var(--navy); background: var(--mint); border-color: var(--mint); }
+
+/* Pills, like the site nav */
+.tabs { border-radius: 999px; padding: 3px; gap: 2px; background: rgba(241,248,250,.06); border-color: var(--line); }
+.tabs button { border-radius: 999px; color: var(--soft); }
+.tabs button:hover { color: var(--text); background: rgba(241,248,250,.08); }
+.tabs button[aria-selected="true"] { background: var(--gold); color: var(--navy); }
+.views, .zoom { background: rgba(8,21,28,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.views { border-radius: 999px; padding: 3px; gap: 2px; }
+.views button { border-radius: 999px; }
+.views button[aria-pressed="true"] { background: var(--sky); color: var(--navy); }
+.zoom { border-radius: 22px; }
+.menu-btn { border-radius: 999px; background: rgba(8,21,28,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--soft); }
+.menu-list { border-radius: 14px; }
+
+/* The figure is the hero: a softer stage glow behind it */
+.viewport { background:
+  radial-gradient(ellipse 55% 60% at 50% 45%, rgba(85,201,244,.10) 0%, transparent 70%),
+  radial-gradient(ellipse at 50% 100%, rgba(57,244,161,.08) 0%, transparent 55%),
+  var(--navy); }
+
+/* Panel type */
+.panel { background: var(--navy-2); }
+.panel h2, .beta-dialog h2 { font-family: var(--display); letter-spacing: -.2px; }
+.panel h3, .facts dt, .prompt .label, .stat span, .brand-kicker { font-family: var(--mono); }
+.prompt { border-radius: 14px; background: rgba(255,209,102,.06); }
+.prompt .name { font-family: var(--display); font-weight: 700; }
+.stat b, .board .sc, .timer span { font-family: var(--display); }
+.btn { border-radius: 14px; }
+.btn-primary { background: var(--gold); color: var(--navy); }
+.btn-primary:hover { background: #FFDD8A; }
+.lb-form input { font-family: var(--mono); }
+.feedback { border-radius: 12px; }
+.feedback.ok { background: rgba(57,244,161,.07); }
+.feedback.bad { background: rgba(255,105,120,.07); }
+
+/* Phones: keep the header to one line and readable */
+@media (max-width: 860px) {
+  .brand { gap: 8px; }
+  .brand-home .brand-kicker { display: none; }
+  .brand-home svg { width: 26px; height: 26px; }
+}
+@media (max-width: 420px) { .brand-home svg { width: 24px; height: 24px; } }

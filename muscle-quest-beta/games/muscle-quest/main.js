@@ -170,6 +170,8 @@ function renderExplore() {
 }
 
 /** Best camera view: the study notes' choice, else the measured best view, else the region default. */
+// Camera azimuth (degrees) for each named view, matching viewer.setOrbit: 0 = front, 90 = model's left, 180 = back.
+const VIEW_AZIMUTH = { anterior: 0, left: 90, posterior: 180, right: 270, lateral: 270 };
 function bestView(id) {
   const s = anatomy.get(id);
   return s?.best_view || coverage?.tappable?.[id] || regions()[s?.nav_region]?.default_view || 'anterior';
@@ -370,7 +372,11 @@ function nextBlitz() {
   if (!blitz.next()) return endBlitz();
   const t = anatomy.get(blitz.current.targetId);
   if (blitzLevel.camera === 'auto_best_view') goView(bestView(t.id));
-  else if (blitzLevel.camera === 'random_angle') { viewer.setOrbit(Math.random() * 360, -10 + Math.random() * 30); setViewButtons(null); }
+  else if (blitzLevel.camera === 'random_angle') {
+    // M3: a random angle, but within 50 degrees of the side where this muscle can be seen, so the target is never hidden.
+    const base = VIEW_AZIMUTH[bestView(t.id)] ?? 0;
+    viewer.setOrbit(base - 50 + Math.random() * 100, -10 + Math.random() * 30); setViewButtons(null);
+  }
   panel.innerHTML = `
     <div class="prompt"><div class="label">Level ${blitzLevel.number} · ${blitz.index + 1} of ${blitz.total}</div>
       <div class="name">${esc(t.common_name)}</div></div>

@@ -10,8 +10,9 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 const makeLoader = () => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
 const BASE = {
-  muscle:     { color: 0xb4483e, roughness: 0.58, metalness: 0.0 },
-  connective: { color: 0xe6dcc6, roughness: 0.5,  metalness: 0.0 },
+  // M3 look: satin muscle and glossy tendon/fascia. Color and shine only; geometry is unchanged.
+  muscle:     { color: 0xc4513f, roughness: 0.5,  metalness: 0.0, sheen: 0.6, sheenRoughness: 0.45, sheenColor: 0xffb39a, clearcoat: 0.18, clearcoatRoughness: 0.5 },
+  connective: { color: 0xf0e8d8, roughness: 0.35, metalness: 0.0, clearcoat: 0.35, clearcoatRoughness: 0.35 },
   bone:       { color: 0xe9dfc8, roughness: 0.82, metalness: 0.0 },
   tooth:      { color: 0xf2efe6, roughness: 0.4,  metalness: 0.0 },
   cartilage:  { color: 0xc9d6d8, roughness: 0.7,  metalness: 0.0 },
@@ -60,7 +61,10 @@ export class AnatomyViewer extends EventTarget {
     const key = new THREE.DirectionalLight(0xfff4e6, 2.3); key.position.set(0.6, 0.9, 1.2);
     const fill = new THREE.DirectionalLight(0x9fd8ff, 0.7); fill.position.set(-1.2, 0.1, 0.6);
     const rim = new THREE.DirectionalLight(0xffffff, 0.9); rim.position.set(0, 0.8, -1.5);
-    this.camera.add(key, fill, rim);
+    // M3: two soft rim lights in the site's mint and sky blue, from behind the model, for a clean silhouette.
+    const rimMint = new THREE.DirectionalLight(0x39f4a1, 0.9); rimMint.position.set(1.8, 1.0, -7);
+    const rimSky = new THREE.DirectionalLight(0x55c9f4, 0.75); rimSky.position.set(-1.8, 0.8, -7);
+    this.camera.add(key, fill, rim, rimMint, rimSky);
 
     this.controls = new OrbitControls(this.camera, el);
     this.controls.enableDamping = true;
@@ -106,7 +110,9 @@ export class AnatomyViewer extends EventTarget {
     for (const mesh of found) {
       const p = BASE[mesh.userData.system] || BASE.other;
       if (!mesh.geometry.attributes.normal) mesh.geometry.computeVertexNormals();
-      mesh.material = new THREE.MeshStandardMaterial({ ...p, emissive: 0x000000 });
+      mesh.material = ('sheen' in p || 'clearcoat' in p)
+        ? new THREE.MeshPhysicalMaterial({ ...p, emissive: 0x000000 })
+        : new THREE.MeshStandardMaterial({ ...p, emissive: 0x000000 });
       mesh.userData.pack = pack;
       mesh.visible = rec.visible && !this.peeled.has(mesh.userData.structureId);
       this.meshes.set(mesh.userData.structureId, mesh);
