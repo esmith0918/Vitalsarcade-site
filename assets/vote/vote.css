@@ -1,0 +1,22 @@
+/* "Which game next?" vote section. Self-contained; uses design tokens from styles.css. */
+.vote{padding:0 0 var(--space)}
+.vote-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.vote-copy h2{margin-top:14px}
+.vote-points{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.vote-points li{position:relative;padding-left:26px;color:var(--soft)}
+.vote-points li::before{content:"";position:absolute;left:4px;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.vote-panel{color:var(--ink);background-color:var(--paper);background-image:linear-gradient(rgba(8,21,28,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(8,21,28,.06) 1px,transparent 1px);background-size:28px 28px;border-radius:var(--r-lg);padding:clamp(20px,3vw,32px)}
+.vote-label{font:600 12px/1.4 var(--f-mono);letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted)}
+.vote-options{list-style:none;margin:12px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.vote-options li{font:600 14px/1 var(--f-body);padding:10px 14px;border-radius:999px;border:1.5px solid var(--ink-soft);background:#fff;color:var(--ink)}
+.vote-fine{margin-top:16px;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.vote-panel a{color:var(--ink-green);font-weight:600}
+.vote-panel a:focus-visible,.vote-panel button:focus-visible{outline-color:var(--ink)}
+.vote-form{background:#fff;border-radius:var(--r-md);padding:8px 12px;min-height:200px}
+.vote-form iframe{display:block;width:100%;border:0}
+.vote-loading{font:14px/1.4 var(--f-mono);color:var(--ink-muted);padding:16px 4px}
+.vote-done{text-align:center;padding:24px 8px}
+.vote-done-title{font:700 26px/1.2 var(--f-display);color:var(--ink-green);margin-bottom:8px}
+.vote-done p{color:var(--ink-soft)}
+@media (max-width:900px){.vote-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media (max-width:560px){.vote-options li{font-size:13px;padding:9px 12px}.vote-done-title{font-size:22px}}
