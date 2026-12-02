@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "camera_note": "Each level zooms to the area that holds its muscles (focus = bounding box of the level targets). Added 2026-12-01 for the full-body model.",
+  "note": "Muscles chosen by measured on-screen visibility (tools: visibility check, 2026-11-30). Supraspinatus (hidden), coracobrachialis and teres minor (too small to tap fairly) are excluded.",
+  "unlock_accuracy": 0.7,
+  "levels": [
+    {
+      "id": "warmup", "number": 1, "title": "Warm-up",
+      "blurb": "The big three. Camera turns to the right side for you.",
+      "seconds_per_question": 15, "questions": 8, "camera": "auto_best_view",
+      "targets": ["muscle.deltoid.right", "muscle.biceps_brachii.right", "muscle.triceps_brachii.right"]
+    },
+    {
+      "id": "shoulder_arm", "number": 2, "title": "Shoulder and Arm",
+      "blurb": "Seven muscles. You turn the camera yourself.",
+      "seconds_per_question": 10, "questions": 10, "camera": "free",
+      "targets": ["muscle.deltoid.right", "muscle.biceps_brachii.right", "muscle.triceps_brachii.right",
+                  "muscle.pectoralis_major.right", "muscle.trapezius.right", "muscle.brachioradialis.right", "muscle.brachialis.right"]
+    },
+    {
+      "id": "speed_run", "number": 3, "title": "Speed Run",
+      "blurb": "Nine muscles, short clock, and the camera spins to a random angle every question.",
+      "seconds_per_question": 6, "questions": 12, "camera": "random_angle",
+      "targets": ["muscle.deltoid.right", "muscle.biceps_brachii.right", "muscle.triceps_brachii.right",
+                  "muscle.pectoralis_major.right", "muscle.trapezius.right", "muscle.brachioradialis.right", "muscle.brachialis.right",
+                  "muscle.infraspinatus.right", "muscle.teres_major.right"]
+    }
+  ]
+}

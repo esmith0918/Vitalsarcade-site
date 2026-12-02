@@ -1,0 +1,209 @@
+{
+ "schema_version": 1,
+ "content_notice": "Educational text is DRAFT and UNVERIFIED. Written from general anatomy knowledge (outside source), not yet checked against course materials or a cited atlas.",
+ "structures": {
+  "muscle.deltoid.right": {
+   "common_name": "Deltoid",
+   "anatomical_name": "Musculus deltoideus",
+   "pronunciation": "DEL-toyd",
+   "body_system": "muscular",
+   "region": "shoulder",
+   "side": "right",
+   "depth": "superficial",
+   "kind": "individual_muscle",
+   "difficulty": 1,
+   "best_view": "lateral",
+   "location_hint": "The rounded cap of the shoulder, covering the shoulder joint.",
+   "description": "Thick, triangular muscle that forms the rounded contour of the shoulder. It has three parts: clavicular (anterior), acromial (middle) and spinal (posterior).",
+   "function": "Abducts the arm (middle fibers). Anterior fibers flex and medially rotate the arm. Posterior fibers extend and laterally rotate it.",
+   "origin": "Lateral third of the clavicle, acromion, and spine of the scapula.",
+   "insertion": "Deltoid tuberosity of the humerus.",
+   "innervation": "Axillary nerve (C5, C6).",
+   "blood_supply": "Posterior circumflex humeral artery; deltoid branch of the thoracoacromial artery.",
+   "clinical_relevance": "Common intramuscular injection site. The axillary nerve can be injured by a fracture of the surgical neck of the humerus or a shoulder dislocation, causing weak abduction.",
+   "common_injuries": "Strain; atrophy after axillary nerve injury.",
+   "related": [
+    "muscle.supraspinatus.right",
+    "bone.humerus.right",
+    "bone.scapula.right",
+    "bone.clavicle.right"
+   ],
+   "sources": [],
+   "verification_status": "unverified"
+  },
+  "muscle.biceps_brachii.right": {
+   "common_name": "Biceps brachii",
+   "anatomical_name": "Musculus biceps brachii",
+   "pronunciation": "BY-seps BRAY-kee-eye",
+   "body_system": "muscular",
+   "region": "upper arm (anterior compartment)",
+   "side": "right",
+   "depth": "superficial",
+   "kind": "individual_muscle",
+   "difficulty": 1,
+   "best_view": "anterior",
+   "location_hint": "Front of the upper arm, between the shoulder and the elbow.",
+   "description": "Two-headed muscle on the front of the upper arm. The long and short heads join into one belly and one tendon.",
+   "function": "Supinates the forearm and flexes the elbow. Assists flexion of the shoulder.",
+   "origin": "Long head: supraglenoid tubercle of the scapula. Short head: coracoid process of the scapula.",
+   "insertion": "Radial tuberosity and, through the bicipital aponeurosis, the fascia of the forearm.",
+   "innervation": "Musculocutaneous nerve (C5, C6).",
+   "blood_supply": "Brachial artery.",
+   "clinical_relevance": "The biceps reflex tests C5 and C6. The brachial pulse is felt just medial to the biceps tendon at the elbow, where the stethoscope is placed for blood pressure.",
+   "common_injuries": "Rupture of the long head tendon (bulging 'Popeye' deformity); bicipital tendinitis.",
+   "related": [
+    "muscle.brachialis.right",
+    "muscle.coracobrachialis.right",
+    "bone.radius.right"
+   ],
+   "sources": [],
+   "verification_status": "unverified"
+  },
+  "muscle.triceps_brachii.right": {
+   "common_name": "Triceps brachii",
+   "anatomical_name": "Musculus triceps brachii",
+   "pronunciation": "TRY-seps BRAY-kee-eye",
+   "body_system": "muscular",
+   "region": "upper arm (posterior compartment)",
+   "side": "right",
+   "depth": "superficial",
+   "kind": "individual_muscle",
+   "difficulty": 1,
+   "best_view": "posterior",
+   "location_hint": "Back of the upper arm, between the shoulder and the elbow.",
+   "description": "Three-headed muscle (long, lateral, medial) that makes up the back of the upper arm.",
+   "function": "Extends the elbow. The long head also helps extend and adduct the arm at the shoulder.",
+   "origin": "Long head: infraglenoid tubercle of the scapula. Lateral head: posterior humerus above the radial groove. Medial head: posterior humerus below the radial groove.",
+   "insertion": "Olecranon of the ulna.",
+   "innervation": "Radial nerve (C6, C7, C8).",
+   "blood_supply": "Deep brachial artery (profunda brachii).",
+   "clinical_relevance": "The triceps reflex mainly tests C7. The radial nerve runs in the radial groove beside the triceps and can be injured by a mid-shaft fracture of the humerus.",
+   "common_injuries": "Strain; tendinitis at the olecranon.",
+   "related": [
+    "bone.ulna.right",
+    "bone.humerus.right",
+    "bone.scapula.right"
+   ],
+   "sources": [],
+   "verification_status": "unverified"
+  },
+  "muscle.brachialis.right": {
+   "common_name": "Brachialis",
+   "body_system": "muscular",
+   "side": "right",
+   "kind": "individual_muscle",
+   "verification_status": "name_only",
+   "best_view": "anterior"
+  },
+  "muscle.coracobrachialis.right": {
+   "common_name": "Coracobrachialis",
+   "body_system": "muscular",
+   "side": "right",
+   "kind": "individual_muscle",
+   "verification_status": "name_only"
+  },
+  "muscle.brachioradialis.right": {
+   "common_name": "Brachioradialis",
+   "body_system": "muscular",
+   "side": "right",
+   "kind": "individual_muscle",
+   "verification_status": "name_only",
+   "best_view": "lateral"
+  },
+  "muscle.pectoralis_major.right": {
+   "common_name": "Pectoralis major",
+   "body_system": "muscular",
+   "side": "right",
+   "kind": "individual_muscle",
+   "verification_status": "name_only",
+   "best_view": "anterior"
+  },
+  "muscle.trapezius.right": {
+   "common_name": "Trapezius",
+   "body_system": "muscular",
+   "side": "right",
+   "kind": "individual_muscle",
+   "verification_status": "name_only",
+   "best_view": "posterior"
+  },
+  "muscle.infraspinatus.right": {
+   "common_name": "Infraspinatus",
+   "body_system": "muscular",
+   "side": "right",
+   "kind": "individual_muscle",
+   "verification_status": "name_only",
+   "best_view": "posterior"
+  },
+  "muscle.supraspinatus.right": {
+   "common_name": "Supraspinatus",
+   "body_system": "muscular",
+   "side": "right",
+   "kind": "individual_muscle",
+   "verification_status": "name_only"
+  },
+  "muscle.teres_major.right": {
+   "common_name": "Teres major",
+   "body_system": "muscular",
+   "side": "right",
+   "kind": "individual_muscle",
+   "verification_status": "name_only",
+   "best_view": "posterior"
+  },
+  "muscle.teres_minor.right": {
+   "common_name": "Teres minor",
+   "body_system": "muscular",
+   "side": "right",
+   "kind": "individual_muscle",
+   "verification_status": "name_only"
+  },
+  "bone.humerus.right": {
+   "common_name": "Humerus",
+   "body_system": "skeletal",
+   "side": "right",
+   "kind": "bone",
+   "verification_status": "name_only"
+  },
+  "bone.scapula.right": {
+   "common_name": "Scapula",
+   "body_system": "skeletal",
+   "side": "right",
+   "kind": "bone",
+   "verification_status": "name_only"
+  },
+  "bone.clavicle.right": {
+   "common_name": "Clavicle",
+   "body_system": "skeletal",
+   "side": "right",
+   "kind": "bone",
+   "verification_status": "name_only"
+  },
+  "bone.radius.right": {
+   "common_name": "Radius",
+   "body_system": "skeletal",
+   "side": "right",
+   "kind": "bone",
+   "verification_status": "name_only"
+  },
+  "bone.ulna.right": {
+   "common_name": "Ulna",
+   "body_system": "skeletal",
+   "side": "right",
+   "kind": "bone",
+   "verification_status": "name_only"
+  },
+  "bone.ribs.right": {
+   "common_name": "Ribs",
+   "body_system": "skeletal",
+   "side": "right",
+   "kind": "bone_group",
+   "verification_status": "name_only"
+  },
+  "bone.sternum.midline": {
+   "common_name": "Sternum",
+   "body_system": "skeletal",
+   "side": "midline",
+   "kind": "bone",
+   "verification_status": "name_only"
+  }
+ }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muscle Quest Beta | Vitals Arcade</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <a class="brand-kicker" href="../" aria-label="Back to Vitals Arcade home">&larr; Vitals Arcade</a>
+    <h1>Muscle Quest <span class="chip chip-beta" title="Beta: still under development">Beta</span></h1>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Game mode">
+    <button role="tab" id="tab-explore" aria-selected="true" data-mode="explore">Explore</button>
+    <button role="tab" id="tab-find" aria-selected="false" data-mode="find">Find It</button>
+    <button role="tab" id="tab-blitz" aria-selected="false" data-mode="blitz">Blitz</button>
+  </nav>
+</header>
+
+<main class="stage">
+  <section class="viewport" id="viewport">
+    <div class="loading" id="loading">Loading anatomy model…</div>
+    <div class="overlay topleft">
+      <div class="views" role="group" aria-label="View">
+        <button data-view="anterior" aria-pressed="true">Front</button>
+        <button data-view="posterior" aria-pressed="false">Back</button>
+        <button data-view="left" aria-pressed="false">Left</button>
+        <button data-view="right" aria-pressed="false">Right</button>
+      </div>
+      <div class="menus">
+        <div class="menu">
+          <button class="menu-btn" id="region-toggle" aria-expanded="false" aria-controls="region-menu">Region: <b id="region-label">Full Body</b></button>
+          <div class="menu-list" id="region-menu" hidden></div>
+        </div>
+        <div class="menu">
+          <button class="menu-btn" id="layer-toggle" aria-expanded="false" aria-controls="layer-menu">Layers</button>
+          <div class="menu-list" id="layer-menu" hidden></div>
+        </div>
+      </div>
+    </div>
+    <div class="overlay zoom" role="group" aria-label="Zoom">
+      <button id="zoom-in" aria-label="Zoom in">+</button>
+      <button id="zoom-out" aria-label="Zoom out">&minus;</button>
+      <button id="zoom-reset" aria-label="Reset view">&#8634;</button>
+    </div>
+    <div class="overlay progress" id="progress" role="status" hidden></div>
+    <p class="overlay notice">Beta. Under development: some muscles are missing and study text is an unverified draft. Not an approved study resource.</p>
+  </section>
+
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</main>
+
+<footer class="credit">
+  Anatomy model: BodyParts3D, &copy; The Database Center for Life Science licensed under
+  <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC Attribution 4.0 International</a>.
+  Modified (converted, merged, normals recomputed).
+</footer>
+
+<dialog class="beta-dialog" id="beta-dialog" aria-labelledby="beta-dialog-title">
+  <h2 id="beta-dialog-title">About Muscle Quest Beta</h2>
+  <p>This is an early test version. It is still under development and will change.</p>
+  <ul>
+    <li><b>Anatomy coverage is incomplete.</b> Some muscles are not in the source 3D model yet, including latissimus dorsi, rectus abdominis and the main face muscles. Nothing has been made up to fill those gaps.</li>
+    <li><b>Study text is being checked.</b> Every study note is an unverified draft. Muscle names come from the source dataset.</li>
+    <li><b>Not an approved study resource.</b> Do not use this beta to study for nursing or anatomy exams. Use your course materials.</li>
+    <li>Scores and leaderboards are saved in this browser only. Nothing is sent anywhere.</li>
+  </ul>
+  <p class="small muted">3D anatomy: BodyParts3D, &copy; The Database Center for Life Science, licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, modified.
+    3D engine: <a href="vendor/three/LICENSE" target="_blank" rel="noopener">Three.js</a> (MIT license).</p>
+  <p class="small muted">Found a problem? <a href="mailto:hello@vitalsarcade.com?subject=Muscle%20Quest%20Beta">hello@vitalsarcade.com</a></p>
+  <form method="dialog"><button class="btn btn-primary" id="beta-close">Close</button></form>
+</dialog>
+
+<script type="module" src="games/muscle-quest/main.js"></script>
+</body>
+</html>
