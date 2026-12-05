@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pharma Force: Beta Blockade · Free Public Beta · Vitals Arcade</title>
+<meta name="description" content="Enter the microscopic world of pharmacology. Block beta-1 receptors, manage adrenaline and learn how beta-blockers affect the heart. Free 2 to 3 minute browser game.">
+<meta name="theme-color" content="#08151C">
+<meta property="og:title" content="Pharma Force: Beta Blockade">
+<meta property="og:description" content="Master the medicine. Protect the heartbeat. Free public beta on Vitals Arcade.">
+<meta property="og:image" content="https://vitalsarcade.com/pharma-force-beta/cover.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:"Rajdhani";font-weight:500;font-display:swap;src:url(fonts/rajdhani-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Rajdhani";font-weight:600;font-display:swap;src:url(fonts/rajdhani-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Rajdhani";font-weight:700;font-display:swap;src:url(fonts/rajdhani-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(fonts/space-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+:root{--navy:#08151C;--mint:#39F4A1;--blue:#55C9F4;--yellow:#FFD166;--coral:#FF6978;--ink:#EAFBF3;--dim:rgba(220,235,240,.66)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#03090c;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{font-family:"Space Grotesk",system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:0;top:0;width:360px;height:780px;transform-origin:0 0;overflow:hidden;background:var(--navy)}
+#c{position:absolute;left:0;top:0;width:360px;height:780px;display:block;touch-action:none}
+.screen{position:absolute;inset:0;display:none}
+.screen.on{display:block}
+.disp{font-family:"Rajdhani",sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+/* angular controls */
+.cta{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:60px;
+  font-family:"Rajdhani",sans-serif;font-weight:700;font-size:23px;letter-spacing:.14em;text-transform:uppercase;color:#03140c;
+  background:var(--mint);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);
+  transition:transform .12s, filter .12s}
+.cta:active{transform:scale(.97);filter:brightness(1.1)}
+.cta .tri{width:0;height:0;border-left:13px solid #03140c;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.cta.live::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+  transform:translateX(-120%);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.ghost{display:flex;align-items:center;justify-content:center;width:100%;height:50px;font-family:"Rajdhani",sans-serif;font-weight:700;
+  font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);position:relative;background:rgba(85,201,244,.06)}
+.ghost::before{content:"";position:absolute;inset:0;border:1px solid rgba(85,201,244,.45);
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.ghost{text-decoration:none}
+.ghost.mint{color:var(--mint)}.ghost.mint::before{border-color:rgba(57,244,161,.55)}
+.link{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);
+  min-height:44px;padding:0 10px;display:inline-flex;align-items:center;text-decoration:none}
+/* title */
+#title .top{position:absolute;left:0;right:0;top:54px;text-align:center}
+#title .presents{font-size:12px;letter-spacing:.42em;color:var(--blue);font-family:"Rajdhani",sans-serif;font-weight:700}
+.mark{margin:10px 0 0;line-height:.86;font-family:"Rajdhani",sans-serif;font-weight:700;font-size:62px;letter-spacing:.07em;color:var(--ink);
+  text-shadow:0 0 24px rgba(57,244,161,.18)}
+.mark b{display:block;color:var(--mint);font-weight:700}
+.rule{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.rule i{display:block;height:2px;width:44px;background:var(--yellow)}
+.rule span{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:20px;letter-spacing:.34em;color:var(--yellow);padding-left:.34em}
+#title .tag{margin-top:9px;font-size:14px;color:var(--dim)}
+#title .bottom{position:absolute;left:30px;right:30px;top:548px;text-align:center}
+#title .row{display:flex;justify-content:center;gap:6px;margin-top:6px}
+#title .fine{margin-top:6px;font-size:11px;line-height:1.5;color:rgba(220,235,240,.5)}
+#title .ver{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:13px;letter-spacing:.18em;color:rgba(220,235,240,.6)}
+#backTop{position:absolute;left:8px;top:6px;font-size:13px}
+.badge{display:inline-block;font-family:"Rajdhani",sans-serif;font-weight:700;font-size:12px;letter-spacing:.18em;padding:3px 10px;
+  color:var(--yellow);border:1px solid rgba(255,209,102,.5);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+/* tutorial coach */
+#coach{position:absolute;left:16px;right:16px;top:146px;display:none;padding:12px 14px 12px 18px;background:rgba(5,18,24,.94);
+  border:1px solid rgba(57,244,161,.45);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+#coach.on{display:block}
+#coach{pointer-events:none}#coach .acts{pointer-events:auto}
+#coach::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;background:var(--mint)}
+#coach .step{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:12px;letter-spacing:.24em;color:var(--mint)}
+#coach p{margin:4px 0 0;font-size:14px;line-height:1.42}
+#coach .y{color:var(--yellow);font-weight:700}#coach .m{color:var(--mint);font-weight:700}#coach .b{color:var(--blue);font-weight:700}
+#coach .acts{display:flex;gap:8px;margin-top:10px}
+#coach .acts .cta{height:48px;font-size:19px}
+#skip{position:absolute;right:8px;top:500px;display:none;font-size:14px}
+#skip.on{display:inline-flex}
+/* pause */
+#pauseBtn{position:absolute;left:146px;top:4px;width:44px;height:34px;display:none;align-items:center;justify-content:center;gap:5px}
+#pauseBtn.on{display:flex}
+#pauseBtn i{display:block;width:4px;height:14px;background:rgba(220,235,240,.75)}
+#pause{background:rgba(3,10,14,.86)}
+#pause .box{position:absolute;left:40px;right:40px;top:250px;display:flex;flex-direction:column;gap:12px;text-align:center}
+#pause h2{margin:0 0 8px;font-size:34px;color:var(--ink)}
+/* debrief */
+#debrief{background:linear-gradient(#050f14,#03090c);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#debrief .in{padding:26px 20px 30px}
+.kicker{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:13px;letter-spacing:.3em;color:var(--blue)}
+#outcome{margin:6px 0 0;font-size:44px;line-height:.95}
+#outcome.win{color:var(--mint)}#outcome.lose{color:var(--coral)}
+#why{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--dim)}
+#stars{display:flex;gap:8px;margin-top:14px}
+#stars svg{width:34px;height:34px}
+.plates{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+.plate{padding:10px 10px 9px;background:rgba(85,201,244,.06);position:relative;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.plate::before{content:"";position:absolute;left:0;top:0;width:24px;height:2px;background:var(--blue)}
+.plate .k{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:11px;letter-spacing:.2em;color:rgba(220,235,240,.6)}
+.plate .v{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:28px;line-height:1.05;margin-top:2px}
+.plate .new{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;color:var(--yellow)}
+.note{margin-top:10px;font-size:11.5px;line-height:1.45;color:rgba(220,235,240,.55)}
+.dossier{margin-top:22px;position:relative;padding:16px 16px 6px;background:linear-gradient(160deg,rgba(57,244,161,.09),rgba(85,201,244,.04) 45%,rgba(8,21,28,.4));
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.dossier::after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(57,244,161,.4);
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.dhead{display:flex;justify-content:space-between;align-items:center}
+.dhead .kicker{color:var(--mint);white-space:nowrap;font-size:12px;letter-spacing:.22em}
+.dhead .badge{white-space:nowrap;font-size:11px;padding:2px 8px}
+.dossier h3{margin:4px 0 0;font-size:36px;line-height:1;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;padding:3px 9px;color:var(--blue);background:rgba(85,201,244,.1)}
+.chip.stem{color:var(--mint);background:rgba(57,244,161,.1)}
+#molimg{display:block;width:100%;height:auto;margin:6px 0 2px;opacity:.95}
+.sec{padding:11px 0 11px;border-top:1px solid rgba(85,201,244,.16)}
+.sec h4{margin:0;font-family:"Rajdhani",sans-serif;font-weight:700;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.sec.warn h4{color:var(--coral)}.sec.safe h4{color:var(--yellow)}.sec.teach h4{color:var(--mint)}
+.sec ul{margin:5px 0 0;padding-left:17px}
+.sec li,.sec p{font-size:13.5px;line-height:1.45;margin:3px 0 0}
+.simp{margin-top:18px;padding:12px 14px;background:rgba(255,209,102,.06);border-left:3px solid var(--yellow)}
+.simp h4{margin:0;font-family:"Rajdhani",sans-serif;font-weight:700;font-size:14px;letter-spacing:.2em;color:var(--yellow)}
+.simp ul{margin:5px 0 0;padding-left:17px}.simp li{font-size:12.5px;line-height:1.45;margin-top:3px;color:var(--dim)}
+.acts2{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.foot{margin-top:18px;font-size:11px;line-height:1.5;color:rgba(220,235,240,.48)}
+#rotate{position:fixed;inset:0;display:none;z-index:9;background:#03090c;color:var(--ink);align-items:center;justify-content:center;text-align:center;
+  font-family:"Rajdhani",sans-serif;font-weight:700;font-size:22px;letter-spacing:.12em;padding:30px}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#rotate{display:flex}}
+@media (prefers-reduced-motion:reduce){.cta.live::after{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" role="img" aria-label="Pharma Force game view: a beating heart surrounded by eight beta-1 receptors"></canvas>
+
+  <section id="title" class="screen on" aria-label="Title screen">
+    <a id="backTop" class="link" href="../">‹ Vitals Arcade</a>
+    <div class="top">
+      <div class="presents">VITALS ARCADE PRESENTS</div>
+      <h1 class="mark">PHARMA<b>FORCE</b></h1>
+      <div class="rule"><i></i><span>BETA BLOCKADE</span><i></i></div>
+      <div class="tag">Master the medicine. Protect the heartbeat.</div>
+    </div>
+    <div class="bottom">
+      <button id="play" class="cta live"><span class="tri"></span>Play free beta</button>
+      <div class="row">
+        <button id="howBtn" class="link">How to play</button>
+        <button id="sndBtn" class="link" aria-pressed="true">Sound: On</button>
+      </div>
+      <div class="ver">V0.2 PUBLIC BETA · FREE · 2 TO 3 MIN</div>
+      <div class="fine">Abstract mechanism game for learning. Not a clinical, treatment or dosing tool.</div>
+    </div>
+  </section>
+
+  <button id="pauseBtn" aria-label="Pause"><i></i><i></i></button>
+  <div id="coach" role="status" aria-live="polite"></div>
+  <button id="skip" class="link">Skip tutorial ›</button>
+
+  <section id="pause" class="screen" aria-label="Paused">
+    <div class="box">
+      <h2 class="disp">Paused</h2>
+      <button id="resume" class="cta">Resume</button>
+      <button id="restart" class="ghost">Restart round</button>
+      <button id="pSnd" class="ghost">Sound: On</button>
+      <button id="quit" class="ghost">Quit to title</button>
+    </div>
+  </section>
+
+  <section id="debrief" class="screen" aria-label="Mission debrief">
+    <div class="in">
+      <div class="kicker">MISSION DEBRIEF · BETA BLOCKADE</div>
+      <h2 id="outcome" class="disp">Heart stabilized</h2>
+      <p id="why"></p>
+      <div id="stars" aria-label="Stars"></div>
+      <div class="plates">
+        <div class="plate"><div class="k">SCORE</div><div class="v" id="vScore">0</div></div>
+        <div class="plate"><div class="k">STABLE</div><div class="v" id="vPct">0%</div></div>
+        <div class="plate"><div class="k">BEST</div><div class="v" id="vBest">0</div><div class="new" id="vNew"></div></div>
+      </div>
+      <div class="note">Score and stars show how you played the game. They are not a measure of clinical knowledge.</div>
+
+      <article class="dossier" aria-label="Drug DNA dossier">
+        <div class="dhead"><span class="kicker">DRUG DNA UNLOCKED</span><span class="badge" id="reviewBadge">IN REVIEW</span></div>
+        <h3 class="disp">Metoprolol</h3>
+        <div class="chips"><span class="chip">Beta-adrenergic blocker</span><span class="chip">Beta-1 selective</span><span class="chip stem">Stem: -olol</span></div>
+        <img id="molimg" alt="Ball-and-stick model of metoprolol">
+        <div class="sec"><h4>Recognize it</h4><p>Most beta-blockers end in <b>-olol</b> (metoprolol, atenolol, propranolol). A few do not follow the stem exactly, such as carvedilol and labetalol. Propranolol is the classic nonselective prototype.</p></div>
+        <div class="sec"><h4>Mechanism</h4><p>Competes with epinephrine and norepinephrine for beta-1 receptors in the heart. Fewer receptors are stimulated, so heart rate, contractility and AV conduction decrease. The blocker attaches reversibly: it does not destroy or seal the receptor, and its effect wears off.</p></div>
+        <div class="sec"><h4>Therapeutic effects</h4><p>Lower heart rate and blood pressure, and lower cardiac oxygen demand. Used for conditions such as hypertension, angina and after a heart attack, as prescribed.</p></div>
+        <div class="sec warn"><h4>Serious adverse effects</h4><ul>
+          <li>Bradycardia and heart block</li>
+          <li>Hypotension, including dizziness on standing</li>
+          <li>Worsening heart failure signs (edema, weight gain, shortness of breath)</li>
+          <li>Bronchospasm: beta-1 selectivity is relative, so use caution with asthma or COPD</li>
+          <li>Can mask signs of low blood sugar, such as a fast heartbeat</li></ul></div>
+        <div class="sec"><h4>Nursing assessments</h4><ul>
+          <li>Apical pulse for a full minute and blood pressure before giving</li>
+          <li>Hold and notify the provider according to the order's hold parameters and facility policy</li>
+          <li>Watch for heart failure signs, dizziness and wheezing</li>
+          <li>Monitor blood glucose in patients with diabetes</li></ul></div>
+        <div class="sec safe"><h4>Patient safety</h4><p>Do not stop suddenly. Abrupt withdrawal can cause rebound tachycardia, high blood pressure, chest pain or a heart attack. Dose changes and stopping happen only under the provider's direction.</p></div>
+        <div class="sec teach"><h4>Patient teaching</h4><ul>
+          <li>Take as prescribed and do not stop on your own</li>
+          <li>Change positions slowly to prevent dizziness</li>
+          <li>Report a very slow pulse, fainting, shortness of breath or swelling</li>
+          <li>If you have diabetes, check your blood sugar: the usual warning signs may be hidden</li></ul></div>
+      </article>
+
+      <div class="simp"><h4>WHAT THE GAME SIMPLIFIES</h4><ul>
+        <li>Heart and molecules are shown in one view; real receptors are far too small to see.</li>
+        <li>Heart rate, stimulation and stability values are game values, not clinical numbers.</li>
+        <li>A blocker placed on an active receptor pushes adrenaline off at once; real competition is gradual.</li>
+        <li>No dosing: the number of molecules you place has nothing to do with real doses.</li></ul></div>
+
+      <div class="acts2">
+        <button id="again" class="cta live"><span class="tri"></span>Play again</button>
+        <a id="fbBtn" class="ghost mint" href="#" target="_blank" rel="noopener">Want more levels? Give feedback</a>
+        <a id="arcBtn" class="ghost" href="../">Back to Vitals Arcade</a>
+      </div>
+      <div class="foot" id="foot">Pharma Force: Beta Blockade is an abstract mechanism demonstration for nursing education. It is not a clinical treatment simulator, a dosing tool or medical advice. Pharmacology content comes from general references and is pending clinical review. Follow your course materials, your instructors and your facility's policies. © Vitals Arcade.</div>
+    </div>
+  </section>
+</div>
+<div id="rotate">Turn your phone upright to play</div>
+
+<script src="art.js"></script>
+<script src="logic.js"></script>
+<script>
+"use strict";
+/* ===== settings Eric can edit ===== */
+const CONFIG = {
+  FEEDBACK_URL: "",          // paste the Google Form link here; the feedback button stays hidden until then
+  ARCADE_URL: "../",         // Vitals Arcade home, relative to /pharma-force-beta/
+  CLINICAL_REVIEW_DONE: false // set true after the clinical review is complete
+};
+
+/* ===== storage (best effort) ===== */
+const store={ get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+let soundOn=store.get("pfb_sound",true);
+
+/* ===== layout ===== */
+const stage=document.getElementById("stage"), cv=document.getElementById("c"), c=cv.getContext("2d");
+let sc=1, dpr=1;
+function fit(){
+  const vw=window.innerWidth, vh=window.innerHeight;
+  sc=Math.min(vw/W, vh/H); dpr=Math.min(2, window.devicePixelRatio||1);
+  stage.style.transform=`scale(${sc})`;
+  stage.style.left=Math.round((vw-W*sc)/2)+"px"; stage.style.top=Math.round((vh-H*sc)/2)+"px";
+  cv.width=Math.round(W*sc*dpr); cv.height=Math.round(H*sc*dpr);
+  c.setTransform(sc*dpr,0,0,sc*dpr,0,0);
+}
+window.addEventListener("resize",fit);
+
+/* ===== logic space (400x700) to art space (360x780) ===== */
+const S=1.2;
+const toArt=(x,y)=>({x:HC.x+(x-LHC.x)*S, y:HC.y+(y-LHC.y)*S});
+const toLogic=(x,y)=>({x:LHC.x+(x-HC.x)/S, y:LHC.y+(y-HC.y)/S});
+
+/* ===== sound (synthesized, no files) ===== */
+let AC=null, master=null;
+function audioInit(){ if(AC) { if(AC.state==="suspended") AC.resume(); return; }
+  try{ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=soundOn?.8:0; master.connect(AC.destination); }catch(e){ AC=null; } }
+function setSound(on){ soundOn=on; store.set("pfb_sound",on); if(master) master.gain.value=on?.8:0;
+  for(const id of ["sndBtn","pSnd"]){ const b=document.getElementById(id); b.textContent="Sound: "+(on?"On":"Off"); b.setAttribute("aria-pressed",on); } }
+function tone(f0,f1,dur,type,vol,delay){ if(!AC||!soundOn) return; const t=AC.currentTime+(delay||0);
+  const o=AC.createOscillator(), g=AC.createGain(); o.type=type||"sine"; o.frequency.setValueAtTime(f0,t);
+  if(f1) o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||.2,t+.012); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+.02); }
+let lastPing=0;
+const sfx={
+  beat(){ tone(62,38,.18,"sine",.32); tone(55,36,.16,"sine",.18,.16); },
+  bind(){ tone(520,860,.12,"triangle",.10); },
+  block(){ tone(660,660,.16,"sine",.16); tone(990,990,.22,"sine",.11,.05); },
+  deflect(){ const n=performance.now(); if(n-lastPing<90) return; lastPing=n; tone(1500,1100,.06,"square",.035); },
+  wear(){ tone(560,330,.25,"sine",.07); },
+  wave(){ tone(180,520,.5,"sawtooth",.05); },
+  win(){ [523,659,784,1046].forEach((f,i)=>tone(f,f,.28,"triangle",.14,i*.11)); },
+  lose(){ [392,330,262,196].forEach((f,i)=>tone(f,f*.98,.3,"triangle",.13,i*.13)); },
+  tap(){ tone(880,880,.05,"sine",.06); }
+};
+const vib=ms=>{ if(soundOn && navigator.vibrate) try{ navigator.vibrate(ms); }catch(e){} };
+
+/* ===== visual-only effects (own random source, never Math.random) ===== */
+const VR=rng(20261203);
+let sparks=[], ghosts=[], lockT=new Array(8).fill(0);
+function nearestIdx(x,y){ let bi=0,bd=1e9; G.receptors.forEach((r,i)=>{ const d=Math.hypot(r.bx-x,r.by-y); if(d<bd){bd=d;bi=i;} }); return bi; }
+function burst(x,y,col,n,spd){ for(let k=0;k<n;k++){ const a=VR()*Math.PI*2, v=(spd||60)*(.4+VR()*.8);
+  sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:.8+VR()*1.4,a:1,decay:1.6+VR(),col}); } }
+PF_HOOKS.fx=(x,y,color)=>{
+  if(color==="#3dff9a"){ const i=nearestIdx(x,y), g=recGeom(i); lockT[i]=1; burst(g.px,g.py,PAL.mint,16,80); sfx.block(); vib(12); }
+  else if(color==="#ff9a3d"){ const i=nearestIdx(x,y), g=recGeom(i); burst(g.px,g.py,PAL.yellow,9,50); sfx.bind(); }
+  else if(color==="#ffd27a"){ const a=toArt(x,y); burst(a.x,a.y,PAL.yellow,3,70); burst(a.x,a.y,PAL.mint,2,50); sfx.deflect(); }
+  else if(color==="#6fd0ff"){ const i=nearestIdx(x,y), g=recGeom(i);
+    ghosts.push({x:g.px,y:g.py,vx:g.dx*22,vy:g.dy*22,rot:g.a+Math.PI/2,a:.8}); burst(g.px,g.py,PAL.blue,6,30); sfx.wear(); }
+};
+PF_HOOKS.finish=res=>{ (res.win?sfx.win:sfx.lose)(); vib(res.win?[20,60,20]:80); setTimeout(()=>showDebrief(res),1100); };
+
+/* ===== screens ===== */
+const $=id=>document.getElementById(id);
+function show(id,on){ $(id).classList.toggle("on",on); }
+let paused=false, titleT=0, endT=0;
+function goTitle(){ state="menu"; paused=false; show("title",true); show("debrief",false); show("pause",false);
+  $("pauseBtn").classList.remove("on"); coachHide(); $("skip").classList.remove("on"); }
+function startRound(){ newGame(false); state="play"; paused=false; sparks=[]; ghosts=[]; lockT.fill(0); seenWave=-1; endT=0;
+  show("title",false); show("debrief",false); show("pause",false); coachHide(); $("skip").classList.remove("on"); $("pauseBtn").classList.add("on"); }
+$("play").onclick=()=>{ audioInit(); sfx.tap(); if(store.get("pfb_tut_done",false)) startRound(); else startTutorial(); };
+$("howBtn").onclick=()=>{ audioInit(); sfx.tap(); startTutorial(); };
+$("sndBtn").onclick=()=>{ audioInit(); setSound(!soundOn); };
+$("pSnd").onclick=()=>{ setSound(!soundOn); };
+$("pauseBtn").onclick=()=>{ paused=true; show("pause",true); };
+$("resume").onclick=()=>{ paused=false; show("pause",false); last=performance.now(); };
+$("restart").onclick=()=>{ startRound(); };
+$("quit").onclick=()=>{ goTitle(); };
+$("again").onclick=()=>{ audioInit(); sfx.tap(); startRound(); };
+$("skip").onclick=()=>{ store.set("pfb_tut_done",true); startRound(); };
+document.addEventListener("visibilitychange",()=>{ if(document.hidden && (state==="play"||state==="tut") && !paused){ paused=true; show("pause",true); } });
+
+/* ===== tutorial (about 15 to 20 seconds, outside the scored round) ===== */
+const TUT_R=0; let tut=null;
+function coach(step,html,btn){ const el=$("coach"); el.innerHTML=`<div class="step">${step}</div><p>${html}</p>`+(btn?`<div class="acts"><button class="cta" id="coachGo"><span class="tri"></span>${btn}</button></div>`:"");
+  el.classList.add("on"); if(btn) $("coachGo").onclick=()=>{ store.set("pfb_tut_done",true); sfx.tap(); startRound(); }; }
+function coachHide(){ $("coach").classList.remove("on"); }
+function tutSpawn(toIdx){ const r=G.receptors[toIdx], x=r.bx+(r.bx-LHC.x)*1.1, y=Math.max(70,r.by+(r.by-LHC.y)*1.1);
+  const a=Math.atan2(r.by-y,r.bx-x); G.parts.push({x,y,vx:Math.cos(a)*30,vy:Math.sin(a)*30,cool:0,age:0}); }
+function startTutorial(){ newGame(true); state="tut"; paused=false; sparks=[]; ghosts=[]; lockT.fill(0);
+  show("title",false); show("debrief",false); $("pauseBtn").classList.add("on"); $("skip").classList.add("on");
+  tut={step:1,t:0,respawn:0};
+  coach("1 / 3 · ADRENALINE",`<span class="y">Adrenaline</span> (yellow) binds open <span class="b">beta-1 receptors</span> and speeds up the heart. <b>Tap the glowing receptor</b> to block it.`);
+  tutSpawn(TUT_R); }
+function tutTick(dt){
+  tut.t+=dt;
+  if(tut.step===1){
+    const r=G.receptors[TUT_R];
+    if(r.st==="stim" && !tut.boundMsg){ tut.boundMsg=true;
+      coach("1 / 3 · ADRENALINE","It bound. The receptor is <span class='y'>active</span> and the heart speeds up. <b>Tap it</b> to place metoprolol."); }
+    if(G.receptors.some(x=>x.st==="blocked")){ tut.step=2; tut.t=0;
+      coach("2 / 3 · BLOCKED","<span class='m'>Metoprolol</span> sits in the receptor, so adrenaline bounces off. Blockers <b>wear off</b> after a while, so keep watching.");
+      const bi=G.receptors.findIndex(x=>x.st==="blocked"); tutSpawn(bi); setTimeout(()=>{ if(state==="tut") tutSpawn(bi); },700); return; }
+    tut.respawn+=dt; if(tut.respawn>4 && G.parts.length===0 && r.st==="open"){ tut.respawn=0; tutSpawn(TUT_R); }
+  } else if(tut.step===2 && tut.t>4){ tut.step=3;
+    coach("3 / 3 · YOUR MISSION","Survive <b>4 waves</b>. Keep the heart in the <span class='m'>STABLE</span> zone. Too few blocks: too fast. Too many: too slow.","Start mission");
+    $("skip").classList.remove("on"); }
+}
+
+/* ===== debrief ===== */
+function starSVG(on){ return `<svg viewBox="0 0 34 34" aria-hidden="true"><polygon points="17,2 21,13 32,13 23,20 27,31 17,24 7,31 11,20 2,13 13,13" fill="${on?"#FFD166":"none"}" stroke="${on?"#FFD166":"rgba(255,209,102,.35)"}" stroke-width="1.6" stroke-linejoin="miter"/></svg>`; }
+function scoreOf(res){ return Math.round(G.zoneTime*30)+(res.win?1000+res.stars*300:0); }
+function showDebrief(res){
+  if(state!=="over") return;
+  const score=scoreOf(res), best=store.get("pfb_best",0), isNew=score>best;
+  if(isNew) store.set("pfb_best",score);
+  $("outcome").textContent=res.win?"Heart stabilized":"Heart overloaded";
+  $("outcome").className="disp "+(res.win?"win":"lose");
+  $("why").textContent= res.win ? `You held the heart through all 4 waves and stayed in the stable zone ${res.pct}% of the time.`
+    : res.why==="tachy" ? "Too many open receptors. Adrenaline kept stimulating beta-1 receptors and the heart raced until strain maxed out."
+    : "Too much blockade. The heart slowed too far (bradycardia) until strain maxed out.";
+  $("stars").innerHTML=[0,1,2].map(k=>starSVG(k<res.stars)).join("");
+  $("stars").setAttribute("aria-label",res.stars+" of 3 stars");
+  $("vScore").textContent=score.toLocaleString(); $("vPct").textContent=res.pct+"%";
+  $("vBest").textContent=Math.max(best,score).toLocaleString(); $("vNew").textContent=isNew&&best>0?"NEW BEST":isNew?"FIRST RUN":"";
+  $("pauseBtn").classList.remove("on");
+  show("debrief",true); $("debrief").scrollTop=0;
+}
+function setupLinks(){
+  const fb=$("fbBtn"); if(CONFIG.FEEDBACK_URL){ fb.href=CONFIG.FEEDBACK_URL; } else fb.style.display="none";
+  $("arcBtn").href=CONFIG.ARCADE_URL; $("backTop").href=CONFIG.ARCADE_URL;
+  if(CONFIG.CLINICAL_REVIEW_DONE){ $("reviewBadge").textContent="BETA"; $("foot").textContent=$("foot").textContent.replace("and is pending clinical review","and was reviewed for this beta"); }
+}
+
+/* ===== input ===== */
+function artPos(e){ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*W, y:(e.clientY-r.top)/r.height*H}; }
+const LIFT=26;
+cv.addEventListener("pointerdown",e=>{
+  if(!(state==="play"||state==="tut") || paused) return;
+  e.preventDefault(); audioInit(); const p=artPos(e);
+  if(p.y>=638 && G.stock>=1){ G.drag={x:p.x,y:p.y-LIFT}; try{ cv.setPointerCapture(e.pointerId); }catch(_){} return; }
+  const L=toLogic(p.x,p.y), r=nearestReceptor(L.x,L.y,34); if(r) place(r);
+});
+cv.addEventListener("pointermove",e=>{ if(G&&G.drag&&(state==="play"||state==="tut")){ const p=artPos(e); G.drag.x=p.x; G.drag.y=p.y-LIFT; } });
+function endDrag(){ if(!G||!G.drag) return; if(state==="play"||state==="tut"){ const L=toLogic(G.drag.x,G.drag.y), r=nearestReceptor(L.x,L.y,44); if(r) place(r); } G.drag=null; }
+cv.addEventListener("pointerup",endDrag);
+cv.addEventListener("pointercancel",()=>{ if(G) G.drag=null; });
+
+/* ===== drawing ===== */
+function drawParticles(list){
+  for(const p of list){ const a=toArt(p.x,p.y), vx=p.vx*S, vy=p.vy*S; const al=Math.max(0,Math.min(1,(a.y-96)/60));
+    if(al<=0) continue; c.save(); c.globalAlpha=al; drawTrail(c,a.x,a.y,vx,vy,PAL.yellow,24);
+    drawSprite(c,ART.adr,ART.ADR_BOX,a.x,a.y,Math.atan2(vy,vx)*.4,.76); c.restore(); }
+}
+function stepFx(dt){
+  for(const s of sparks){ s.x+=s.vx*dt; s.y+=s.vy*dt; s.vx*=.92; s.vy*=.92; s.a-=s.decay*dt; }
+  sparks=sparks.filter(s=>s.a>0);
+  for(const g of ghosts){ g.x+=g.vx*dt; g.y+=g.vy*dt; g.a-=dt*.7; } ghosts=ghosts.filter(g=>g.a>0);
+  for(let i=0;i<8;i++) lockT[i]=Math.max(0,lockT[i]-dt*1.8);
+}
+let seenWave=-1, lastBeat=0;
+function rhythm(bpm){ return bpm>100?["SINUS TACHYCARDIA",PAL.coral]: bpm<60?["SINUS BRADYCARDIA",PAL.blue]:["SINUS RHYTHM",PAL.mint]; }
+function drawPlay(t){
+  c.drawImage(ART.bg,0,0,W,H);
+  for(const cell of G.cells){ const a=toArt(cell.x,cell.y); c.beginPath(); c.ellipse(a.x,a.y,cell.r*1.4,cell.r,0,0,Math.PI*2); c.fillStyle="rgba(255,105,120,.07)"; c.fill(); }
+  c.drawImage(ART.mem,0,0,W,H);
+  const {s,b}=counts();
+  drawHeartAt(c,G.beat,s/8,HC.x,HC.y+16,.8);
+  G.receptors.forEach((r,i)=>{ if(r.st==="stim") drawSignal(c,i,t); });
+  G.receptors.forEach((r,i)=>{
+    const st=r.st==="stim"?"active":r.st==="blocked"?"blocked":"open";
+    const fl= r.st==="blocked" && r.t<3 ? .45+.55*Math.abs(Math.sin(t*9)) : undefined;
+    drawReceptor(c,i,st,st==="active"?"adr":st==="blocked"?"met":null,lockT[i],fl); });
+  for(const g of ghosts) drawSprite(c,ART.met,ART.MET_BOX,g.x,g.y,g.rot,.44,Math.max(0,g.a));
+  drawParticles(G.parts);
+  drawSparks(c,sparks);
+  // tutorial highlight
+  if(state==="tut" && tut && tut.step===1){ const g=recGeom(TUT_R); c.save(); c.setLineDash([5,5]); c.lineDashOffset=-t*20;
+    c.strokeStyle=rgba(PAL.mint,.9); c.lineWidth=2; c.beginPath(); c.arc(g.px,g.py,21+Math.sin(t*5)*2,0,Math.PI*2); c.stroke(); c.restore(); }
+  // drag
+  if(G.drag){ const L=toLogic(G.drag.x,G.drag.y), r=nearestReceptor(L.x,L.y,44);
+    if(r){ const g=recGeom(r.i); c.save(); c.setLineDash([3,4]); c.strokeStyle=rgba(PAL.mint,.45); c.lineWidth=1.2;
+      c.beginPath(); c.moveTo(G.drag.x,G.drag.y); c.lineTo(g.px,g.py); c.stroke();
+      c.setLineDash([5,5]); c.lineDashOffset=-t*20; c.strokeStyle=rgba(PAL.mint,.95); c.lineWidth=1.8; c.beginPath(); c.arc(g.px,g.py,19,0,Math.PI*2); c.stroke(); c.restore(); }
+    drawSprite(c,ART.met,ART.MET_BOX,G.drag.x,G.drag.y,-.35,.72); }
+  // lower instruments
+  if(state==="play"){ const left=Math.max(0,Math.ceil(T.GAME_SECONDS-G.t));
+    drawWaveLabel(c,{wave:Math.max(1,G.lastWave+1),waveName:T.WAVE_NAMES[Math.max(0,G.lastWave)],timeLeft:Math.floor(left/60)+":"+String(left%60).padStart(2,"0")}); }
+  else txt(c,"TRAINING · NO TIMER, NO STRAIN",16,550,11,rgba(PAL.mint,.85),"left",700,1.4);
+  const [rl,rc]=rhythm(G.bpm); drawECG(c,G.ecg,G.t,rl,rc);
+  drawTray(c,G.stock,T.MAX_STOCK,G.regen/T.REGEN_SECONDS,G.drag?G.stock-1:-1,0);
+  txt(c,"Illustrative game values · Not a dosing tool",180,771,9.5,"rgba(220,235,240,.4)","center",500,0,FONT_UI);
+  drawHUD(c,{bpm:G.bpm,stim:s/8,active:s,blocked:b,strain:G.strain,
+    states:G.receptors.map(r=>r.st==="stim"?"active":r.st==="blocked"?"blocked":"open")});
+  // danger vignette
+  if(G.strain>30){ const a=(G.strain-30)/70*.32*(.7+.3*Math.sin(t*8));
+    const gr=c.createRadialGradient(W/2,H/2,220,W/2,H/2,560); gr.addColorStop(0,"rgba(255,105,120,0)"); gr.addColorStop(1,`rgba(255,40,70,${a})`);
+    c.fillStyle=gr; c.fillRect(0,0,W,H); }
+  // wave banner
+  if(state==="play" && G.bannerT>0 && G.banner){ const a=Math.min(1,G.bannerT*1.6), k=Math.min(1,(2.2-G.bannerT)*5);
+    c.save(); c.globalAlpha=a; const y=214, w=300*k;
+    cut(c,180-w/2,y-26,w,40,10); c.fillStyle="rgba(4,14,19,.86)"; c.fill(); c.strokeStyle=rgba(G.lastWave>=2?PAL.yellow:PAL.mint,.7); c.lineWidth=1; c.stroke();
+    if(k>.6) txt(c,G.banner,180,y+2,22,G.lastWave>=2?PAL.yellow:"#EAFBF3","center",700,3); c.restore(); }
+  // end banner
+  if(state==="over" && G.result){ endT+=1/60; const k=Math.min(1,endT*4), win=G.result.win;
+    c.fillStyle=`rgba(3,10,14,${.55*k})`; c.fillRect(0,0,W,H);
+    c.save(); c.globalAlpha=k; txt(c,win?"HEART STABILIZED":"HEART OVERLOADED",180,330,36,win?PAL.mint:PAL.coral,"center",700,2); c.restore(); }
+  // tip
+  if(state==="play" && G.toastT>0 && G.toast) drawToast(c,G.toast,Math.min(1,G.toastT));
+}
+function drawTitle(t){
+  c.drawImage(ART.bg,0,0,W,H);
+  c.save(); c.translate(HC.x,392); c.scale(.8,.8); c.translate(-HC.x,-HC.y);
+  c.drawImage(ART.mem,0,0,W,H);
+  const phase=t*1.15, cyc=Math.floor(t/1.6);
+  drawHeartAt(c,phase,.35,HC.x,HC.y+16,.8);
+  for(let i=0;i<8;i++){ const k=(cyc+i*3)%7, st=k===0||k===1?"active":k===3||k===4?"blocked":"open";
+    if(st==="active") drawSignal(c,i,t);
+    drawReceptor(c,i,st,st==="active"?"adr":st==="blocked"?"met":null,0); }
+  for(let k=0;k<7;k++){ const a=t*.25+k*0.9, r=175+Math.sin(t*.7+k)*14, x=HC.x+Math.cos(a)*r, y=HC.y+Math.sin(a)*r*.95;
+    drawTrail(c,x,y,-Math.sin(a),Math.cos(a),PAL.yellow,18); drawSprite(c,ART.adr,ART.ADR_BOX,x,y,a,.66,.85); }
+  c.restore();
+  const g=c.createLinearGradient(0,0,0,H); g.addColorStop(0,"rgba(3,10,14,.92)"); g.addColorStop(.3,"rgba(3,10,14,.3)"); g.addColorStop(.4,"rgba(3,10,14,0)");
+  g.addColorStop(.62,"rgba(3,10,14,0)"); g.addColorStop(.74,"rgba(3,10,14,.75)"); g.addColorStop(1,"rgba(3,10,14,.96)");
+  c.fillStyle=g; c.fillRect(0,0,W,H);
+}
+
+/* ===== loop ===== */
+let last=performance.now(), clock=0;
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(!paused) clock+=dt;
+  if(state==="menu"){ drawTitle(clock); }
+  else {
+    if(!paused && (state==="play"||state==="tut")){
+      update(dt);
+      if(state==="tut") tutTick(dt);
+      if(state==="play" && G.lastWave!==seenWave){ seenWave=G.lastWave; sfx.wave(); }
+      if(Math.floor(G.beat)!==lastBeat){ lastBeat=Math.floor(G.beat); sfx.beat(); }
+    }
+    if(!paused) stepFx(dt);
+    drawPlay(clock);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ===== boot ===== */
+async function boot(){
+  fit(); setSound(soundOn); setupLinks();
+  try{ await Promise.all(["700 20px Rajdhani","500 20px Rajdhani","500 14px 'Space Grotesk'","700 14px 'Space Grotesk'"].map(f=>document.fonts.load(f))); }catch(e){}
+  bakeAll();
+  const m=bakeMolecule(molMetoprolol(),{w:104,h:40},6); $("molimg").src=m.toDataURL("image/png");
+  newGame(false); state="menu";
+  requestAnimationFrame(t=>{ last=t; frame(t); });
+}
+boot();
+/* test hooks */
+window.__pf={ get G(){return G;}, get state(){return state;}, place, startRound, startTutorial, showDebrief, T, toArt, recGeom };
+</script>
+</body>
+</html>
