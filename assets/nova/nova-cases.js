@@ -1,6 +1,6 @@
 /* NOVA's Mystery Lab: case list and daily rotation. v001. No dependencies. Safe to delete.
  *
- * CLINICAL STATUS: all five cases approved 2026-12-01 by Eric Smith for general nursing educational practice.
+ * CLINICAL STATUS: all five cases approved 2026-12-01 for general nursing educational practice.
  * Reviewed against general nursing references. Not ATI-reviewed and not ATI-approved.
  *
  * Publishing rules (enforced in nova-lab.js):
