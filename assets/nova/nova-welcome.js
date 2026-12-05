@@ -6,6 +6,8 @@
   var KEY = "nova-bubble-dismissed";
   var LAB_KEY = "nova-lab-invite-dismissed-on"; /* local calendar date, so the invitation returns the next day */
   var LAB = !!(window.NovaLab && window.NovaLab.available());
+  /* Arcade LIVE: when the homepage already shows today's case card, the bubble just says hello. */
+  var INVITE = LAB && !document.getElementById("liveNova");
 
   function today() {
     var d = new Date();
@@ -13,11 +15,11 @@
     return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
   }
   function read() {
-    if (LAB) { try { return localStorage.getItem(LAB_KEY) === today(); } catch (e) { return false; } }
+    if (INVITE) { try { return localStorage.getItem(LAB_KEY) === today(); } catch (e) { return false; } }
     try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; }
   }
   function write() {
-    if (LAB) { try { localStorage.setItem(LAB_KEY, today()); } catch (e) {} return; }
+    if (INVITE) { try { localStorage.setItem(LAB_KEY, today()); } catch (e) {} return; }
     try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
   }
 
@@ -46,7 +48,7 @@
     menu.appendChild(link);
 
     var bubble = el("div", "nova-welcome__bubble");
-    if (LAB) {
+    if (INVITE) {
       bubble.appendChild(document.createTextNode("New mystery today! Can you crack the case?"));
       var openCase = el("button", "nova-welcome__open", { type: "button" });
       openCase.textContent = "Open case";
@@ -84,13 +86,17 @@
     document.body.appendChild(root);
 
     /* Step aside while the web demo is on screen so NOVA never covers game buttons. */
-    var demo = document.getElementById("play");
-    if (demo && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        var on = entries[0].isIntersecting;
+    /* Arcade LIVE: also step aside while the featured game card and its Play button are on screen. */
+    var watch = [document.getElementById("play"), document.getElementById("live")].filter(Boolean);
+    if (watch.length && "IntersectionObserver" in window) {
+      var inView = {};
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { inView[en.target.id] = en.isIntersecting; });
+        var on = Object.keys(inView).some(function (k) { return inView[k]; });
         root.classList.toggle("nova-welcome--away", on);
         if (on) setMenu(false);
-      }, { rootMargin: "-72% 0px -8% 0px", threshold: 0 }).observe(demo); /* watches a band near the bottom of the screen, where NOVA sits */
+      }, { rootMargin: "-72% 0px -8% 0px", threshold: 0 }); /* watches a band near the bottom of the screen, where NOVA sits */
+      watch.forEach(function (n) { io.observe(n); });
     }
   }
 

@@ -12,11 +12,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assets/nova/nova-welcome.css">
 <link rel="stylesheet" href="assets/nova/nova-lab.css">
 <link rel="stylesheet" href="assets/vote/vote.css">
+<link rel="stylesheet" href="assets/live/live.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,50 +45,73 @@
 
 <main id="main">
 
-<section class="hero" aria-labelledby="hero-title">
-  <svg class="hero-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <radialGradient id="tun" cx="72%" cy="42%" r="70%"><stop offset="0%" stop-color="#5A1A2C"/><stop offset="35%" stop-color="#2A1220"/><stop offset="100%" stop-color="#08151C"/></radialGradient>
-      <radialGradient id="hOrb" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFC2C8"/><stop offset="45%" stop-color="#FF6978"/><stop offset="100%" stop-color="#A3263A"/></radialGradient>
-      <radialGradient id="bOrb" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#C9EEFF"/><stop offset="45%" stop-color="#55C9F4"/><stop offset="100%" stop-color="#1D6E93"/></radialGradient>
-      <linearGradient id="scrim" x1="0" x2="1"><stop offset="0%" stop-color="#08151C"/><stop offset="45%" stop-color="#08151C" stop-opacity="0.85"/><stop offset="72%" stop-color="#08151C" stop-opacity="0"/></linearGradient>
-      <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="60%" stop-color="#08151C" stop-opacity="0"/><stop offset="100%" stop-color="#08151C"/></linearGradient>
-    </defs>
-    <rect width="1440" height="900" fill="url(#tun)"/>
-    <g class="rings" fill="none" stroke="#FF6978">
-      <ellipse cx="1030" cy="400" rx="40" ry="28" stroke-opacity="0.6" stroke-width="2"/>
-      <ellipse cx="1030" cy="400" rx="95" ry="66" stroke-opacity="0.45" stroke-width="2"/>
-      <ellipse cx="1030" cy="400" rx="170" ry="118" stroke-opacity="0.32" stroke-width="2"/>
-      <ellipse cx="1030" cy="400" rx="275" ry="190" stroke-opacity="0.22" stroke-width="3"/>
-      <ellipse cx="1030" cy="400" rx="420" ry="290" stroke-opacity="0.15" stroke-width="4"/>
-      <ellipse cx="1030" cy="400" rx="620" ry="430" stroke-opacity="0.1" stroke-width="6"/>
-    </g>
-    <g font-family="IBM Plex Mono, monospace" font-weight="600" text-anchor="middle">
-      <g class="float f1"><circle cx="1210" cy="270" r="62" fill="url(#hOrb)"/><text x="1210" y="282" font-size="34" fill="#3A0A14">H+</text></g>
-      <g class="float f2"><circle cx="910" cy="580" r="78" fill="url(#bOrb)"/><text x="910" y="592" font-size="30" fill="#082A3A">HCO3</text></g>
-      <g class="float f3"><circle cx="1110" cy="490" r="34" fill="url(#hOrb)"/><text x="1110" y="497" font-size="18" fill="#3A0A14">H+</text></g>
-      <g class="float f1"><circle cx="1320" cy="660" r="96" fill="url(#hOrb)"/><text x="1320" y="674" font-size="44" fill="#3A0A14">H+</text></g>
-      <circle cx="985" cy="320" r="22" fill="url(#bOrb)"/><circle cx="1160" cy="420" r="16" fill="url(#bOrb)"/><circle cx="840" cy="250" r="28" fill="url(#bOrb)" fill-opacity="0.8"/>
-    </g>
-    <rect width="1440" height="900" fill="url(#scrim)"/>
-    <rect width="1440" height="900" fill="url(#fade)"/>
-  </svg>
-  <div class="wrap hero-copy">
-    <p class="eyebrow">Your body is the ultimate game world</p>
-    <span class="badge badge-yellow">Featured · Early Access</span>
-    <h1 id="hero-title">Acid-Base<br>Arcade</h1>
-    <p class="lead">Shrink into the bloodstream and blast acid and base invaders before the pH crashes. Read the ABG, call the diagnosis.</p>
-    <ul class="chips" aria-label="Game details">
-      <li>Meta Quest · VR</li>
-      <li>Web demo · free</li>
-      <li>Topic: pH and ABGs</li>
-    </ul>
-    <div class="btn-row">
-      <a class="btn btn-yellow" href="#play"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 L14 8 L3 14.5 Z" fill="currentColor"/></svg>Play the web demo</a>
-      <a class="btn btn-glass" href="#games">Explore games</a>
+<div class="live-strip" role="region" aria-label="Arcade live today">
+  <div class="wrap live-strip-row">
+    <span class="live-dot"><svg width="10" height="10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="#39F4A1"/></svg>Arcade live</span>
+    <span id="liveDate" class="live-strip-date"></span>
+    <span class="live-strip-item">Featured this week: <strong id="liveStripGame">Acid-Base Arcade</strong></span>
+    <span class="live-strip-item live-js-only" id="liveStripNova">Today's NOVA case: <strong id="liveStripCase">open the lab</strong></span>
+    <span class="live-strip-note">New featured game every Monday · new case every day</span>
+  </div>
+</div>
+
+<section class="live" id="live" aria-labelledby="live-title">
+  <div class="wrap">
+    <h1 id="live-title" class="live-h1">Medical science becomes <span class="live-hl">playable.</span></h1>
+    <div class="live-grid">
+      <article class="live-feat" id="liveFeat" data-game="acid-base" aria-labelledby="liveFeatTitle">
+        <div class="live-feat-art is-acid" id="liveFeatArt">
+          <img class="live-org live-lungs" src="assets/demo/lungs.png" alt="" width="824" height="752" decoding="async" fetchpriority="high">
+          <img class="live-org live-kidneys" src="assets/demo/kidneys.png" alt="" width="823" height="645" decoding="async">
+          <img class="live-ion live-ion-a" src="assets/demo/acid.png" alt="" width="678" height="680" decoding="async">
+          <img class="live-ion live-ion-b" src="assets/demo/base.png" alt="" width="682" height="617" decoding="async">
+          <img class="live-ion live-ion-c" src="assets/demo/co2.png" alt="" width="667" height="517" decoding="async">
+          <div class="live-gauge" aria-hidden="true">
+            <div class="live-gauge-bar"><span class="live-gauge-ok"></span></div>
+            <div class="live-gauge-labels"><span>pH 6.80</span><span class="live-gauge-normal">7.35 to 7.45 normal</span><span>7.80</span></div>
+          </div>
+        </div>
+        <div class="live-stamps">
+          <span class="live-stamp live-stamp-week" id="liveFeatWeek">Featured this week</span>
+          <span class="live-stamp live-stamp-go" id="liveFeatStatus">Play now · free</span>
+        </div>
+        <div class="live-feat-body">
+          <div class="live-feat-head">
+            <p class="live-kicker" id="liveFeatKicker">Web demo · pH and ABGs · 30-second rounds</p>
+            <h2 class="live-feat-title" id="liveFeatTitle">Acid-Base Arcade</h2>
+          </div>
+          <a class="live-btn live-btn-play" id="liveFeatPlay" href="#play"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span id="liveFeatCta">Play Acid-Base Arcade</span></a>
+          <div class="live-feat-info">
+            <p class="live-feat-blurb" id="liveFeatBlurb">Send ions to the lungs or kidneys before pH crashes. Then read the ABG.</p>
+            <p class="live-feat-note" id="liveFeatNote">Study aid, not medical advice.</p>
+          </div>
+        </div>
+      </article>
+
+      <div class="live-side">
+        <h2 class="live-side-head">Today at the arcade</h2>
+        <article class="live-nova live-js-only" id="liveNova" aria-labelledby="liveNovaTitle">
+          <img class="live-nova-img" src="assets/nova/nova-welcome.webp" alt="" width="240" height="373" decoding="async">
+          <p class="live-kicker">NOVA's Mystery Lab · today</p>
+          <h3 class="live-nova-title" id="liveNovaTitle">Today's case</h3>
+          <p class="live-nova-sub"><span id="liveNovaSubject">Clinical judgment</span> · about 2 minutes</p>
+          <button type="button" class="live-btn live-btn-white" id="liveNovaOpen">Open today's case</button>
+        </article>
+        <article class="live-more-box" aria-labelledby="liveMoreHead">
+          <h3 class="live-kicker" id="liveMoreHead">Also playable now</h3>
+          <ul class="live-more" id="liveMore">
+            <li><a class="live-more-row" href="pharma-force-beta/"><span class="live-more-name">Pharma Force</span><span class="live-stamp live-stamp-beta">Beta</span></a></li>
+            <li><a class="live-more-row" href="muscle-quest-beta/"><span class="live-more-name">Muscle Quest</span><span class="live-stamp live-stamp-beta">Beta</span></a></li>
+          </ul>
+          <a class="live-all" href="#games">See all 7 games <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
     </div>
   </div>
+  <svg class="live-edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V14 L1400 26 L1350 12 L1300 28 L1240 10 L1190 24 L1130 14 L1080 30 L1020 12 L960 26 L900 10 L850 24 L790 16 L730 30 L680 12 L620 26 L560 14 L500 28 L440 10 L390 24 L330 12 L270 30 L220 14 L160 26 L100 12 L50 28 L0 16 Z" fill="#F4EFE3"/></svg>
 </section>
+<script src="assets/live/live-data.js"></script>
+<script src="assets/live/live.js"></script>
 
 <section class="play" id="play" aria-labelledby="play-title">
   <div class="wrap play-grid">
@@ -160,11 +185,11 @@
 <section class="games" id="games" aria-labelledby="games-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="games-title">Game library</h2>
+      <div><p class="eyebrow eyebrow-gold">Explore the arcade</p><h2 id="games-title">More worlds to discover.</h2></div>
       <span class="mono-note">7 titles · 3 playable now</span>
     </div>
     <div class="game-grid">
-      <article class="game-card is-featured">
+      <article class="game-card">
         <div class="game-art art-acid">
           <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" font-family="IBM Plex Mono, monospace" font-weight="600" text-anchor="middle"><circle cx="200" cy="60" r="44" fill="#FF6978"/><text x="200" y="69" font-size="24" fill="#3A0A14">H+</text><circle cx="96" cy="112" r="34" fill="#55C9F4"/><text x="96" y="118" font-size="15" fill="#082A3A">HCO3</text><circle cx="270" cy="140" r="18" fill="#FF6978" fill-opacity="0.7"/><circle cx="40" cy="40" r="10" fill="#55C9F4" fill-opacity="0.7"/></svg>
           <span class="badge badge-yellow">Early Access</span>
