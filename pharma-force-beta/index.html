@@ -214,7 +214,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-off
 
       <div class="acts2">
         <button id="again" class="cta live"><span class="tri"></span>Play again</button>
-        <a id="fbBtn" class="ghost mint" href="#" target="_blank" rel="noopener">Want more levels? Give feedback</a>
+        <a id="fbBtn" class="ghost mint" href="#" target="_blank" rel="noopener noreferrer" aria-label="Give Feedback (optional survey, opens in a new tab)">Give Feedback</a>
         <a id="arcBtn" class="ghost" href="../">Back to Vitals Arcade</a>
       </div>
       <div class="foot" id="foot">Pharma Force: Beta Blockade is an abstract mechanism demonstration for nursing education. It is not a clinical treatment simulator, a dosing tool or medical advice. Pharmacology content comes from general references and is pending clinical review. Follow your course materials, your instructors and your facility's policies. © Vitals Arcade.</div>
@@ -229,7 +229,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-off
 "use strict";
 /* ===== editable settings ===== */
 const CONFIG = {
-  FEEDBACK_URL: "",          // paste the Google Form link here; the feedback button stays hidden until then
+  FEEDBACK_URL: "https://forms.gle/jUd6SBdGScuscipz9", // optional anonymous Google Form; button hidden if empty
   ARCADE_URL: "../",         // Vitals Arcade home, relative to /pharma-force-beta/
   CLINICAL_REVIEW_DONE: false // set true after the clinical review is complete
 };
