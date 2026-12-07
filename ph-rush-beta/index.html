@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>pH Rush | Vitals Arcade</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08151c;
+      --panel: rgba(8, 21, 28, 0.86);
+      --yellow: #ffd166;
+      --coral: #ff5d6c;
+      --cyan: #4cc9f0;
+      --text: #eaf2f5;
+      --muted: #9fb3bd;
+    }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; color: var(--text); }
+    body { font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; }
+
+    #unity-canvas { position: absolute; top: env(safe-area-inset-top, 0px); left: env(safe-area-inset-left, 0px); width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); display: block; background: #000; outline: none; touch-action: none; }
+
+    #loader {
+      position: absolute; inset: 0; z-index: 10;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background:
+        linear-gradient(180deg, rgba(8,21,28,0.55) 0%, rgba(8,21,28,0.80) 55%, rgba(8,21,28,0.97) 100%),
+        url("TemplateData/keyart.jpg") center / cover no-repeat, var(--bg);
+      transition: opacity 0.6s ease;
+    }
+    #loader.done { opacity: 0; pointer-events: none; }
+
+    .topbar { display: flex; align-items: center; padding: max(18px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) 18px max(24px, env(safe-area-inset-left, 0px)); }
+    .topbar img { height: 34px; width: auto; }
+
+    .center { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 max(24px, env(safe-area-inset-right, 0px)) 0 max(24px, env(safe-area-inset-left, 0px)); }
+    .presents { font-family: "Space Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: 0.32em; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+    .title { font-size: clamp(48px, 9vw, 104px); font-weight: 700; line-height: 0.95; color: var(--yellow); letter-spacing: 0.01em; text-shadow: 0 4px 24px rgba(0,0,0,0.6); }
+    .subtitle { font-size: clamp(16px, 2.4vw, 26px); font-weight: 700; color: var(--coral); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 6px; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
+
+    .progress-wrap { width: min(520px, 80vw); margin-top: 32px; }
+    .progress-label { display: flex; justify-content: space-between; font-family: "Space Mono", ui-monospace, monospace; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .progress-label b { color: var(--yellow); font-weight: 700; }
+    .bar { height: 14px; border-radius: 999px; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,209,102,0.35); overflow: hidden; }
+    .fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--coral), var(--yellow)); box-shadow: 0 0 16px rgba(255,209,102,0.55); transition: width 0.25s ease; }
+
+    .tip { margin-top: 18px; min-height: 2.6em; max-width: 560px; font-size: 15px; color: var(--text); opacity: 0.92; }
+    .tip span { color: var(--cyan); font-weight: 700; }
+
+    .footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 16px max(24px, env(safe-area-inset-right, 0px)) max(18px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px)); font-family: "Space Mono", ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+    .footer .tag { color: var(--yellow); }
+
+    #error {
+      display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 20;
+      width: min(520px, 86vw); padding: 22px 24px; border-radius: 14px;
+      background: var(--panel); border: 1px solid rgba(255,93,108,0.6); box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      font-size: 15px; line-height: 1.45;
+    }
+    #error h2 { margin: 0 0 8px; font-size: 20px; color: var(--coral); }
+    #error code { display: block; margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(0,0,0,0.35); font-family: "Space Mono", ui-monospace, monospace; font-size: 12px; color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+    #error button { margin-top: 14px; padding: 9px 18px; border: 0; border-radius: 999px; background: var(--yellow); color: #111; font: 700 14px "Space Grotesk", system-ui, sans-serif; cursor: pointer; }
+
+    @media (max-height: 520px) {
+      .progress-wrap { margin-top: 18px; }
+      .tip { margin-top: 10px; }
+      .topbar img { height: 26px; }
+    }
+
+    /* Phone loader (Dec 1 2026, slice 1). Shows the whole key art instead of cropping it, and hides the HTML title because the art
+       already contains the game title. Desktop and iPad keep the cover layout above: this only matches phone portrait (width up to
+       600) and short landscape windows (height up to 520, same limit as the block above). */
+    .keyart { display: none; }
+    .presents-top { display: none; }
+    @media (orientation: portrait) and (max-width: 600px), (orientation: landscape) and (max-height: 520px) {
+      #loader { background: var(--bg); overflow: hidden; }
+      #loader::before { content: ""; position: absolute; inset: -24px; z-index: 0; background: url("TemplateData/keyart.jpg") center / cover no-repeat; filter: blur(18px) brightness(0.45); }
+      #loader::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+      #loader > .topbar, #loader > .center, #loader > .footer { position: relative; z-index: 3; }
+      .keyart { display: block; position: relative; z-index: 1; }
+      .presents, .title, .subtitle { display: none; }
+      /* Dec 2 2026: phones keep the "Vitals Arcade presents" line, shown above the key art. */
+      .presents-top { display: block; position: relative; z-index: 3; text-align: center; font-family: "Space Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--text); opacity: 0.9; margin: 4px 0 10px; text-shadow: 0 2px 10px rgba(0,0,0,0.7); }
+    }
+    @media (orientation: portrait) and (max-width: 600px) {
+      #loader { justify-content: flex-start; }
+      .keyart { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+      #loader::after { background: linear-gradient(180deg, rgba(8,21,28,0) 0%, rgba(8,21,28,0.55) 55%, rgba(8,21,28,0.9) 100%); }
+      .center { flex: 1; justify-content: center; }
+      .progress-wrap { margin-top: 0; width: min(520px, 88vw); }
+      .footer { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      .keyart { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+      #loader::after { background: linear-gradient(180deg, rgba(8,21,28,0.15) 0%, rgba(8,21,28,0.35) 40%, rgba(8,21,28,0.88) 80%, rgba(8,21,28,0.97) 100%); }
+      #loader > .topbar { position: absolute; top: 0; left: 0; }
+      .presents-top { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); left: 0; right: 0; margin: 0; }
+      .center { margin-top: auto; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+  <div id="loader">
+    <div class="topbar"><img src="TemplateData/vitals-arcade-logo.png" alt="Vitals Arcade"></div>
+    <div class="presents-top">Vitals Arcade presents</div>
+    <img class="keyart" src="TemplateData/keyart.jpg" alt="" decoding="async">
+
+    <div class="center">
+      <div class="presents">Vitals Arcade presents</div>
+      <div class="title">pH RUSH</div>
+      <div class="subtitle">Bloodstream Breakdown</div>
+
+      <div class="progress-wrap">
+        <div class="progress-label"><span id="status">Loading the bloodstream</span><b id="pct">0%</b></div>
+        <div class="bar"><div class="fill" id="fill"></div></div>
+      </div>
+
+      <div class="tip" id="tip"></div>
+    </div>
+
+    <div class="footer">
+      <div><span class="tag">Medical science becomes playable.</span></div>
+      <div id="input-hint">Plays best with a controller or keyboard</div>
+    </div>
+  </div>
+
+  <div id="error">
+    <h2>Reddy hit a clot</h2>
+    <div>The game could not start in this browser. Try reloading the page. If it keeps happening, send a screenshot of this box to Vitals Arcade.</div>
+    <code id="error-text"></code>
+    <button onclick="location.reload()">Reload</button>
+  </div>
+
+  <script>
+    var tips = [
+      "Normal blood pH is <span>7.35 to 7.45</span>. Keep Reddy in the green.",
+      "Below 7.35 is <span>ACIDIC</span>. Above 7.45 is <span>ALKALINE</span>.",
+      "Some hazards push pH <span>down</span>. Others push it <span>up</span>. Dodge them!",
+      "Helpful pickups pull pH back toward <span>NORMAL</span>.",
+      "The <span>Super Reddy</span> meter only charges while pH is NORMAL.",
+      "Grab pulse orbs in a row to build a <span>combo</span>."
+    ];
+    var tipEl = document.getElementById("tip");
+    var tipIndex = Math.floor(Math.random() * tips.length);
+    function nextTip() { tipEl.innerHTML = tips[tipIndex % tips.length]; tipIndex++; }
+    nextTip();
+    var tipTimer = setInterval(nextTip, 4500);
+
+    var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+                   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    var canvas = document.getElementById("unity-canvas");
+    var loader = document.getElementById("loader");
+    var fill = document.getElementById("fill");
+    var pct = document.getElementById("pct");
+    var statusEl = document.getElementById("status");
+
+    function showError(msg) {
+      document.getElementById("error-text").textContent = String(msg);
+      document.getElementById("error").style.display = "block";
+      statusEl.textContent = "Could not start";
+    }
+
+    // Unity calls this for warnings and errors. Warnings go to the console only.
+    function unityShowBanner(msg, type) {
+      if (type === "error") showError(msg); else console.warn(msg);
+    }
+
+
+    // Best-effort orientation unlock (Dec 1 2026, slice 1). itch.io's fullscreen wrapper may lock the screen to landscape from the
+    // page that holds this game. Asking the browser to unlock may do nothing from inside that frame, so this is an experiment: every
+    // call is wrapped, runs on a timer, and can never stop the game from loading. Results go to the console as "[pH Rush orientation]"
+    // and to window.pHRushOrientation. Add ?orientdebug=1 to the page address to also see the log on screen (direct hosting only).
+    var orientLog = window.pHRushOrientation = { attempts: 0, ok: 0, errors: [], events: [] };
+    function orientNote(msg) {
+      try {
+        var line = Math.round(performance.now()) + "ms " + msg;
+        orientLog.events.push(line);
+        if (orientLog.events.length > 40) orientLog.events.shift();
+        console.log("[pH Rush orientation] " + msg);
+        var box = document.getElementById("orient-debug");
+        if (box) box.textContent = orientLog.events.slice(-6).join("\n");
+      } catch (e) { }
+    }
+    function tryUnlockOrientation(why) {
+      try {
+        orientLog.attempts++;
+        var o = window.screen && screen.orientation;
+        if (!o || typeof o.unlock !== "function") { orientNote("unlock not available (" + why + ")"); return; }
+        o.unlock();
+        orientLog.ok++;
+        orientNote("unlock called (" + why + "), type=" + o.type + ", fullscreen=" + !!(document.fullscreenElement || document.webkitFullscreenElement));
+      } catch (e) {
+        orientLog.errors.push(String(e));
+        orientNote("unlock failed (" + why + "): " + e);
+      }
+    }
+    function scheduleUnlock(why) {
+      [0, 400, 1500, 3500].forEach(function (ms) { setTimeout(function () { tryUnlockOrientation(why + "+" + ms); }, ms); });
+    }
+    try {
+      if (/[?&]orientdebug=1/.test(location.search)) {
+        var dbg = document.createElement("pre");
+        dbg.id = "orient-debug";
+        dbg.style.cssText = "position:fixed;left:6px;bottom:6px;z-index:99;margin:0;padding:6px 8px;max-width:92vw;font:11px/1.3 ui-monospace,monospace;color:#eaf2f5;background:rgba(0,0,0,0.7);border-radius:6px;pointer-events:none;white-space:pre-wrap";
+        document.body.appendChild(dbg);
+      }
+      orientNote("start, type=" + (screen.orientation ? screen.orientation.type : "n/a") + ", " + window.innerWidth + "x" + window.innerHeight);
+      scheduleUnlock("load");
+      document.addEventListener("fullscreenchange", function () { scheduleUnlock("fullscreenchange"); });
+      document.addEventListener("webkitfullscreenchange", function () { scheduleUnlock("webkitfullscreenchange"); });
+      window.addEventListener("pointerdown", function once() { window.removeEventListener("pointerdown", once); scheduleUnlock("first tap"); }, { passive: true });
+      if (screen.orientation && screen.orientation.addEventListener) {
+        screen.orientation.addEventListener("change", function () { orientNote("orientation changed to " + screen.orientation.type + ", " + window.innerWidth + "x" + window.innerHeight); });
+      }
+    } catch (e) { try { console.warn("[pH Rush orientation] setup failed: " + e); } catch (e2) { } }
+
+    var buildUrl = "Build";
+    var config = {
+      arguments: [],
+      dataUrl: buildUrl + "/Web_v0.13.0.data.unityweb",
+      frameworkUrl: buildUrl + "/Web_v0.13.0.framework.js.unityweb",
+      codeUrl: buildUrl + "/Web_v0.13.0.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Vitals Arcade",
+      productName: "pH Rush",
+      productVersion: "0.13.0",
+      showBanner: unityShowBanner,
+    };
+
+    // Phones and tablets (Dec 2 2026): 1x made phone text blurry (an S23 screen is about 3x). Use the real density, at most 2x,
+    // and only while the canvas stays under about 1.6 megapixels. Phones land near 2x; an iPad lands near 1.3x (it was 1x, 2x would be about 3.9 megapixels).
+    if (isMobile) {
+      var cssPx = Math.max(1, window.innerWidth * window.innerHeight);
+      var budget = Math.sqrt(1600000 / cssPx);
+      config.devicePixelRatio = Math.max(1, Math.min(window.devicePixelRatio || 1, 2, budget));
+      console.log("[pH Rush] render density " + config.devicePixelRatio.toFixed(2) + " (device " + (window.devicePixelRatio || 1) + ")");
+    }
+
+    var script = document.createElement("script");
+    script.src = buildUrl + "/Web_v0.13.0.loader.js";
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (progress) {
+        var p = Math.round(progress * 100);
+        fill.style.width = p + "%";
+        pct.textContent = p + "%";
+        if (p >= 90) statusEl.textContent = "Warming up Reddy";
+      }).then(function (unityInstance) {
+        window.unityInstance = unityInstance;
+        fill.style.width = "100%";
+        pct.textContent = "100%";
+        clearInterval(tipTimer);
+        loader.classList.add("done");
+        setTimeout(function () { loader.style.display = "none"; }, 700);
+        canvas.focus();
+        scheduleUnlock("game ready");
+      }).catch(function (message) {
+        showError(message);
+      });
+    };
+    script.onerror = function () { showError("The game files did not download. Check your connection and reload."); };
+    document.body.appendChild(script);
+
+    // Keep keyboard and controller focus on the game after a tap or click.
+    canvas.addEventListener("pointerdown", function () { canvas.focus(); });
+  </script>
+</body>
+</html>
