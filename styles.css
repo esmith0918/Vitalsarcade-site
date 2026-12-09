@@ -231,6 +231,8 @@ kbd{font-family:var(--f-mono);font-size:.85em;padding:1px 6px;border-radius:5px;
 .game-art.art-pf{height:auto;aspect-ratio:16/9}
 .game-art.art-pf .badge{top:auto;left:auto;right:12px;bottom:12px}
 .game-art.art-phrush .badge{top:auto;bottom:12px}
+.game-art.art-is{height:auto;aspect-ratio:16/9}
+.game-art.art-is .badge{top:auto;bottom:12px}
 .game-art .badge{position:absolute;left:14px;top:14px}
 .art-acid{background:#3A1422}.art-ion{background:#0F3343}.art-heart{background:#2B1520}.art-shift{background:#2E2A14}
 .game-body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
