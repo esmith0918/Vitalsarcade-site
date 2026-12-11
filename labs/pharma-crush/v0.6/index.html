@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08151C">
+  <meta name="description" content="Make a little chemistry. Match medication classes, spark satisfying chains, and take on the cardiovascular campaign in Pharma Crush.">
+  <title>Pharma Crush v0.6 · Smart Capsules | Vitals Arcade</title>
+  <style>
+    @font-face{font-family:Capsule;src:url(data:font/woff2;base64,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) format('woff2');font-weight:700;font-display:swap}
+    /* Rajdhani font license
+Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com) Rajdhani-Regular.ttf: Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com) Rajdhani-Medium.ttf: Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com) Rajdhani-SemiBold.ttf: Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com) Rajdhani-Bold.ttf: Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+*/
+:root{color-scheme:dark;--navy:#08151c;--mint:#39f4a1;--sky:#55c9f4;--yellow:#ffd166;--muted:#99b1b9;--line:#29404a;--capsule-height:55px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f2f8f7;background:var(--navy)}
+*{box-sizing:border-box}body{margin:0;min-width:280px;background:radial-gradient(ellipse at 78% 22%,#12343b80,transparent 55%),var(--navy)}button,input{font:inherit}button,a,input,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer;color:inherit}button:disabled{cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}button{border:1px solid var(--line);border-radius:12px;background:#112730;min-height:44px}button:disabled{opacity:.45}a{color:var(--sky);text-underline-offset:4px}p{line-height:1.5}h1,h2,p{margin:0}[hidden]{display:none!important}.app{max-width:1180px;margin:auto;padding:0 32px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);position:relative;z-index:5}.brand{display:flex;gap:9px;align-items:center;text-decoration:none;color:#f3faf7;font-size:12px;font-weight:850;letter-spacing:2px;line-height:1.12}.brand svg{width:36px;height:36px}.brand>span>span{display:block;color:var(--mint)}.edition{display:flex;align-items:center;gap:9px;color:#b3c5cb;font-size:9px;font-weight:750;letter-spacing:1.8px}.edition>span{color:var(--mint);padding:6px 9px;border:1px solid #315548;border-radius:6px;letter-spacing:0}.edition i,.tray-bottom i{width:5px;height:5px;background:var(--mint);border-radius:50%;display:inline-block}.settings{position:relative}.settings summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:20px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;font-size:12px;font-weight:650;background:#0f252d}.settings summary::-webkit-details-marker{display:none}.settings summary span{font-size:20px;color:var(--mint)}.settings-menu{position:absolute;right:0;top:55px;width:300px;padding:18px;border:1px solid #3a5a66;border-radius:14px;background:#102630;box-shadow:0 16px 50px #0009}.settings-menu>strong{display:block;font-size:14px;color:var(--yellow);margin-bottom:8px}.settings-menu label{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px;font-weight:700}.settings-menu label:last-child{border-bottom:0}.settings-menu small{display:block;max-width:205px;font-size:10px;font-weight:400;color:#b0c6ce;margin-top:4px;line-height:1.5}.settings-menu input{width:24px;height:24px;flex-shrink:0;accent-color:var(--mint)}.intro{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 0 24px}.eyebrow{color:var(--mint);font-size:9px;letter-spacing:1.6px;font-weight:800}.intro h1{font-family:Capsule,"Arial Narrow",sans-serif;font-size:64px;line-height:.95;font-weight:700;letter-spacing:-1.5px;margin-top:10px}.intro h1 span{color:var(--yellow)}.intro sup{font:10px system-ui;letter-spacing:0;vertical-align:top;display:inline-block;margin:5px 0 0 8px;color:#86a4af}.intro-note{color:#afc4cb;font-size:12px;line-height:1.6;text-align:right}.game-layout{display:grid;grid-template-columns:268px minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"setup arena" "mission arena";gap:22px 30px;align-items:start}.setup{grid-area:setup}.section-title{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:8px;letter-spacing:1.2px;font-weight:800;color:#a9bdc6;margin-bottom:14px}.world-tag{color:var(--mint)}.route{display:grid;gap:7px}.route button{position:relative;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:10px 12px;text-align:left;border-color:#233f4c;background:#0e242d;min-height:53px}.route button[aria-current="step"]{border-color:var(--mint);background:linear-gradient(115deg,#173d35,#10262e)}.route button:disabled{opacity:.55}.route button[aria-current="step"]:disabled{opacity:1}.route .stage-number{font-family:Capsule,sans-serif;font-size:24px;color:#6b8790}.route button[aria-current="step"] .stage-number{color:var(--mint)}.route .stage-name{font-size:12px;line-height:1.3;font-weight:700}.route .stage-stars{font-size:12px;letter-spacing:1px;color:var(--yellow)}.route .locked{font:8px system-ui;letter-spacing:.5px;color:#89a5b1}.mode-picker{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#061118;border:1px solid #203c47;border-radius:12px;margin:17px 0 12px}.mode-picker button{border:0;min-height:53px;padding:7px;background:none;border-radius:8px}.mode-picker button[aria-pressed="true"]{background:#1a3540;box-shadow:0 1px 4px #0007}.mode-picker b{display:block;font-size:13px}.mode-picker small{display:block;font-size:9px;color:#afc7cf;margin-top:2px}.primary{border:0;border-radius:10px;min-height:49px;padding:12px 18px;background:var(--mint);color:#08251d;display:flex;align-items:center;justify-content:space-between;gap:20px;font-weight:800;font-size:13px;box-shadow:0 4px 0 #1b7151,0 5px 18px #39f4a113;transition:transform .15s,box-shadow .15s}.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #1b7151}.primary:disabled{opacity:.5}.primary span{font-size:20px;line-height:1}.setup>.primary{width:100%}.quiet{padding:8px 4px;border:0;background:transparent;color:#afc7cf;font-size:11px;min-height:44px;text-decoration:underline;text-underline-offset:4px}.setup>.quiet{width:100%;margin-top:6px}.setup-tip{font-size:10px;color:var(--muted);line-height:1.65;margin-top:14px}.mission{grid-area:mission;border-top:1px solid var(--line);padding-top:18px}.mission h2{font-family:Capsule,sans-serif;font-size:29px;line-height:1.05;color:var(--yellow);margin-bottom:6px}.mission>p{font-size:11px;color:#a8c1cb;line-height:1.6}.mission .section-title{font-size:8px}.objective{margin-top:14px}.objective-head{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:11px;line-height:1.4}.objective-head>span{max-width:195px}.objective-head b{white-space:nowrap;font-family:Capsule,sans-serif;font-size:17px;color:var(--yellow)}.objective.done .objective-head b{color:var(--mint)}.objective.waiting{opacity:.5}.objective.active .objective-head>span{color:var(--mint)}.goal-track{height:4px;background:#1b3540;border-radius:5px;margin-top:6px;overflow:hidden}.goal-track i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#26b7b0,var(--mint));transition:width .35s ease}.boss-phase{margin-top:12px;color:var(--mint);font-size:11px;line-height:1.5;font-weight:750}.body-response{border:1px solid #284b54;border-radius:13px;background:linear-gradient(145deg,#132f38,#0c2028);padding:12px;display:flex;gap:11px;align-items:center;margin-top:23px;min-height:126px}.response-art{width:60px;flex-shrink:0;color:var(--mint)}.response-art svg{display:block;width:100%;height:auto}.body-response .eyebrow{display:block;font-size:8px;letter-spacing:.8px;color:var(--sky)}.body-response b{display:block;font-size:13px;line-height:1.35;margin:5px 0}.body-response small{display:block;font-size:10px;line-height:1.5;color:#b0c6ce}.mission .science-note{font-size:9px;margin-top:10px;line-height:1.7;color:#91aab5}.reference{font-size:10px;line-height:1.65;color:#9fbac5;margin-top:14px}.reference summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;color:#b7d1db}.reference summary:before{content:"+";color:var(--mint);font-size:16px}.reference[open] summary:before{content:"−"}.reference a{display:block;margin:8px 0}.reference p{margin:8px 0}.arena{grid-area:arena;min-width:0}.scoreboard{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:0 8px 15px}.scoreboard>div:last-child{text-align:right}.scoreboard .moves{text-align:center;border-inline:1px solid #29434e}.scoreboard span{font-size:8px;font-weight:750;letter-spacing:1.3px;color:#9eb8c5;display:block}.scoreboard b{display:block;font-family:Capsule,sans-serif;font-size:34px;line-height:1.1;margin-top:2px;font-variant-numeric:tabular-nums}.scoreboard .moves b{color:var(--yellow)}.scoreboard .moves.low b{color:#ff9da4}.playfield{position:relative;border:1px solid #35515a;border-radius:20px;background:linear-gradient(145deg,#193740,#0b232d 46%,#123038);box-shadow:inset 0 1px 0 #ffffff12,0 14px 35px #0004;isolation:isolate;overflow:hidden}.tray-top,.tray-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px 12px;font-size:8px;letter-spacing:1.3px;font-weight:800;color:#a4c4cb}.tray-top{min-height:41px}.tray-top .combo{color:var(--yellow);text-align:right;letter-spacing:.8px}.tray-bottom{padding:12px 18px 14px;font-size:7px;color:#90b4bc}.tray-bottom span:first-child{display:flex;align-items:center;gap:7px}.board-viewport{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:4px 13px 8px}.board-viewport::-webkit-scrollbar{display:none}.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(8,var(--capsule-height));gap:8px;padding:3px;min-width:0;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse,#51c3a009 0,transparent 70%)}.tile{--c:#8ba0a9;--ink:#29414e;--glow:#d9e5eb;position:relative;min-width:0;width:100%;height:var(--capsule-height);min-height:0;padding:7px 5px 5px;border-radius:999px;border:2px solid var(--c);background:linear-gradient(175deg,#fff 10%,#f4f7f5 52%,#e2e9e9);color:#283f48;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 #b7cbd34f,0 3px 0 #0006,0 4px 8px #0002;font-family:Capsule,"Arial Narrow",sans-serif;font-weight:700;cursor:pointer;will-change:auto;opacity:1!important;line-height:1.05;transition:box-shadow .15s,border-color .15s;overflow:visible}.tile:before{content:"";position:absolute;inset:4px 15% auto;height:6px;pointer-events:none;border-radius:50%;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:.8}.tile:disabled{color:#283f48}.drugname{display:inline-block;max-width:none;white-space:nowrap;word-break:normal;overflow-wrap:normal;hyphens:none;line-height:1.15;font-size:22px;letter-spacing:0;font-weight:700;position:relative}.drugname strong{font-weight:700;color:var(--ink);background:none;border:0;border-radius:0;padding:0}.class-symbol{display:block;line-height:1;font:700 6px system-ui;letter-spacing:1.6px;color:var(--ink);margin-top:3px}.tile.recall .class-symbol{visibility:hidden}.tile.recall .drugname strong{color:inherit}.tile.selected{border-color:#fff;box-shadow:0 0 0 2px #08151c,0 0 0 4px var(--yellow),0 0 24px #ffd16644;z-index:2;background:#fff9dc}.tile.hint{outline:2px dashed var(--yellow);outline-offset:3px;z-index:1}.tile.matching{z-index:3;border-color:var(--ink);box-shadow:0 0 0 2px var(--glow),0 0 25px var(--glow),inset 0 0 13px #fff}.tile.matching .drugname strong{color:var(--ink);text-shadow:0 0 5px var(--glow),0 0 12px var(--glow);animation:suffix-glow .48s ease-out both}.tile.matching .class-symbol{visibility:visible;color:var(--ink)}.tile.burst{animation:capsule-burst .18s ease-in forwards}.tile.invalid{animation:invalid .25s ease}.board.large{min-width:560px;--capsule-height:64px}.board.large .class-symbol{font-size:8px;margin-top:4px}.board-pan{display:flex;align-items:center;gap:10px;padding:4px 18px 0;font-size:10px;color:#c0d5d9;min-height:44px}.board-pan label{white-space:nowrap}.board-pan input{width:100%;accent-color:var(--mint);min-width:50px;height:32px}.fx-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:6}.particle{position:absolute;width:5px;height:5px;background:var(--p);border-radius:2px;box-shadow:0 0 6px var(--p)}.score-popup{position:absolute;font-family:Capsule,sans-serif;font-size:34px;font-weight:700;color:#fff9d8;text-shadow:0 2px 0 #234047,0 0 14px #ffd166aa;white-space:nowrap}.welcome{position:absolute;inset:42px 0 30px;display:grid;place-items:center;background:#08151c96;z-index:4}.welcome>div{max-width:280px;width:85%;padding:26px;border:1px solid #3d615e;border-radius:18px;background:linear-gradient(145deg,#173b3f,#102630);box-shadow:0 15px 40px #0007;text-align:center}.welcome-icon{font-size:36px;color:var(--yellow);display:block;margin-bottom:9px}.welcome strong{font-family:Capsule,sans-serif;font-size:40px}.welcome p{font-size:13px;color:#bcd3d8;margin:7px 0 20px}.welcome .primary{width:100%;font-size:12px}.message{font-size:11px;line-height:1.5;color:#c0d5dd;min-height:43px;padding:12px 4px 8px}.tools{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:7px}.tools button{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 6px;min-height:48px;background:#102b34;font-size:11px;border-color:#31505c}.tools button>span{font-size:19px;color:var(--sky)}.tools b{font-size:10px;color:var(--mint)}.tools #blast{border-color:#56725a}.tools #blast>span{color:var(--yellow);font-size:24px}.tools #blast>i{position:absolute;bottom:0;left:0;width:0;height:3px;background:var(--mint);transition:width .35s}.tools #blast.ready{border-color:var(--yellow);box-shadow:0 0 20px #ffd16620}.tools #blast.ready b{color:var(--yellow)}.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:16px;padding:0 4px;color:#b6cdd6;font-size:10px;line-height:1.5}.legend span{display:flex;gap:5px;align-items:center}.legend i{font-style:normal;font-weight:800;font-size:8px;border:1px solid var(--c);color:var(--c);border-radius:4px;padding:2px 4px;min-width:24px;text-align:center}.legend em{font-style:normal;color:#7995a0;font-size:10px}.result{margin-top:18px;padding:25px;border:1px solid var(--mint);border-radius:16px;background:linear-gradient(150deg,#173d36,#102630);text-align:center}.result-stars{color:var(--yellow);font-size:35px;letter-spacing:7px;margin-bottom:10px}.result h2{font-family:Capsule,sans-serif;font-size:40px;margin:5px 0}.result>p:not(.eyebrow){font-size:13px;color:#bfd6dd;line-height:1.7}.result .primary{margin:18px auto 0;min-width:205px}.result .quiet{display:block;margin:5px auto 0}footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);margin-top:35px;padding:22px 0 30px}footer>span{font-size:8px;font-weight:750;letter-spacing:1.5px;color:#91aab5}footer nav{display:flex;flex-wrap:wrap;gap:15px;font-size:10px}footer small{color:#8ca7b2;font-size:9px;width:100%}
+@keyframes suffix-glow{0%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 5px var(--glow),0 0 13px var(--glow)}100%{text-shadow:0 0 6px var(--glow)}}@keyframes capsule-burst{to{transform:scale(.72);opacity:0}}@keyframes invalid{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@keyframes response-pop{from{opacity:.5;transform:scale(.88)}to{opacity:1;transform:scale(1)}}.response-art.active svg{animation:response-pop .45s ease-out}.combo.active{color:#fff0b8;text-shadow:0 0 12px #ffd16688}.scoreboard .score-bump{animation:response-pop .2s ease-out}.tile.burst{opacity:1}.tile.burst:disabled{opacity:1}
+@media(hover:hover){.tile:not(:disabled):hover{background:#fff;box-shadow:0 0 15px #ffffff20,inset 0 -3px 0 #b7cbd34f,0 3px 0 #0006}.primary:hover{filter:brightness(1.08)}.route button:not(:disabled):hover{border-color:#6a9c9f}}
+@media(min-width:1280px){:root{--capsule-height:58px}.app{padding-inline:36px}}
+@media(max-width:900px) and (min-width:701px){.app{padding-inline:22px}.game-layout{grid-template-columns:225px minmax(0,1fr);gap:22px 20px}.intro h1{font-size:58px}.route button{padding-inline:9px}.route .stage-name{font-size:11px}.route .stage-stars{font-size:10px}.board{gap:6px}.board-viewport{padding-inline:9px}.class-symbol{font-size:5px}.drugname{font-size:18px}.tools button{font-size:10px;gap:4px}}
+@media(max-width:700px){:root{--capsule-height:47px}.app{max-width:570px;padding-inline:14px}.masthead{padding:14px 0;gap:10px}.brand svg{width:31px;height:31px}.brand{font-size:10px;letter-spacing:1.6px;gap:7px}.edition{font-size:7px;letter-spacing:1px;gap:6px}.edition>span{padding:5px}.edition i{display:none}.settings summary{padding-inline:11px;gap:10px;font-size:11px}.settings-menu{width:min(300px,calc(100vw - 28px))}.intro{padding:22px 0 20px}.intro h1{font-size:50px;letter-spacing:-1px}.intro .eyebrow{font-size:7px;letter-spacing:1px}.intro sup{margin-left:5px;font-size:8px}.intro-note{display:none}.game-layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"setup" "arena" "mission";gap:20px}.setup>.section-title{margin-bottom:9px;font-size:8px}.route{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.route button{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:9px 4px;min-height:83px;text-align:center;border-radius:11px}.route .stage-number{font-size:17px;line-height:1}.route .stage-name{font-size:10px;line-height:1.3}.route .stage-stars{font-size:11px;line-height:1}.route .locked{font-size:7px}.mode-picker{margin:12px 0;gap:4px}.mode-picker button{min-height:44px}.mode-picker b{font-size:12px}.mode-picker small{font-size:9px}.setup>.primary{min-height:46px}.setup-tip{margin-top:11px;font-size:10px;text-align:center}.scoreboard{padding-bottom:12px}.scoreboard b{font-size:31px}.scoreboard span{font-size:7px;letter-spacing:.8px}.playfield{border-radius:17px}.tray-top{padding:12px 13px 9px;min-height:34px;font-size:7px;letter-spacing:.7px}.tray-top .combo{letter-spacing:.6px;font-size:7px}.board-viewport{padding:4px 7px 6px}.board{gap:6px 4px;padding:3px}.tile{padding:6px 2px 4px;border-width:1.5px;box-shadow:inset 0 2px 0 #fff,inset 0 -2px 0 #b7cbd34f,0 2px 0 #0006,0 3px 7px #0003}.drugname{font-size:16px}.class-symbol{font-size:5px;letter-spacing:.8px;margin-top:3px}.board.large{gap:8px;min-width:560px}.board.large .tile{padding-inline:6px}.board.large .class-symbol{font-size:8px}.tray-bottom{padding:8px 13px 11px;font-size:6px}.message{font-size:10px;min-height:43px}.tools{gap:5px}.tools button{font-size:10px;gap:6px;padding-inline:4px}.tools button>span{font-size:17px}.tools b{font-size:9px}.legend{font-size:9px;gap:7px 12px;margin-top:12px}.legend i{font-size:7px;padding:1px 3px;min-width:22px}.legend em{font-size:9px}.mission{padding-top:21px}.mission h2{font-size:29px}.mission>p{font-size:12px}.mission .objective-head{font-size:12px}.mission .objective-head>span{max-width:none}.objective-head b{font-size:18px}.body-response{min-height:104px}.response-art{width:75px}.body-response b{font-size:15px}.body-response .eyebrow{font-size:9px}.body-response small{font-size:11px}.mission .science-note{font-size:10px}.reference{font-size:11px}footer{margin-top:25px;padding-bottom:25px}footer nav{gap:12px;font-size:10px}.welcome{inset:34px 0 28px}}
+@media(max-width:360px){.app{padding-inline:9px}.edition{display:none}.intro h1{font-size:45px}.intro .eyebrow{font-size:6.5px}.board{gap:6px 3px;padding:2px}.board-viewport{padding-inline:5px}.tools button{gap:4px}.tools b{font-size:8px}.class-symbol{font-size:5px}.tray-top{font-size:6px}.tray-top .combo{font-size:6px}.route .stage-name{font-size:9px}}
+html[data-motion="reduced"] *,html[data-motion="reduced"] *:before,html[data-motion="reduced"] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html[data-motion="reduced"] .tile.matching{box-shadow:0 0 0 2px var(--glow)}html[data-motion="reduced"] .tile.matching .drugname strong{text-shadow:none}html[data-motion="reduced"] .tile.burst{opacity:1}
+
+/* Keep mission feedback within the play area, with no interruption to the puzzle. */
+.arena { position: relative; }
+.mission-rail { position: relative; margin-bottom: 12px; }
+.nearby-goals { display: grid; grid-template-columns: repeat(var(--goal-count, 3), minmax(0, 1fr)); gap: 7px; }
+.goal-chip { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; min-height: 45px; padding: 7px 10px; overflow: hidden; border: 1px solid #37505a; border-radius: 10px; background: #102a33; }
+.goal-chip > span { font-size: 10px; line-height: 1.25; color: #c1d4d9; }
+.goal-chip > b { font-family: Capsule, sans-serif; font-size: 19px; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--goal-color); }
+.goal-chip > i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--goal-color); transition: width .25s ease; }
+.goal-chip.done { border-color: #39b88b; background: #13382f; }
+.goal-chip.done > b { color: var(--mint); }
+.goal-chip.waiting { opacity: .5; }
+.milestone { position: absolute; inset: 0; display: flex; align-items: center; gap: 10px; min-height: 45px; padding: 7px 13px; border: 1px solid #8effc7; border-radius: 10px; background: #c5ffdf; color: #10382a; box-shadow: 0 3px 16px #39f4a12b; z-index: 2; pointer-events: none; }
+.milestone > span { display: grid; place-items: center; flex: 0 0 27px; height: 27px; border-radius: 50%; background: #167653; color: white; font-size: 17px; font-weight: 800; }
+.milestone > div { min-width: 0; }
+.milestone b { display: block; font-size: 12px; line-height: 1.3; }
+.milestone small { display: block; margin-top: 2px; font-size: 10px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-response { margin: 11px 0 0; min-height: 78px; padding: 9px 12px; border-left: 3px solid var(--response-color, var(--mint)); gap: 11px; }
+.live-response .response-art { width: 53px; }
+.response-copy { min-width: 0; flex: 1; }
+.live-response .eyebrow { font-size: 8px; color: var(--response-color, var(--sky)); }
+.live-response b { font-size: 14px; line-height: 1.3; margin: 3px 0; }
+.live-response small { font-size: 11px; line-height: 1.4; }
+.sound-quick { flex: 0 0 59px; display: grid; place-items: center; gap: 3px; min-height: 52px; padding: 6px 3px; border: 1px solid #3e5961; border-radius: 9px; background: #0e222b; color: #adc3cb; }
+.sound-quick svg { width: 21px; height: 21px; }
+.sound-quick span { font-size: 8px; white-space: nowrap; }
+.sound-quick[aria-pressed="true"] { color: var(--mint); border-color: #3c9c7a; }
+.sound-quick[aria-pressed="true"] .sound-mute, .sound-quick[aria-pressed="false"] .sound-waves { display: none; }
+.run-highlight { display: block; margin: 8px 0 2px; color: var(--yellow); font-size: 12px; font-weight: 750; }
+@media (max-width: 700px) {
+  .mission-rail { position: sticky; top: 5px; z-index: 6; margin-bottom: 10px; border-radius: 10px; background: #08151cf5; box-shadow: 0 3px 12px #0005; }
+  .nearby-goals { gap: 5px; }
+  .goal-chip { padding: 6px 7px; min-height: 42px; gap: 4px; }
+  .goal-chip > span { font-size: 9px; }
+  .goal-chip > b { font-size: 17px; }
+  .milestone { min-height: 42px; padding: 6px 10px; }
+  .milestone b { font-size: 11px; }
+  .milestone small { font-size: 9px; }
+  .live-response { margin-top: 9px; min-height: 79px; padding: 8px 9px; gap: 8px; }
+  .live-response .response-art { width: 37px; }
+  .live-response .eyebrow { font-size: 7px; letter-spacing: .7px; }
+  .live-response b { font-size: 12px; }
+  .live-response small { font-size: 10px; }
+  .sound-quick { flex-basis: 49px; min-height: 49px; }
+  .sound-quick span { font-size: 7px; }
+  .message { min-height: 34px; padding-top: 8px; padding-bottom: 6px; }
+}
+
+/* A charged capsule keeps its medication name and class border. */
+.tile.charged:not(.selected):not(.matching) {
+  box-shadow: 0 0 0 1px #ffd166, inset 0 2px 0 #fff, inset 0 -3px 0 #b7cbd34f, 0 3px 0 #0006;
+}
+.tile.charged::after {
+  content: '↔'; position: absolute; bottom: -4px; right: 14%; min-width: 19px;
+  border-radius: 8px; background: #ffd166; color: #3b2b08;
+  font: 800 11px/12px system-ui; text-align: center; padding: 0 3px;
+}
+.tile.swept:not(.matching) { outline: 2px solid #ffd166; outline-offset: 0; }
+.row-sweep { position: absolute; height: 5px; border-radius: 10px; background: #fff6ca;
+  box-shadow: 0 0 12px #ffd166, 0 0 24px #ffd166; transform-origin: left center; }
+.power-note { display: flex; align-items: center; gap: 6px; padding: 9px 4px 0; color: #b9cfd5; font-size: 10px; line-height: 1.5; }
+.power-note > span { flex: none; border-radius: 7px; background: #ffd166; color: #3b2b08; padding: 0 4px; font-weight: 800; }
+@media(max-width:700px) { .power-note { font-size: 9px; } }
+html[data-motion="reduced"] .row-sweep { display: none; }
+
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="masthead">
+    <a class="brand" href="../../../#games" aria-label="Vitals Arcade home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="11" fill="#39f4a1"/><path d="M8 21h7l3-9 5 17 3-8h6" fill="none" stroke="#08151c" stroke-width="2.8" stroke-linejoin="round"/></svg><span>VITALS<span>ARCADE</span></span></a>
+    <div class="edition"><i></i> THE CAPSULE COLLECTION <span>v0.6</span></div>
+    <details class="settings" id="settings">
+      <summary aria-label="Game settings">Options <span aria-hidden="true">☷</span></summary>
+      <div class="settings-menu">
+        <strong>Make yourself comfortable.</strong>
+        <label><span>Large Text<small>Bigger names; a wider board on phones.</small></span><input type="checkbox" id="largeText"></label>
+        <label><span>Reduce motion<small>Gentle highlights, no moving particles.</small></span><input type="checkbox" id="reducedMotion"></label>
+        <label><span>Sound<small>Musical matches &amp; rising combos.</small></span><input type="checkbox" id="sound"></label>
+      </div>
+    </details>
+  </header>
+
+  <div class="intro"><div><p class="eyebrow">A LITTLE CHEMISTRY. A LOT OF SATISFACTION.</p><h1>PHARMA <span>CRUSH</span><sup>06</sup></h1></div><p class="intro-note">Smart capsules.<br>Sweet connections.</p></div>
+
+  <main class="game-layout">
+    <section class="setup" aria-label="Campaign and mode">
+      <div class="section-title"><span>WORLD 01</span><span class="world-tag">CARDIOVASCULAR</span></div>
+      <nav class="route" id="route" aria-label="Cardiovascular campaign"></nav>
+      <div class="mode-picker" role="group" aria-label="Learning mode">
+        <button id="guided" aria-pressed="true"><b>Guided</b><small>Colors + suffixes</small></button>
+        <button id="recall" aria-pressed="false"><b>Recall</b><small>Know the names</small></button>
+      </div>
+      <button class="primary" id="start">Let’s play <span aria-hidden="true">↗</span></button>
+      <button class="quiet" id="changeStage" hidden>Change stage or mode</button>
+      <p class="setup-tip">Swap neighbors. Connect 3+ of one class.<br>Different names can belong together.</p>
+    </section>
+
+    <section class="arena" aria-label="Pharma Crush puzzle">
+      <div class="scoreboard"><div><span>SCORE</span><b id="score">0</b></div><div class="moves"><span>MOVES LEFT</span><b id="moves">22</b></div><div><span>BEST · V0.6</span><b id="best">0</b></div></div>
+      <div class="mission-rail"><div class="nearby-goals" id="nearbyGoals" role="group" aria-label="Live mission progress"></div>
+      <div class="milestone" id="milestone" role="status" aria-live="polite" hidden><span aria-hidden="true">✓</span><div><b id="milestoneTitle">Connection complete!</b><small id="milestoneDetail"></small></div></div></div>
+      <div class="playfield" id="playfield">
+        <div class="tray-top"><span id="stageLabel">01 / ARTERY RELAY</span><span class="combo" id="combo">MAKE A CONNECTION</span></div>
+        <div class="board-viewport" id="boardViewport">
+          <div class="board" id="board" role="group" aria-label="Medication puzzle: 4 columns, 8 rows. Tap two adjacent capsules or swipe to swap."></div>
+        </div>
+        <div class="fx-layer" id="fx" aria-hidden="true"></div>
+        <div class="welcome" id="welcome"><div><span class="welcome-icon" aria-hidden="true">✦</span><strong>Find your flow.</strong><p>Little matches.<br>Brilliant chain reactions.</p><button class="primary" id="play">Play Artery Relay <span aria-hidden="true">↗</span></button></div></div>
+        <div class="board-pan" id="boardPan" hidden><label for="pan">Board position</label><span aria-hidden="true">←</span><input id="pan" type="range" min="0" max="100" value="0" aria-label="Scroll the Large Text board horizontally"><span aria-hidden="true">→</span></div>
+        <div class="tray-bottom"><span><i></i> SMART CAPSULES</span><span>4 × 8</span></div>
+      </div>
+      <div class="body-response live-response" id="effect"><div class="response-art" id="responseArt" aria-hidden="true"><svg viewBox="0 0 100 70"><path d="M4 36h23l9-19 15 37 11-18h34" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="response-copy"><span class="eyebrow" id="effectClass">BODY RESPONSE</span><b id="effectTitle">Every class has a connection.</b><small id="effectDetail">Make a match to see it in action.</small></div><button class="sound-quick" id="soundQuick" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="sound-waves" d="M16 8q5 4 0 8m3-11q8 7 0 14" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="sound-mute" d="m17 10 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.5"/></svg><span>Sound off</span></button></div>
+      <div class="message" id="message" role="status" aria-live="polite">Match a class. Watch the suffixes light up.</div>
+      <div class="tools"><button id="hint" disabled><span aria-hidden="true">✧</span> Hint <b>3</b></button><button id="scan" disabled><span aria-hidden="true">◎</span> Scanner <b>2</b></button><button id="blast" disabled><span aria-hidden="true">ϟ</span> Class Blast <b>0/12</b><i id="chargeBar"></i></button></div>
+      <div class="legend" id="legend" aria-label="Medication class key"></div>
+      <p class="power-note"><span aria-hidden="true">↔</span>Match 4+ in a line to charge a capsule. Match it again to sweep its row.</p>
+      <section class="result" id="result" tabindex="-1" aria-labelledby="resultTitle" hidden>
+        <div class="result-stars" id="resultStars" aria-label="Stars earned"></div><p class="eyebrow" id="resultLabel">NICE CONNECTIONS</p><h2 id="resultTitle">Stage cleared!</h2><p id="summary"></p><button class="primary" id="again">Next stage <span aria-hidden="true">↗</span></button><button class="quiet" id="resultMap">Back to stage map</button>
+      </section>
+    </section>
+
+    <section class="mission" aria-labelledby="missionTitle">
+      <div class="section-title"><span>YOUR MISSION</span><span id="campaignCount">0 / 3 CLEARED</span></div>
+      <h2 id="missionTitle">Artery Relay</h2><p id="missionBrief">Make the right connections to complete each effect.</p>
+      <div class="boss-phase" id="bossPhase" hidden></div><div id="goals"></div>
+      <p class="science-note">Symbolic effects, not drug onset or patient vital signs. Suffixes are recognition hints, with exceptions.</p>
+      <details class="reference"><summary>About the science</summary><p>Educational classification prototype. Mechanisms are simplified, reference-linked drafts; independent clinical review is pending. No dosing or medication-administration guidance.</p><div id="sources"></div><p>Class Blast earns points, but does not complete mission objectives.</p></details>
+      <p class="science-note">Row charges are arcade rewards, not drug strength or compatibility. Sweep bonuses earn points; only class matches complete mission targets. v0.6 has separate personal best scores.</p>
+    </section>
+  </main>
+
+  <footer><span>MEDICAL SCIENCE BECOMES PLAYABLE.</span><nav aria-label="Related links"><a href="../../../#games">The arcade ↗</a><a href="../../pharma-blocks/">Pharma Blocks ↗</a><a href="../v0.5.1/">v0.5.1 ↗</a><a id="feedback" href="https://tally.so/r/KpM6MM?game=pharma-crush&amp;version=0.6" target="_blank" rel="noopener noreferrer">Send feedback ↗</a></nav><small>Progress stays on this device. No account needed.</small></footer>
+</div>
+<script type="module">
+// Rectangular match-three rules. No DOM or browser dependencies.
+function createCore({ columns = 4, rows = 8, pool, rng = Math.random, makeTile = m => m }) {
+  const length = columns * rows;
+  if (!Number.isInteger(columns) || !Number.isInteger(rows) || columns < 3 || rows < 3 ||
+      !Array.isArray(pool) || pool.some(m => !m?.classId) || new Set(pool.map(m => m.classId)).size < 3) {
+    throw new Error('A board needs at least three rows, columns, and medication classes.');
+  }
+  const randomIndex = n => {
+    const value = rng();
+    if (!Number.isFinite(value) || value < 0 || value >= 1) throw new Error('Invalid random value.');
+    return Math.floor(value * n);
+  };
+  const pick = choices => makeTile(choices[randomIndex(choices.length)]);
+  const adjacent = (a, b) => Number.isInteger(a) && Number.isInteger(b) &&
+    a >= 0 && b >= 0 && a < length && b < length &&
+    Math.abs(a % columns - b % columns) + Math.abs(Math.floor(a / columns) - Math.floor(b / columns)) === 1;
+
+  function groups(board) {
+    const found = [];
+    const scan = line => {
+      for (let start = 0; start < line.length;) {
+        let end = start + 1;
+        const id = board[line[start]]?.classId;
+        while (id && end < line.length && board[line[end]]?.classId === id) end++;
+        if (id && end - start >= 3) found.push(line.slice(start, end));
+        start = end;
+      }
+    };
+    for (let y = 0; y < rows; y++) scan(Array.from({ length: columns }, (_, x) => y * columns + x));
+    for (let x = 0; x < columns; x++) scan(Array.from({ length: rows }, (_, y) => y * columns + x));
+    return found;
+  }
+  const matches = board => [...new Set(groups(board).flat())].sort((a, b) => a - b);
+  const swap = (board, a, b) => {
+    const next = board.slice();
+    [next[a], next[b]] = [next[b], next[a]];
+    return next;
+  };
+  function attempt(board, a, b) {
+    if (!adjacent(a, b) || !board[a] || !board[b] || board[a].classId === board[b].classId) return null;
+    const next = swap(board, a, b);
+    return matches(next).some(i => i === a || i === b) ? next : null;
+  }
+  function legalMoves(board) {
+    const result = [];
+    for (let a = 0; a < length; a++) for (const b of [a + 1, a + columns]) {
+      if (attempt(board, a, b)) result.push([a, b]);
+    }
+    return result;
+  }
+  function generate() {
+    for (let tries = 0; tries < 200; tries++) {
+      const board = [];
+      for (let i = 0; i < length; i++) {
+        const choices = pool.filter(m =>
+          !(i % columns >= 2 && board[i - 1].classId === m.classId && board[i - 2].classId === m.classId) &&
+          !(i >= columns * 2 && board[i - columns].classId === m.classId && board[i - columns * 2].classId === m.classId));
+        board.push(pick(choices));
+      }
+      if (legalMoves(board).length) return board;
+    }
+    throw new Error('Unable to generate a playable board.');
+  }
+  function collapse(board, hits) {
+    const removed = new Set(hits);
+    if ([...removed].some(i => !Number.isInteger(i) || i < 0 || i >= length)) throw new Error('Invalid clear index.');
+    const next = new Array(length), falls = [];
+    for (let x = 0; x < columns; x++) {
+      const survivors = [];
+      for (let y = 0; y < rows; y++) {
+        const from = y * columns + x;
+        if (!removed.has(from) && board[from]) survivors.push({ tile: board[from], from });
+      }
+      const gap = rows - survivors.length;
+      for (let y = 0; y < gap; y++) {
+        const to = y * columns + x;
+        next[to] = pick(pool);
+        falls.push({ to, distance: gap, fresh: true });
+      }
+      survivors.forEach(({ tile, from }, i) => {
+        const to = (gap + i) * columns + x;
+        next[to] = tile;
+        if (to !== from) falls.push({ to, distance: (to - from) / columns, fresh: false });
+      });
+    }
+    return { board: next, falls };
+  }
+  return Object.freeze({ columns, rows, length, adjacent, groups, matches, swap, attempt, legalMoves, generate, collapse });
+}
+
+
+// Keep v0.4.2's objectives, move budgets, unlock order, and save keys.
+const stages = [
+  { id: 'artery', name: 'Artery Relay', icon: '01', moves: 22,
+    classes: ['ace-inhibitors', 'arb', 'dhp-ccb'],
+    goals: [
+      { label: 'Reduce angiotensin II formation', ids: ['ace-inhibitors'], need: 6 },
+      { label: 'Block AT1 receptors', ids: ['arb'], need: 6 },
+      { label: 'Reduce calcium entry in arteries', ids: ['dhp-ccb'], need: 6 }
+    ] },
+  { id: 'heart', name: 'Heart Circuit', icon: '02', moves: 24,
+    classes: ['beta-blockers', 'ace-inhibitors', 'arb', 'dhp-ccb'],
+    goals: [
+      { label: 'Beta receptor blockade', ids: ['beta-blockers'], need: 9 },
+      { label: 'Vascular relaxation', ids: ['ace-inhibitors', 'arb', 'dhp-ccb'], need: 12 }
+    ] },
+  { id: 'boss', name: 'Circulation Challenge', icon: '03', moves: 30,
+    classes: ['beta-blockers', 'ace-inhibitors', 'arb', 'dhp-ccb', 'statins'],
+    goals: [
+      { label: 'Beta receptor blockade', ids: ['beta-blockers'], need: 6 },
+      { label: 'Vascular relaxation', ids: ['ace-inhibitors', 'arb', 'dhp-ccb'], need: 12 },
+      { label: 'Reduce cholesterol synthesis', ids: ['statins'], need: 6 }
+    ] }
+];
+const saveKeys = Object.freeze({
+  unlocked: 'pharma-crush-campaign-unlocked',
+  stars: i => 'pharma-crush-campaign-stars-' + i,
+  best: (i, mode) => 'pharma-crush-campaign-best-' + i + '-' + mode,
+  total: 'pharma-crush-total',
+  large: 'pharma-crush-large-text',
+  motion: 'pharma-crush-reduced-motion',
+  sound: 'pharma-crush-sound'
+});
+const phaseFor = (stage, progress) => stage.goals.findIndex((g, i) => (progress[i] || 0) < g.need);
+function newlyCompletedGoals(stage, before, after) {
+  return stage.goals.flatMap((g, i) => (before[i] || 0) < g.need && (after[i] || 0) >= g.need ? [i] : []);
+}
+function creditMatches(stage, progress, tiles, { blast = false } = {}) {
+  const next = [...progress];
+  if (blast) return next; // A free Class Blast never substitutes for mechanism objectives.
+  const active = phaseFor(stage, progress);
+  stage.goals.forEach((g, i) => {
+    if (stage.id === 'boss' && i !== active) return;
+    next[i] = Math.min(g.need, (next[i] || 0) + tiles.filter(m => g.ids.includes(m.classId)).length);
+  });
+  return next;
+}
+const starsFor = (stage, moves) => moves >= Math.ceil(stage.moves * .4) ? 3 : moves >= Math.ceil(stage.moves * .15) ? 2 : 1;
+function awardStage(stageIndex, moves, medals, unlocked) {
+  const next = [...medals];
+  next[stageIndex] = Math.max(next[stageIndex] || 0, starsFor(stages[stageIndex], moves));
+  return { medals: next, unlocked: Math.max(unlocked, Math.min(stages.length - 1, stageIndex + 1)) };
+}
+function splitSuffix(name, hint) {
+  const suffix = (hint || '').replace(/^-/, '');
+  return suffix && name.toLowerCase().endsWith(suffix.toLowerCase())
+    ? [name.slice(0, -suffix.length), name.slice(-suffix.length)] : [name, ''];
+}
+
+
+// Arcade rewards only. Collateral sweep clears are separate from medication-class matches.
+function planChargeClear(board, groups, { columns = 4, preferred = [] } = {}) {
+  if (!Number.isInteger(columns) || columns < 3 || board.length % columns) throw Error('Invalid power board dimensions.');
+  const matched = [...new Set(groups.flat())].sort((a, b) => a - b);
+  if (matched.some(i => !Number.isInteger(i) || i < 0 || i >= board.length || !board[i])) throw Error('Invalid matched capsule.');
+  const matchedSet = new Set(matched);
+  const triggered = matched.filter(i => board[i].charged);
+  const sweptRows = [...new Set(triggered.map(i => Math.floor(i / columns)))].sort((a, b) => a - b);
+  const sweptRowSet = new Set(sweptRows), clearSet = new Set(matched);
+  for (const row of sweptRows) for (let x = 0; x < columns; x++) clearSet.add(row * columns + x);
+
+  // Overlapping straight runs share one reward. Separate matches can each earn one.
+  const components = [];
+  for (const group of groups) {
+    let component = { indices: new Set(group), lines: [group] };
+    for (let i = components.length - 1; i >= 0; i--) {
+      if ([...components[i].indices].some(index => component.indices.has(index))) {
+        for (const index of components[i].indices) component.indices.add(index);
+        component.lines.push(...components[i].lines); components.splice(i, 1);
+      }
+    }
+    components.push(component);
+  }
+  const charges = [];
+  for (const component of components) {
+    if (!component.lines.some(line => line.length >= 4) || [...component.indices].some(i => board[i].charged)) continue;
+    const longest = [...component.lines].sort((a, b) => b.length - a.length || a[0] - b[0])[0];
+    const candidates = [...preferred, longest[Math.floor((longest.length - 1) / 2)], ...[...component.indices].sort((a, b) => a - b)];
+    const index = candidates.find(i => component.indices.has(i) && !sweptRowSet.has(Math.floor(i / columns)));
+    if (index !== undefined) { charges.push(index); clearSet.delete(index); }
+  }
+  const cleared = [...clearSet].sort((a, b) => a - b);
+  const bonus = cleared.filter(i => !matchedSet.has(i));
+  return { matched, cleared, bonus, charges, triggered, sweptRows };
+}
+
+function applyCharges(board, indices) {
+  const next = board.slice();
+  for (const i of indices) next[i] = { ...next[i], charged: true };
+  return next;
+}
+
+function pointsForClear(matchedCount, bonusCount, chain) {
+  return { match: matchedCount * 100 * chain, sweep: bonusCount * 50 * chain,
+    total: (matchedCount * 100 + bonusCount * 50) * chain };
+}
+
+function carryCharges(previous, fresh) {
+  const charges = previous.filter(m => m.charged);
+  if (charges.length > fresh.length) throw Error('Not enough capsules to carry charges.');
+  const next = fresh.map(m => ({ ...m, charged: false }));
+  for (const charge of charges) {
+    let index = next.findIndex(m => !m.charged && m.classId === charge.classId);
+    if (index < 0) index = next.findIndex(m => !m.charged);
+    next[index] = { ...next[index], charged: true };
+  }
+  return next;
+}
+
+
+const data = {"schemaVersion":1,"version":"0.2.0","status":"classification-prototype-not-clinically-reviewed","sourceGameBlob":"4bbd264aa1f6930736840b0df7cbd003e29266d3","notice":"For educational game development only. Recognition hints are not universal rules. No dosing or administration guidance. Clinical fields deliberately empty pending source verification. Neuro pack is unlocked for prototype testing. References support simplified mechanism drafts; independent review pending.","sources":[{"id":"amphetamine-stimulants-ref-1","url":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f22635fe-821d-4cde-aa12-419f8b53db81"},{"id":"amphetamine-stimulants-ref-2","url":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=704e4378-ca83-445c-8b45-3cfa51c1ecad"},{"id":"amphetamine-stimulants-ref-3","url":"https://www.ncbi.nlm.nih.gov/books/NBK556103/"},{"id":"ssri-ref-1","url":"https://www.ncbi.nlm.nih.gov/books/NBK554406/"},{"id":"snri-ref-1","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5715313/"},{"id":"benzodiazepines-ref-1","url":"https://www.ncbi.nlm.nih.gov/books/NBK262334/"},{"id":"benzodiazepines-ref-2","url":"https://www.ncbi.nlm.nih.gov/books/NBK548298/"},{"id":"typical-antipsychotics-ref-1","url":"https://www.ncbi.nlm.nih.gov/books/NBK590027/table/ch11schizophrenia.T.common_antipsychotic/"},{"id":"typical-antipsychotics-ref-2","url":"https://www.ncbi.nlm.nih.gov/books/NBK519503/"},{"id":"sodium-channel-antiseizure-ref-1","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12169187/"},{"id":"sodium-channel-antiseizure-ref-2","url":"https://www.ncbi.nlm.nih.gov/books/NBK2513/table/A921/"}],"classes":[{"id":"ace-inhibitors","name":"ACE inhibitors","color":"#39f4a1","recognitionHint":"-pril","hintStatus":"draft","mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"beta-blockers","name":"Beta-blockers","color":"#55c9f4","recognitionHint":"-olol","hintStatus":"draft","mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"statins","name":"Statins","color":"#ff6978","recognitionHint":"-statin","hintStatus":"draft","mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"ppi","name":"PPIs","color":"#ffd166","recognitionHint":"-prazole","hintStatus":"draft","mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"arb","name":"ARBs","color":"#bca3ff","recognitionHint":"-sartan","hintStatus":"draft","mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"dhp-ccb","name":"DHP CCBs","color":"#ff9d65","recognitionHint":"-dipine","hintStatus":"draft","mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"saba","name":"SABA bronchodilators","color":"#55c9f4","recognitionHint":null,"hintStatus":null,"mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"laba","name":"LABA bronchodilators","color":"#39f4a1","recognitionHint":null,"hintStatus":null,"mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"ics","name":"Inhaled corticosteroids","color":"#ff6978","recognitionHint":null,"hintStatus":null,"mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"dpp4","name":"DPP-4 inhibitors","color":"#55c9f4","recognitionHint":"-gliptin","hintStatus":"draft","mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"sglt2","name":"SGLT2 inhibitors","color":"#39f4a1","recognitionHint":"-gliflozin","hintStatus":"draft","mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"sulfonylureas","name":"Sulfonylureas","color":"#ff6978","recognitionHint":null,"hintStatus":null,"mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"penicillins","name":"Penicillins","color":"#55c9f4","recognitionHint":"-cillin","hintStatus":"draft","mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"macrolides","name":"Macrolides","color":"#39f4a1","recognitionHint":null,"hintStatus":null,"mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"fluoroquinolones","name":"Fluoroquinolones","color":"#ff6978","recognitionHint":"-floxacin","hintStatus":"draft","mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"nsaids","name":"NSAIDs","color":"#55c9f4","recognitionHint":null,"hintStatus":null,"mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"opioid-analgesics","name":"Opioid analgesics","color":"#39f4a1","recognitionHint":null,"hintStatus":null,"mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"triptans","name":"Triptans","color":"#ff6978","recognitionHint":"-triptan","hintStatus":"draft","mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":[]},{"id":"amphetamine-stimulants","name":"Amphetamine stimulants","color":"#39f4a1","recognitionHint":null,"hintStatus":null,"mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":["amphetamine-stimulants-ref-1","amphetamine-stimulants-ref-2","amphetamine-stimulants-ref-3"]},{"id":"ssri","name":"SSRIs","color":"#55c9f4","recognitionHint":null,"hintStatus":null,"mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":["ssri-ref-1"]},{"id":"snri","name":"SNRIs","color":"#ffd166","recognitionHint":null,"hintStatus":null,"mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":["snri-ref-1"]},{"id":"benzodiazepines","name":"Benzodiazepines","color":"#bca3ff","recognitionHint":null,"hintStatus":null,"mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":["benzodiazepines-ref-1","benzodiazepines-ref-2"]},{"id":"typical-antipsychotics","name":"First-generation antipsychotics","color":"#ff6978","recognitionHint":null,"hintStatus":null,"mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":["typical-antipsychotics-ref-1","typical-antipsychotics-ref-2"]},{"id":"sodium-channel-antiseizure","name":"Sodium-channel antiseizure drugs","color":"#ff9d65","recognitionHint":null,"hintStatus":null,"mechanism":null,"adverseEffects":[],"nursingConsiderations":[],"reviewStatus":"unreviewed","sourceIds":["sodium-channel-antiseizure-ref-1","sodium-channel-antiseizure-ref-2"]}],"medications":[{"id":"lisinopril","genericName":"lisinopril","classId":"ace-inhibitors","reviewStatus":"unreviewed","sourceIds":[]},{"id":"enalapril","genericName":"enalapril","classId":"ace-inhibitors","reviewStatus":"unreviewed","sourceIds":[]},{"id":"ramipril","genericName":"ramipril","classId":"ace-inhibitors","reviewStatus":"unreviewed","sourceIds":[]},{"id":"captopril","genericName":"captopril","classId":"ace-inhibitors","reviewStatus":"unreviewed","sourceIds":[]},{"id":"metoprolol","genericName":"metoprolol","classId":"beta-blockers","reviewStatus":"unreviewed","sourceIds":[]},{"id":"atenolol","genericName":"atenolol","classId":"beta-blockers","reviewStatus":"unreviewed","sourceIds":[]},{"id":"bisoprolol","genericName":"bisoprolol","classId":"beta-blockers","reviewStatus":"unreviewed","sourceIds":[]},{"id":"propranolol","genericName":"propranolol","classId":"beta-blockers","reviewStatus":"unreviewed","sourceIds":[]},{"id":"atorvastatin","genericName":"atorvastatin","classId":"statins","reviewStatus":"unreviewed","sourceIds":[]},{"id":"simvastatin","genericName":"simvastatin","classId":"statins","reviewStatus":"unreviewed","sourceIds":[]},{"id":"rosuvastatin","genericName":"rosuvastatin","classId":"statins","reviewStatus":"unreviewed","sourceIds":[]},{"id":"pravastatin","genericName":"pravastatin","classId":"statins","reviewStatus":"unreviewed","sourceIds":[]},{"id":"omeprazole","genericName":"omeprazole","classId":"ppi","reviewStatus":"unreviewed","sourceIds":[]},{"id":"pantoprazole","genericName":"pantoprazole","classId":"ppi","reviewStatus":"unreviewed","sourceIds":[]},{"id":"lansoprazole","genericName":"lansoprazole","classId":"ppi","reviewStatus":"unreviewed","sourceIds":[]},{"id":"esomeprazole","genericName":"esomeprazole","classId":"ppi","reviewStatus":"unreviewed","sourceIds":[]},{"id":"losartan","genericName":"losartan","classId":"arb","reviewStatus":"unreviewed","sourceIds":[]},{"id":"valsartan","genericName":"valsartan","classId":"arb","reviewStatus":"unreviewed","sourceIds":[]},{"id":"irbesartan","genericName":"irbesartan","classId":"arb","reviewStatus":"unreviewed","sourceIds":[]},{"id":"candesartan","genericName":"candesartan","classId":"arb","reviewStatus":"unreviewed","sourceIds":[]},{"id":"amlodipine","genericName":"amlodipine","classId":"dhp-ccb","reviewStatus":"unreviewed","sourceIds":[]},{"id":"nifedipine","genericName":"nifedipine","classId":"dhp-ccb","reviewStatus":"unreviewed","sourceIds":[]},{"id":"felodipine","genericName":"felodipine","classId":"dhp-ccb","reviewStatus":"unreviewed","sourceIds":[]},{"id":"nicardipine","genericName":"nicardipine","classId":"dhp-ccb","reviewStatus":"unreviewed","sourceIds":[]},{"id":"albuterol","genericName":"albuterol","classId":"saba","reviewStatus":"unreviewed","sourceIds":[]},{"id":"levalbuterol","genericName":"levalbuterol","classId":"saba","reviewStatus":"unreviewed","sourceIds":[]},{"id":"terbutaline","genericName":"terbutaline","classId":"saba","reviewStatus":"unreviewed","sourceIds":[]},{"id":"metaproterenol","genericName":"metaproterenol","classId":"saba","reviewStatus":"unreviewed","sourceIds":[]},{"id":"salmeterol","genericName":"salmeterol","classId":"laba","reviewStatus":"unreviewed","sourceIds":[]},{"id":"formoterol","genericName":"formoterol","classId":"laba","reviewStatus":"unreviewed","sourceIds":[]},{"id":"indacaterol","genericName":"indacaterol","classId":"laba","reviewStatus":"unreviewed","sourceIds":[]},{"id":"olodaterol","genericName":"olodaterol","classId":"laba","reviewStatus":"unreviewed","sourceIds":[]},{"id":"budesonide","genericName":"budesonide","classId":"ics","reviewStatus":"unreviewed","sourceIds":[]},{"id":"fluticasone","genericName":"fluticasone","classId":"ics","reviewStatus":"unreviewed","sourceIds":[]},{"id":"beclomethasone","genericName":"beclomethasone","classId":"ics","reviewStatus":"unreviewed","sourceIds":[]},{"id":"mometasone","genericName":"mometasone","classId":"ics","reviewStatus":"unreviewed","sourceIds":[]},{"id":"sitagliptin","genericName":"sitagliptin","classId":"dpp4","reviewStatus":"unreviewed","sourceIds":[]},{"id":"linagliptin","genericName":"linagliptin","classId":"dpp4","reviewStatus":"unreviewed","sourceIds":[]},{"id":"saxagliptin","genericName":"saxagliptin","classId":"dpp4","reviewStatus":"unreviewed","sourceIds":[]},{"id":"alogliptin","genericName":"alogliptin","classId":"dpp4","reviewStatus":"unreviewed","sourceIds":[]},{"id":"empagliflozin","genericName":"empagliflozin","classId":"sglt2","reviewStatus":"unreviewed","sourceIds":[]},{"id":"dapagliflozin","genericName":"dapagliflozin","classId":"sglt2","reviewStatus":"unreviewed","sourceIds":[]},{"id":"canagliflozin","genericName":"canagliflozin","classId":"sglt2","reviewStatus":"unreviewed","sourceIds":[]},{"id":"ertugliflozin","genericName":"ertugliflozin","classId":"sglt2","reviewStatus":"unreviewed","sourceIds":[]},{"id":"glipizide","genericName":"glipizide","classId":"sulfonylureas","reviewStatus":"unreviewed","sourceIds":[]},{"id":"glimepiride","genericName":"glimepiride","classId":"sulfonylureas","reviewStatus":"unreviewed","sourceIds":[]},{"id":"glyburide","genericName":"glyburide","classId":"sulfonylureas","reviewStatus":"unreviewed","sourceIds":[]},{"id":"tolbutamide","genericName":"tolbutamide","classId":"sulfonylureas","reviewStatus":"unreviewed","sourceIds":[]},{"id":"amoxicillin","genericName":"amoxicillin","classId":"penicillins","reviewStatus":"unreviewed","sourceIds":[]},{"id":"ampicillin","genericName":"ampicillin","classId":"penicillins","reviewStatus":"unreviewed","sourceIds":[]},{"id":"dicloxacillin","genericName":"dicloxacillin","classId":"penicillins","reviewStatus":"unreviewed","sourceIds":[]},{"id":"nafcillin","genericName":"nafcillin","classId":"penicillins","reviewStatus":"unreviewed","sourceIds":[]},{"id":"azithromycin","genericName":"azithromycin","classId":"macrolides","reviewStatus":"unreviewed","sourceIds":[]},{"id":"clarithromycin","genericName":"clarithromycin","classId":"macrolides","reviewStatus":"unreviewed","sourceIds":[]},{"id":"erythromycin","genericName":"erythromycin","classId":"macrolides","reviewStatus":"unreviewed","sourceIds":[]},{"id":"spiramycin","genericName":"spiramycin","classId":"macrolides","reviewStatus":"unreviewed","sourceIds":[]},{"id":"ciprofloxacin","genericName":"ciprofloxacin","classId":"fluoroquinolones","reviewStatus":"unreviewed","sourceIds":[]},{"id":"levofloxacin","genericName":"levofloxacin","classId":"fluoroquinolones","reviewStatus":"unreviewed","sourceIds":[]},{"id":"moxifloxacin","genericName":"moxifloxacin","classId":"fluoroquinolones","reviewStatus":"unreviewed","sourceIds":[]},{"id":"ofloxacin","genericName":"ofloxacin","classId":"fluoroquinolones","reviewStatus":"unreviewed","sourceIds":[]},{"id":"ibuprofen","genericName":"ibuprofen","classId":"nsaids","reviewStatus":"unreviewed","sourceIds":[]},{"id":"naproxen","genericName":"naproxen","classId":"nsaids","reviewStatus":"unreviewed","sourceIds":[]},{"id":"diclofenac","genericName":"diclofenac","classId":"nsaids","reviewStatus":"unreviewed","sourceIds":[]},{"id":"ketorolac","genericName":"ketorolac","classId":"nsaids","reviewStatus":"unreviewed","sourceIds":[]},{"id":"morphine","genericName":"morphine","classId":"opioid-analgesics","reviewStatus":"unreviewed","sourceIds":[]},{"id":"hydromorphone","genericName":"hydromorphone","classId":"opioid-analgesics","reviewStatus":"unreviewed","sourceIds":[]},{"id":"oxycodone","genericName":"oxycodone","classId":"opioid-analgesics","reviewStatus":"unreviewed","sourceIds":[]},{"id":"fentanyl","genericName":"fentanyl","classId":"opioid-analgesics","reviewStatus":"unreviewed","sourceIds":[]},{"id":"sumatriptan","genericName":"sumatriptan","classId":"triptans","reviewStatus":"unreviewed","sourceIds":[]},{"id":"rizatriptan","genericName":"rizatriptan","classId":"triptans","reviewStatus":"unreviewed","sourceIds":[]},{"id":"zolmitriptan","genericName":"zolmitriptan","classId":"triptans","reviewStatus":"unreviewed","sourceIds":[]},{"id":"eletriptan","genericName":"eletriptan","classId":"triptans","reviewStatus":"unreviewed","sourceIds":[]},{"id":"amphetamine","genericName":"amphetamine","classId":"amphetamine-stimulants","reviewStatus":"unreviewed","sourceIds":["amphetamine-stimulants-ref-1","amphetamine-stimulants-ref-2","amphetamine-stimulants-ref-3"]},{"id":"dextroamphetamine","genericName":"dextroamphetamine","classId":"amphetamine-stimulants","reviewStatus":"unreviewed","sourceIds":["amphetamine-stimulants-ref-1","amphetamine-stimulants-ref-2","amphetamine-stimulants-ref-3"]},{"id":"lisdexamfetamine","genericName":"lisdexamfetamine","classId":"amphetamine-stimulants","reviewStatus":"unreviewed","sourceIds":["amphetamine-stimulants-ref-1","amphetamine-stimulants-ref-2","amphetamine-stimulants-ref-3"],"brandNames":["Vyvanse"]},{"id":"mixed-amphetamine-salts","genericName":"mixed amphetamine salts","classId":"amphetamine-stimulants","reviewStatus":"unreviewed","sourceIds":["amphetamine-stimulants-ref-1","amphetamine-stimulants-ref-2","amphetamine-stimulants-ref-3"],"displayName":"Adderall"},{"id":"fluoxetine","genericName":"fluoxetine","classId":"ssri","reviewStatus":"unreviewed","sourceIds":["ssri-ref-1"]},{"id":"sertraline","genericName":"sertraline","classId":"ssri","reviewStatus":"unreviewed","sourceIds":["ssri-ref-1"]},{"id":"citalopram","genericName":"citalopram","classId":"ssri","reviewStatus":"unreviewed","sourceIds":["ssri-ref-1"]},{"id":"escitalopram","genericName":"escitalopram","classId":"ssri","reviewStatus":"unreviewed","sourceIds":["ssri-ref-1"]},{"id":"venlafaxine","genericName":"venlafaxine","classId":"snri","reviewStatus":"unreviewed","sourceIds":["snri-ref-1"]},{"id":"duloxetine","genericName":"duloxetine","classId":"snri","reviewStatus":"unreviewed","sourceIds":["snri-ref-1"]},{"id":"desvenlafaxine","genericName":"desvenlafaxine","classId":"snri","reviewStatus":"unreviewed","sourceIds":["snri-ref-1"]},{"id":"levomilnacipran","genericName":"levomilnacipran","classId":"snri","reviewStatus":"unreviewed","sourceIds":["snri-ref-1"]},{"id":"lorazepam","genericName":"lorazepam","classId":"benzodiazepines","reviewStatus":"unreviewed","sourceIds":["benzodiazepines-ref-1","benzodiazepines-ref-2"]},{"id":"diazepam","genericName":"diazepam","classId":"benzodiazepines","reviewStatus":"unreviewed","sourceIds":["benzodiazepines-ref-1","benzodiazepines-ref-2"]},{"id":"alprazolam","genericName":"alprazolam","classId":"benzodiazepines","reviewStatus":"unreviewed","sourceIds":["benzodiazepines-ref-1","benzodiazepines-ref-2"]},{"id":"clonazepam","genericName":"clonazepam","classId":"benzodiazepines","reviewStatus":"unreviewed","sourceIds":["benzodiazepines-ref-1","benzodiazepines-ref-2"]},{"id":"haloperidol","genericName":"haloperidol","classId":"typical-antipsychotics","reviewStatus":"unreviewed","sourceIds":["typical-antipsychotics-ref-1","typical-antipsychotics-ref-2"]},{"id":"chlorpromazine","genericName":"chlorpromazine","classId":"typical-antipsychotics","reviewStatus":"unreviewed","sourceIds":["typical-antipsychotics-ref-1","typical-antipsychotics-ref-2"]},{"id":"fluphenazine","genericName":"fluphenazine","classId":"typical-antipsychotics","reviewStatus":"unreviewed","sourceIds":["typical-antipsychotics-ref-1","typical-antipsychotics-ref-2"]},{"id":"perphenazine","genericName":"perphenazine","classId":"typical-antipsychotics","reviewStatus":"unreviewed","sourceIds":["typical-antipsychotics-ref-1","typical-antipsychotics-ref-2"]},{"id":"phenytoin","genericName":"phenytoin","classId":"sodium-channel-antiseizure","reviewStatus":"unreviewed","sourceIds":["sodium-channel-antiseizure-ref-1","sodium-channel-antiseizure-ref-2"]},{"id":"carbamazepine","genericName":"carbamazepine","classId":"sodium-channel-antiseizure","reviewStatus":"unreviewed","sourceIds":["sodium-channel-antiseizure-ref-1","sodium-channel-antiseizure-ref-2"]},{"id":"oxcarbazepine","genericName":"oxcarbazepine","classId":"sodium-channel-antiseizure","reviewStatus":"unreviewed","sourceIds":["sodium-channel-antiseizure-ref-1","sodium-channel-antiseizure-ref-2"]},{"id":"lamotrigine","genericName":"lamotrigine","classId":"sodium-channel-antiseizure","reviewStatus":"unreviewed","sourceIds":["sodium-channel-antiseizure-ref-1","sodium-channel-antiseizure-ref-2"]}],"packs":[{"id":"starter","name":"Starter","classIds":["ace-inhibitors","beta-blockers","statins","ppi","arb","dhp-ccb"],"unlockBlocks":0},{"id":"cardiovascular","name":"Cardiovascular","classIds":["ace-inhibitors","beta-blockers","statins","arb","dhp-ccb"],"unlockBlocks":12},{"id":"respiratory","name":"Respiratory","classIds":["saba","laba","ics"],"unlockBlocks":30},{"id":"diabetes","name":"Diabetes","classIds":["dpp4","sglt2","sulfonylureas"],"unlockBlocks":60},{"id":"antibiotics","name":"Antibiotics","classIds":["penicillins","macrolides","fluoroquinolones"],"unlockBlocks":90},{"id":"pain-management","name":"Pain management","classIds":["nsaids","opioid-analgesics","triptans"],"unlockBlocks":120},{"id":"neuro-psych","name":"Neuro & Psychiatric","classIds":["amphetamine-stimulants","ssri","snri","benzodiazepines","typical-antipsychotics","sodium-channel-antiseizure"],"unlockBlocks":0}]};
+
+// Built with core.mjs + campaign.mjs + the unchanged v0.4.2 medication database.
+const $ = id => document.getElementById(id);
+const read = key => { try { const n = Number(localStorage.getItem(key)); return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0; } catch { return 0; } };
+const write = (key, value) => { try { localStorage.setItem(key, String(value)); } catch { /* Play remains available without storage. */ } };
+const stored = key => { try { return localStorage.getItem(key); } catch { return null; } };
+const classes = new Map(data.classes.map(c => [c.id, c]));
+const paint = {
+  'ace-inhibitors': { ink: '#08734f', border: '#36b88a', short: 'ACE' },
+  arb: { ink: '#7041ac', border: '#aa85e1', short: 'ARB' },
+  'dhp-ccb': { ink: '#a94413', border: '#ee935d', short: 'CCB' },
+  'beta-blockers': { ink: '#176494', border: '#5db0de', short: 'BETA' },
+  statins: { ink: '#b13151', border: '#e27790', short: 'STAT' }
+};
+const responses = {
+  'ace-inhibitors': { title: 'Blood vessels relax.', detail: 'Less angiotensin II is formed.', shape: 'vessel', source: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f22bfb4d-dda6-4c7f-a485-cfb7710ef3de' },
+  arb: { title: 'Blood vessels relax.', detail: 'Angiotensin II’s AT1 receptors are blocked.', shape: 'vessel', source: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9949448f-c3b9-44ee-94ed-c1aca8c90f39' },
+  'dhp-ccb': { title: 'Arteries widen.', detail: 'Less calcium enters vascular smooth muscle.', shape: 'vessel', source: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=356d67da-e879-4409-b8e5-fd06d78d361e&type=display' },
+  'beta-blockers': { title: 'Heart rate slows.', detail: 'Beta-adrenergic receptors are blocked.', shape: 'heart', source: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e1bb16fa-4f72-44bc-bc33-d7653c13f55c' },
+  statins: { title: 'Cholesterol synthesis falls.', detail: 'HMG-CoA reductase is inhibited.', shape: 'liver', source: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0d12ae85-71bd-4818-a82d-fd068530bd87' }
+};
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+let motionOverride = stored(saveKeys.motion);
+const state = {
+  stageIndex: Math.min(2, read(saveKeys.unlocked)), mode: 'guided',
+  unlocked: Math.min(2, read(saveKeys.unlocked)), medals: stages.map((_, i) => Math.min(3, read(saveKeys.stars(i)))),
+  board: [], core: null, progress: [], score: 0, moves: 22, best: 0, charge: 0, hints: 3, scans: 2,
+  total: read(saveKeys.total), playing: false, busy: false, won: false, selected: -1, marked: [], hits: [], bonusHits: [],
+  focusIndex: 0, chain: 0, maxChain: 0, cleared: 0, rowSweeps: 0, chargesMade: 0, scanUntil: 0, large: read(saveKeys.large) === 1,
+  reduced: motionOverride === null ? motionQuery.matches : motionOverride === '1',
+  sound: read(saveKeys.sound) === 1
+};
+let uid = 0, scanTimer, effectTimer, milestoneTimer, effectQueue = [], audio, gesture = null, lastSwipe = 0;
+const measureContext = document.createElement('canvas').getContext('2d');
+const stage = () => stages[state.stageIndex];
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const duration = ms => state.reduced ? Math.min(ms, 90) : ms;
+// The new bonus mechanic has its own records; earlier version best scores stay intact.
+const bestKey = () => 'pharma-crush-v06-best-' + state.stageIndex + '-' + state.mode;
+const activeCues = () => state.mode === 'guided' || Date.now() < state.scanUntil;
+const message = text => { $('message').textContent = text; };
+
+function createBoard() {
+  state.core = createCore({ pool: data.medications.filter(m => stage().classes.includes(m.classId)), makeTile: m => ({ ...m, uid: ++uid }) });
+  state.board = state.core.generate();
+}
+
+function renderRoute() {
+  $('route').replaceChildren(...stages.map((s, i) => {
+    const button = document.createElement('button');
+    button.disabled = i > state.unlocked || state.playing || state.busy;
+    button.setAttribute('aria-current', state.stageIndex === i ? 'step' : 'false');
+    button.setAttribute('aria-label', `Stage ${i + 1}: ${s.name}. ${i > state.unlocked ? 'Locked' : state.medals[i] + ' of 3 stars'}`);
+    button.innerHTML = `<span class="stage-number">${s.icon}</span><span class="stage-name">${s.name}</span><span class="stage-stars${i > state.unlocked ? ' locked' : ''}">${i > state.unlocked ? 'LOCKED' : '★'.repeat(state.medals[i]) + '☆'.repeat(3 - state.medals[i])}</span>`;
+    button.onclick = () => selectStage(i);
+    return button;
+  }));
+}
+
+function renderMission() {
+  const current = stage(), active = phaseFor(current, state.progress);
+  $('missionTitle').textContent = current.name;
+  $('missionBrief').textContent = current.id === 'boss' ? 'Three phases. Complete the active effect, then tackle the next.' : 'Make the right connections to complete each effect.';
+  $('campaignCount').textContent = state.medals.filter(Boolean).length + ' / 3 CLEARED';
+  $('bossPhase').hidden = current.id !== 'boss';
+  $('bossPhase').textContent = active < 0 ? 'All phases complete!' : `PHASE ${active + 1} / 3 · ${current.goals[active].label}`;
+  $('goals').replaceChildren(...current.goals.map((g, i) => {
+    const n = state.progress[i] || 0, el = document.createElement('div');
+    el.className = 'objective' + (n >= g.need ? ' done' : current.id === 'boss' ? i === active ? ' active' : i > active ? ' waiting' : '' : '');
+    const head = document.createElement('div'); head.className = 'objective-head';
+    const label = document.createElement('span'); label.textContent = g.label;
+    const number = document.createElement('b'); number.textContent = `${n}/${g.need}${n >= g.need ? ' ✓' : ''}`;
+    head.append(label, number);
+    const bar = document.createElement('div'); bar.className = 'goal-track';
+    bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-label', g.label);
+    bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', String(g.need)); bar.setAttribute('aria-valuenow', String(n));
+    const fill = document.createElement('i'); fill.style.width = n / g.need * 100 + '%'; bar.append(fill);
+    el.append(head, bar); return el;
+  }));
+  $('sources').replaceChildren(...current.classes.map(id => {
+    const link = document.createElement('a'); link.textContent = classes.get(id).name + ' ↗';
+    link.href = responses[id].source; link.target = '_blank'; link.rel = 'noopener noreferrer'; return link;
+  }));
+  renderNearbyGoals();
+}
+
+function renderNearbyGoals() {
+  const shortNames = {
+    artery: ['Less Ang II', 'Block AT1', 'Less Ca entry'],
+    heart: ['Beta blockade', 'Relax vessels'],
+    boss: ['Beta blockade', 'Relax vessels', 'Chol synthesis']
+  };
+  const current = stage(), active = phaseFor(current, state.progress);
+  $('nearbyGoals').style.setProperty('--goal-count', current.goals.length);
+  $('nearbyGoals').replaceChildren(...current.goals.map((goal, i) => {
+    const n = state.progress[i] || 0, done = n >= goal.need;
+    const chip = document.createElement('div');
+    chip.className = 'goal-chip' + (done ? ' done' : '') + (current.id === 'boss' && i !== active && !done ? ' waiting' : '');
+    chip.dataset.goal = i;
+    chip.style.setProperty('--goal-color', activeCues() ? classes.get(goal.ids[0]).color : '#a8bdc7');
+    chip.setAttribute('role', 'progressbar'); chip.setAttribute('aria-label', goal.label);
+    chip.setAttribute('aria-valuemin', '0'); chip.setAttribute('aria-valuemax', String(goal.need)); chip.setAttribute('aria-valuenow', String(n));
+    const label = document.createElement('span'); label.textContent = shortNames[current.id][i];
+    const count = document.createElement('b'); count.textContent = done ? '✓' : n + '/' + goal.need;
+    const track = document.createElement('i'); track.style.width = n / goal.need * 100 + '%';
+    chip.append(label, count, track); return chip;
+  }));
+}
+
+function hud() {
+  if (state.score > state.best && state.playing) { state.best = state.score; write(bestKey(), state.best); }
+  $('score').textContent = state.score.toLocaleString(); $('moves').textContent = state.moves;
+  $('best').textContent = state.best.toLocaleString(); $('moves').parentElement.classList.toggle('low', state.moves <= 5);
+  $('stageLabel').textContent = stage().icon + ' / ' + stage().name.toUpperCase();
+  $('hint').querySelector('b').textContent = state.hints;
+  $('scan').querySelector('b').textContent = Date.now() < state.scanUntil ? 'ON' : state.scans;
+  $('blast').querySelector('b').textContent = state.charge >= 12 ? 'READY' : state.charge + '/12';
+  $('chargeBar').style.width = state.charge / 12 * 100 + '%';
+  $('blast').classList.toggle('ready', state.charge >= 12);
+  $('hint').disabled = !state.playing || state.busy || !state.hints;
+  $('scan').disabled = !state.playing || state.busy || !state.scans || Date.now() < state.scanUntil || state.mode === 'guided';
+  $('scan').title = state.mode === 'guided' ? 'Class cues are already visible in Guided mode.' : 'Reveal colors and suffixes for seven seconds.';
+  $('blast').disabled = !state.playing || state.busy || state.charge < 12;
+  $('blast').title = 'Clear the most common class for points. Does not complete objectives.';
+  $('start').disabled = state.busy; $('start').innerHTML = (state.playing ? 'New run' : 'Let’s play') + ' <span aria-hidden="true">↗</span>';
+  $('play').textContent = 'Play ' + stage().name + ' ↗';
+  $('changeStage').hidden = !state.playing; $('changeStage').disabled = state.busy;
+  for (const mode of ['guided', 'recall']) {
+    $(mode).disabled = state.playing || state.busy; $(mode).setAttribute('aria-pressed', String(state.mode === mode));
+  }
+  $('welcome').hidden = state.playing || !$('result').hidden;
+  renderRoute(); renderMission();
+}
+
+function renderLegend() {
+  const colored = activeCues();
+  $('legend').replaceChildren(...stage().classes.map(id => {
+    const el = document.createElement('span'), symbol = document.createElement('i');
+    symbol.textContent = paint[id].short;
+    symbol.style.setProperty('--c', colored ? classes.get(id).color : '#9cb3bb');
+    el.append(symbol, document.createTextNode(classes.get(id).name));
+    return el;
+  }));
+  if (!colored) { const note = document.createElement('em'); note.textContent = 'Class cues appear after a match. Scanner reveals them for 7s.'; $('legend').append(note); }
+}
+
+function renderBoard() {
+  const focused = document.activeElement?.closest('#board .tile');
+  if (focused) state.focusIndex = Number(focused.dataset.index);
+  const colored = activeCues(), fragment = document.createDocumentFragment();
+  state.board.forEach((med, i) => {
+    const c = classes.get(med.classId), p = paint[med.classId], hit = state.hits.includes(i), bonus = state.bonusHits.includes(i), reveal = colored || hit;
+    const tile = document.createElement('button');
+    tile.className = 'tile' + (!reveal ? ' recall' : '') + (state.selected === i ? ' selected' : '') + (state.marked.includes(i) ? ' hint' : '') + (hit ? ' matching' : '') + (bonus ? ' swept' : '') + (med.charged ? ' charged' : '');
+    tile.dataset.index = i; tile.dataset.uid = med.uid;
+    tile.style.setProperty('--c', reveal ? p.border : '#9eafb4');
+    tile.style.setProperty('--ink', p.ink); tile.style.setProperty('--glow', c.color);
+    const name = med.displayName || med.genericName, [prefix, suffix] = splitSuffix(name, c.recognitionHint);
+    const label = document.createElement('span'); label.className = 'drugname'; label.dataset.name = name;
+    label.append(document.createTextNode(reveal ? prefix : name));
+    if (reveal && suffix) { const strong = document.createElement('strong'); strong.textContent = suffix; label.append(strong); }
+    const symbol = document.createElement('span'); symbol.className = 'class-symbol'; symbol.textContent = p.short; symbol.setAttribute('aria-hidden', 'true');
+    tile.append(label, symbol);
+    tile.setAttribute('aria-label', `${name}${reveal ? ', ' + c.name : ''}. Row ${Math.floor(i / 4) + 1}, column ${i % 4 + 1}.`);
+    if (med.charged) {
+      tile.setAttribute('aria-label', tile.getAttribute('aria-label') + ' Row charge: match this capsule to sweep its row.');
+      tile.title = 'Row charge · an arcade reward, not drug strength';
+    }
+    tile.setAttribute('aria-pressed', String(state.selected === i)); tile.disabled = !state.playing || state.busy;
+    tile.tabIndex = i === state.focusIndex ? 0 : -1;
+    fragment.append(tile);
+  });
+  $('board').replaceChildren(fragment);
+  fitLabels(); renderLegend();
+  if (focused && state.playing && !state.busy) tileAt(state.focusIndex)?.focus({ preventScroll: true });
+}
+const tileAt = i => $('board').querySelector(`[data-index="${i}"]`);
+function render() { renderBoard(); hud(); }
+
+function fitLabels() {
+  for (const tile of $('board').children) {
+    const label = tile.querySelector('.drugname');
+    const style = getComputedStyle(tile), available = Math.max(1, tile.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 3);
+    // Measure whole words before paint, including in inactive tabs. A gentle horizontal
+    // condensation preserves readable letter height instead of breaking medication names.
+    measureContext.font = '700 100px ' + style.fontFamily;
+    const unit = measureContext.measureText(label.dataset.name).width / 100;
+    const desired = state.large ? 24 : Math.min(22, Math.max(14, Math.floor(tile.clientWidth * .2)));
+    const size = Math.min(desired, Math.floor(available / (unit * .82) * 4) / 4);
+    label.style.fontSize = Math.max(9, size) + 'px';
+    label.style.transform = 'scaleX(' + Math.min(1, available / (unit * Math.max(9, size))) + ')';
+  }
+  syncPan();
+}
+function syncPan() {
+  const viewport = $('boardViewport'), overflow = viewport.scrollWidth - viewport.clientWidth;
+  $('boardPan').hidden = !state.large || overflow <= 1;
+  $('pan').value = overflow > 0 ? viewport.scrollLeft / overflow * 100 : 0;
+}
+function applyAccessibility() {
+  document.documentElement.dataset.motion = state.reduced ? 'reduced' : 'full';
+  $('board').classList.toggle('large', state.large);
+  $('largeText').checked = state.large; $('reducedMotion').checked = state.reduced; $('sound').checked = state.sound;
+  syncSound();
+  if (state.reduced) { document.getAnimations().forEach(a => a.cancel()); $('fx').replaceChildren(); }
+  fitLabels();
+}
+window.addEventListener('resize', fitLabels);
+new ResizeObserver(fitLabels).observe($('boardViewport'));
+document.fonts.ready.then(fitLabels);
+$('boardViewport').addEventListener('scroll', syncPan, { passive: true });
+$('pan').oninput = () => { const el = $('boardViewport'); el.scrollLeft = (el.scrollWidth - el.clientWidth) * Number($('pan').value) / 100; };
+$('largeText').onchange = e => { state.large = e.target.checked; write(saveKeys.large, Number(state.large)); applyAccessibility(); if (state.large) message('Large Text is on. Use Board position below the tray to see every column.'); };
+$('reducedMotion').onchange = e => { state.reduced = e.target.checked; motionOverride = String(Number(state.reduced)); write(saveKeys.motion, motionOverride); applyAccessibility(); };
+motionQuery.addEventListener('change', e => { if (motionOverride === null) { state.reduced = e.matches; applyAccessibility(); } });
+
+function sound(chain = 1, kind = 'match') {
+  if (!state.sound) return;
+  try {
+    audio ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume().catch(() => {});
+    const start = audio.currentTime, base = kind === 'invalid' ? 150 : 330 * Math.pow(2, Math.min(chain - 1, 7) / 12);
+    const notes = kind === 'win' ? [1, 1.25, 1.5, 2] : kind === 'goal' ? [1, 1.5, 2] : kind === 'invalid' ? [1, .85] : [1, 1.25, 1.5];
+    notes.forEach((ratio, i) => {
+      const oscillator = audio.createOscillator(), gain = audio.createGain(), at = start + i * .065 + (kind === 'goal' ? .12 : 0);
+      oscillator.type = kind === 'invalid' ? 'sine' : 'triangle'; oscillator.frequency.value = base * ratio;
+      gain.gain.setValueAtTime(0, at); gain.gain.linearRampToValueAtTime(.045, at + .008);
+      gain.gain.exponentialRampToValueAtTime(.0001, at + .25);
+      oscillator.connect(gain); gain.connect(audio.destination); oscillator.start(at); oscillator.stop(at + .27);
+    });
+  } catch { /* Unsupported or blocked audio never interrupts a run. */ }
+}
+function syncSound() {
+  $('sound').checked = state.sound;
+  $('soundQuick').setAttribute('aria-pressed', String(state.sound));
+  $('soundQuick').setAttribute('aria-label', state.sound ? 'Turn sound off' : 'Turn sound on');
+  $('soundQuick').querySelector('span').textContent = state.sound ? 'Sound on' : 'Sound off';
+}
+function setSound(enabled) {
+  state.sound = enabled; write(saveKeys.sound, Number(state.sound)); syncSound(); sound();
+}
+$('sound').onchange = e => setSound(e.target.checked);
+$('soundQuick').onclick = () => setSound(!state.sound);
+
+function responseArt(shape, color) {
+  const base = `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="40" r="37" fill="${color}" opacity=".07"/>`;
+  const drawings = {
+    vessel: `<path d="M6 14Q50 27 94 14M6 66Q50 53 94 66" stroke="${color}" stroke-width="7" stroke-linecap="round"/><path d="M18 40h60m-9-8 9 8-9 8" stroke="${color}" stroke-width="3"/><circle cx="33" cy="40" r="5" fill="#ff6978"/><circle cx="52" cy="40" r="5" fill="#ff6978"/>`,
+    heart: `<path d="M50 68C9 44 8 17 30 13Q44 11 50 24Q62 8 78 16C102 36 76 56 50 68Z" fill="#ff6978"/><path d="M22 40h16l5-11 9 24 7-13h18" stroke="#fff6df" stroke-width="2.5" stroke-linejoin="round"/>`,
+    liver: `<path d="M10 25Q48 5 89 24L78 49Q49 75 15 55Z" fill="#b57e73" stroke="#e3a590" stroke-width="2"/><circle cx="34" cy="38" r="5" fill="${color}"/><circle cx="51" cy="34" r="4" fill="${color}"/><path d="M67 34v17m-6-5 6 5 6-5" stroke="#fff1b4" stroke-width="3"/>`
+  };
+  return base + drawings[shape] + '</svg>';
+}
+function showNextEffect() {
+  if (!effectQueue.length) { effectTimer = null; return; }
+  const id = effectQueue.shift(), effect = responses[id], c = classes.get(id);
+  $('effectClass').textContent = c.name.toUpperCase() + ' · ' + c.recognitionHint;
+  $('effectTitle').textContent = effect.title; $('effectDetail').textContent = effect.detail;
+  $('effect').style.setProperty('--response-color', c.color);
+  $('responseArt').innerHTML = responseArt(effect.shape, c.color);
+  $('responseArt').classList.add('active');
+  effectTimer = setTimeout(showNextEffect, 1800);
+}
+function showEffects(ids) {
+  // Keep the visible response synchronized with this clear, even during long chains.
+  clearTimeout(effectTimer); effectTimer = null;
+  effectQueue = [...new Set(ids)];
+  if (effectQueue.length) showNextEffect();
+}
+function resetEffects() {
+  clearTimeout(effectTimer); effectTimer = null; effectQueue = [];
+  $('fx').replaceChildren(); $('combo').textContent = 'MAKE A CONNECTION'; $('combo').classList.remove('active');
+  $('effectClass').textContent = 'BODY RESPONSE'; $('effectTitle').textContent = 'Every class has a connection.';
+  $('effectDetail').textContent = 'Make a match to see it in action.';
+  $('responseArt').classList.remove('active');
+  $('effect').style.removeProperty('--response-color');
+  $('responseArt').innerHTML = '<svg viewBox="0 0 100 70"><path d="M4 36h23l9-19 15 37 11-18h34" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
+}
+function celebrateGoals(indices) {
+  if (!indices.length) return;
+  clearTimeout(milestoneTimer);
+  $('milestoneTitle').textContent = stage().id === 'boss' ? 'Phase connected!' : indices.length > 1 ? 'Connections complete!' : 'Connection complete!';
+  $('milestoneDetail').textContent = indices.map(i => stage().goals[i].label).join(' · ');
+  $('milestone').hidden = false;
+  sound(4, 'goal');
+  animateElement($('milestone'), [{ transform: 'translateY(7px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 220, easing: 'ease-out' });
+  for (const i of indices) {
+    const chip = $('nearbyGoals').querySelector(`[data-goal="${i}"]`);
+    animateElement(chip, [{ transform: 'scale(1)' }, { transform: 'scale(1.06)', offset: .4 }, { transform: 'scale(1)' }], { duration: 440, easing: 'ease-out' });
+  }
+  milestoneTimer = setTimeout(() => { $('milestone').hidden = true; }, 2400);
+}
+function animateElement(el, frames, options) {
+  if (state.reduced || !el?.animate) return;
+  const animation = el.animate(frames, options);
+  animation.finished.catch(() => {});
+  return animation;
+}
+function bursts(indices, points, chain, bonus = []) {
+  const bounds = $('playfield').getBoundingClientRect();
+  const centers = indices.map(i => { const r = tileAt(i).getBoundingClientRect(); return { x: r.x - bounds.x + r.width / 2, y: r.y - bounds.y + r.height / 2, color: bonus.includes(i) ? '#ffd166' : classes.get(state.board[i].classId).color }; });
+  const center = centers[Math.floor(centers.length / 2)];
+  if (!state.reduced) for (const c of centers.slice(0, 8)) for (let i = 0; i < 7; i++) {
+    const el = document.createElement('i'); el.className = 'particle'; el.style.setProperty('--p', c.color);
+    el.style.left = c.x + 'px'; el.style.top = c.y + 'px'; $('fx').append(el);
+    const angle = (i / 7) * Math.PI * 2 + chain, distance = 25 + Math.random() * 42;
+    const animation = animateElement(el, [{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(angle) * distance}px,${Math.sin(angle) * distance + 16}px) rotate(160deg) scale(.1)`, opacity: 0 }], { duration: 540, easing: 'cubic-bezier(.1,.65,.3,1)', fill: 'forwards' });
+    animation?.finished.catch(() => {}).finally(() => el.remove());
+  }
+  const el = document.createElement('span'); el.className = 'score-popup'; el.textContent = '+' + points.toLocaleString();
+  el.style.left = Math.max(55, Math.min(bounds.width - 75, center.x)) + 'px'; el.style.top = center.y + 'px';
+  el.style.transform = 'translate(-50%,-50%)'; $('fx').append(el);
+  if (state.reduced) setTimeout(() => el.remove(), 400);
+  else animateElement(el, [{ transform: 'translate(-50%,0) scale(.7)', opacity: 0 }, { transform: 'translate(-50%,-16px) scale(1.15)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-60px) scale(1)', opacity: 0 }], { duration: 850, easing: 'ease-out', fill: 'forwards' })?.finished.catch(() => {}).finally(() => el.remove());
+}
+function positions() { return new Map([...$('board').children].map(el => [el.dataset.uid, el.getBoundingClientRect()])); }
+function animateSwap(before) {
+  if (state.reduced) return;
+  for (const el of $('board').children) {
+    const old = before.get(el.dataset.uid), now = el.getBoundingClientRect();
+    if (old && (old.x !== now.x || old.y !== now.y)) animateElement(el, [{ transform: `translate(${old.x - now.x}px,${old.y - now.y}px)` }, { transform: 'translate(0,0)' }], { duration: 180, easing: 'cubic-bezier(.2,.7,.3,1)' });
+  }
+}
+function animateFalls(falls) {
+  if (state.reduced) return;
+  const rowStep = parseFloat(getComputedStyle($('board')).rowGap) + tileAt(0).getBoundingClientRect().height;
+  for (const fall of falls) animateElement(tileAt(fall.to), [{ transform: `translateY(${-fall.distance * rowStep}px)`, opacity: fall.fresh ? 0 : 1 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.16,.75,.3,1.05)' });
+}
+function animateRowSweeps(rows) {
+  if (state.reduced) return;
+  const bounds = $('playfield').getBoundingClientRect();
+  for (const row of rows) {
+    const left = tileAt(row * 4).getBoundingClientRect(), right = tileAt(row * 4 + 3).getBoundingClientRect();
+    const line = document.createElement('i'); line.className = 'row-sweep';
+    line.style.left = left.left - bounds.left + 'px'; line.style.top = left.top - bounds.top + left.height / 2 + 'px';
+    line.style.width = right.right - left.left + 'px'; $('fx').append(line);
+    animateElement(line, [{ transform: 'scaleX(0)', opacity: 1 }, { transform: 'scaleX(1)', opacity: 1, offset: .55 }, { transform: 'scaleX(1)', opacity: 0 }], { duration: 420, easing: 'ease-out' })?.finished.catch(() => {}).finally(() => line.remove());
+  }
+}
+
+function prepareStage() {
+  state.progress = stage().goals.map(() => 0); state.score = 0; state.moves = stage().moves;
+  state.charge = 0; state.hints = 3; state.scans = 2; state.best = read(bestKey());
+  state.selected = -1; state.marked = []; state.hits = []; state.bonusHits = []; state.focusIndex = 0; state.won = false;
+  state.maxChain = 0; state.cleared = 0; state.chain = 0; state.rowSweeps = 0; state.chargesMade = 0;
+  clearTimeout(milestoneTimer); $('milestone').hidden = true;
+  clearTimeout(scanTimer); state.scanUntil = 0; $('result').hidden = true;
+  resetEffects(); createBoard(); render();
+}
+function selectStage(index) {
+  if (state.playing || state.busy || index > state.unlocked) return;
+  state.stageIndex = index; prepareStage();
+}
+function start() {
+  if (state.busy) return;
+  state.playing = true; prepareStage();
+  if (state.sound) sound(1);
+  $('settings').open = false;
+  message(state.mode === 'recall' ? 'Recall mode: match classes from the names. Successful matches reveal suffixes.' : 'Swipe a capsule, or tap two neighbors. Match a class, not identical names.');
+  if (window.innerWidth <= 700) document.querySelector('.arena').scrollIntoView({ behavior: state.reduced ? 'instant' : 'smooth', block: 'start' });
+}
+function showMap() {
+  if (state.busy) return;
+  state.playing = false; prepareStage(); message('Choose your next connection. Your campaign stars are saved.');
+  if (window.innerWidth <= 700) document.querySelector('.setup').scrollIntoView({ behavior: state.reduced ? 'instant' : 'smooth' });
+}
+function finish() {
+  state.won = phaseFor(stage(), state.progress) === -1;
+  if (state.won) {
+    const award = awardStage(state.stageIndex, state.moves, state.medals, state.unlocked);
+    state.medals = award.medals; state.unlocked = award.unlocked;
+    write(saveKeys.stars(state.stageIndex), state.medals[state.stageIndex]); write(saveKeys.unlocked, state.unlocked);
+    sound(3, 'win');
+  }
+  state.playing = false; clearTimeout(scanTimer); state.scanUntil = 0; state.selected = -1; state.marked = [];
+  $('result').hidden = false;
+  const earned = state.won ? starsFor(stage(), state.moves) : 0;
+  $('resultStars').textContent = earned ? '★'.repeat(earned) + '☆'.repeat(3 - earned) : '✧';
+  $('resultStars').setAttribute('aria-label', earned + ' of 3 stars earned');
+  $('resultLabel').textContent = state.won ? 'BRILLIANT CONNECTIONS' : 'ANOTHER CHAIN AWAITS';
+  $('resultTitle').textContent = state.won ? state.stageIndex === 2 ? 'World complete!' : 'Stage cleared!' : 'So close. One more run?';
+  $('summary').textContent = `${state.score.toLocaleString()} points · ${state.moves} moves left. ` + (state.won ? state.stageIndex < 2 ? stages[state.stageIndex + 1].name + ' is ready for you.' : 'Every cardiovascular stage connected.' : 'Target the remaining effects to complete this stage.');
+  const run = document.createElement('span'); run.className = 'run-highlight';
+  run.textContent = `Best chain ×${state.maxChain} · ${state.cleared} capsules cleared`;
+  if (state.rowSweeps) run.textContent += ` · ${state.rowSweeps} row ${state.rowSweeps === 1 ? 'sweep' : 'sweeps'}`;
+  $('summary').append(run);
+  $('again').textContent = state.won && state.stageIndex < 2 ? 'Next stage ↗' : 'Play again ↗';
+  render();
+  message(state.won ? 'Stage cleared! Your stars and next stage are saved.' : 'No moves left. Your best score is saved.');
+  $('result').focus({ preventScroll: true });
+  $('result').scrollIntoView({ behavior: state.reduced ? 'instant' : 'smooth', block: 'nearest' });
+}
+
+async function resolve(initial = null, blast = false, preferred = []) {
+  let chain = 0, hits = initial || state.core.matches(state.board);
+  while (hits.length && chain < 24) {
+    chain++; state.chain = chain; state.maxChain = Math.max(state.maxChain, chain); state.hits = hits;
+    const plan = blast ? { cleared: hits, bonus: [], charges: [], sweptRows: [] }
+      : planChargeClear(state.board, state.core.groups(state.board), { columns: state.core.columns, preferred: chain === 1 ? preferred : [] });
+    state.bonusHits = plan.bonus;
+    const matched = hits.map(i => state.board[i]), oldPhase = phaseFor(stage(), state.progress);
+    const before = state.progress;
+    state.progress = creditMatches(stage(), before, matched, { blast });
+    const milestones = newlyCompletedGoals(stage(), before, state.progress);
+    const tally = pointsForClear(hits.length, plan.bonus.length, chain), points = tally.total;
+    state.score += points; state.total += plan.cleared.length; state.cleared += plan.cleared.length;
+    state.rowSweeps += plan.sweptRows.length; state.chargesMade += plan.charges.length;
+    state.board = applyCharges(state.board, plan.charges);
+    if (!blast) state.charge = Math.min(12, state.charge + hits.length);
+    write(saveKeys.total, state.total);
+    const ids = [...new Set(matched.map(m => m.classId))]; showEffects(ids);
+    $('combo').textContent = chain === 1 ? hits.length >= 4 ? 'BEAUTIFUL CONNECTION' : 'NICE CONNECTION' : `CHAIN ×${chain} · ${chain >= 4 ? 'UNSTOPPABLE!' : chain >= 3 ? 'CRUSHING IT!' : 'KEEP IT FLOWING'}`;
+    $('combo').classList.add('active');
+    if (plan.sweptRows.length) $('combo').textContent = (chain > 1 ? 'CHAIN ×' + chain + ' · ' : '') + 'ROW SWEEP!';
+    else if (plan.charges.length) $('combo').textContent = (chain > 1 ? 'CHAIN ×' + chain + ' · ' : '') + 'ROW CHARGE READY';
+    message(`${chain > 1 ? 'Chain ×' + chain + '! ' : ''}${ids.map(id => classes.get(id).name).join(' + ')} · +${points.toLocaleString()}` + (blast ? ' · Bonus points; mission progress needs matches.' : ''));
+    if (plan.sweptRows.length) message($('message').textContent + ` · Row sweep +${tally.sweep}: bonus clears do not count toward mission targets.`);
+    else if (plan.charges.length) message($('message').textContent + ' · Row charge earned! Match the ↔ capsule to sweep its row.');
+    render(); sound(chain);
+    celebrateGoals(milestones);
+    await sleep(duration(chain === 1 ? 360 : 300)); // Keep each suffix readable as chains accelerate.
+    animateRowSweeps(plan.sweptRows);
+    bursts(plan.cleared, points, chain, plan.bonus);
+    if (!state.reduced) plan.cleared.forEach(i => tileAt(i).classList.add('burst'));
+    await sleep(duration(chain === 1 ? 150 : 120));
+    const collapsed = state.core.collapse(state.board, plan.cleared); state.board = collapsed.board; state.hits = []; state.bonusHits = [];
+    render(); animateFalls(collapsed.falls);
+    await sleep(duration(chain === 1 ? 360 : chain === 2 ? 300 : 260));
+    if (!blast && oldPhase !== phaseFor(stage(), state.progress) && stage().id === 'boss') message('Phase complete! Next: ' + (stage().goals[phaseFor(stage(), state.progress)]?.label || 'all connections made.'));
+    hits = state.core.matches(state.board);
+  }
+  if (hits.length || !state.core.legalMoves(state.board).length) {
+    const hadCharges = state.board.some(m => m.charged);
+    state.board = carryCharges(state.board, state.core.generate()); render();
+    message(hadCharges ? 'Fresh tray! Your row charges carried over.' : 'Fresh tray! New connections are ready.');
+    await sleep(duration(150));
+  }
+}
+
+async function move(a, b) {
+  if (!state.playing || state.busy || !state.core.adjacent(a, b)) return;
+  state.busy = true; state.selected = -1; state.marked = [];
+  const before = positions(), original = state.board, next = state.core.attempt(original, a, b);
+  state.focusIndex = b; state.board = next || state.core.swap(original, a, b); render(); animateSwap(before);
+  try {
+    await sleep(duration(185));
+    if (!next) {
+      const backwards = positions(); state.board = original; render(); animateSwap(backwards); sound(1, 'invalid');
+      message('No connection yet. Try three from the same class. No move lost.');
+      await sleep(duration(185)); return;
+    }
+    state.moves--; await resolve(null, false, [b, a]);
+  } catch (error) {
+    console.error(error); state.board = state.core.generate(); state.hits = []; state.bonusHits = [];
+    message('A fresh tray is ready. Your campaign progress is safe.');
+  } finally {
+    state.busy = false;
+    if (next && (phaseFor(stage(), state.progress) === -1 || state.moves <= 0)) finish();
+    else { render(); if (document.activeElement === document.body) tileAt(state.focusIndex)?.focus({ preventScroll: true }); }
+  }
+}
+function tap(index) {
+  if (!state.playing || state.busy) return;
+  state.focusIndex = index;
+  if (state.selected === index) state.selected = -1;
+  else if (state.selected >= 0 && state.core.adjacent(state.selected, index)) { void move(state.selected, index); return; }
+  else state.selected = index;
+  renderBoard();
+}
+$('board').addEventListener('click', e => { const tile = e.target.closest('[data-index]'); if (tile && (e.detail === 0 || performance.now() - lastSwipe > 350)) tap(Number(tile.dataset.index)); });
+$('board').addEventListener('pointerdown', e => {
+  const tile = e.target.closest('[data-index]');
+  if (!tile || !state.playing || state.busy || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  if (gesture) { gesture = null; return; } // Ignore multi-touch gestures.
+  gesture = { index: Number(tile.dataset.index), x: e.clientX, y: e.clientY, id: e.pointerId };
+  $('board').setPointerCapture?.(e.pointerId);
+});
+$('board').addEventListener('pointercancel', () => { gesture = null; });
+$('board').addEventListener('pointerup', e => {
+  if (!gesture || gesture.id !== e.pointerId) return;
+  const g = gesture; gesture = null;
+  if ($('board').hasPointerCapture?.(e.pointerId)) $('board').releasePointerCapture(e.pointerId);
+  const dx = e.clientX - g.x, dy = e.clientY - g.y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) { lastSwipe = performance.now(); tap(g.index); return; }
+  const neighbor = g.index + (Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : 4 * Math.sign(dy));
+  lastSwipe = performance.now(); void move(g.index, neighbor);
+});
+$('board').addEventListener('keydown', e => {
+  const tile = e.target.closest('[data-index]'); if (!tile || state.busy || !state.playing) return;
+  const i = Number(tile.dataset.index), deltas = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -4, ArrowDown: 4 };
+  if (e.key === 'Escape') { state.selected = -1; renderBoard(); e.preventDefault(); return; }
+  if (!(e.key in deltas)) return;
+  e.preventDefault(); const next = i + deltas[e.key];
+  if (!state.core.adjacent(i, next)) return;
+  if (e.shiftKey) { void move(i, next); return; }
+  state.focusIndex = next;
+  tile.tabIndex = -1; tileAt(next).tabIndex = 0; tileAt(next).focus();
+});
+
+$('hint').onclick = () => {
+  if (!state.playing || state.busy || !state.hints) return;
+  const pair = state.core.legalMoves(state.board)[0];
+  if (pair) { state.hints--; state.marked = pair; state.selected = -1; message('Swap the two outlined capsules. Different names, one class.'); render(); }
+};
+$('scan').onclick = () => {
+  if (!state.playing || state.busy || !state.scans || activeCues()) return;
+  state.scans--; state.scanUntil = Date.now() + 7000;
+  message('Scanner on: class colors and suffixes are visible for 7 seconds.'); render();
+  scanTimer = setTimeout(() => { state.scanUntil = 0; render(); }, 7000);
+};
+$('blast').onclick = async () => {
+  if (!state.playing || state.busy || state.charge < 12) return;
+  state.busy = true; state.charge = 0; state.selected = -1; state.marked = [];
+  const counts = new Map(); state.board.forEach(m => counts.set(m.classId, (counts.get(m.classId) || 0) + 1));
+  const id = [...counts].sort((a, b) => b[1] - a[1])[0][0];
+  const hits = state.board.flatMap((m, i) => m.classId === id ? [i] : []);
+  try { await resolve(hits, true); }
+  finally { state.busy = false; render(); }
+};
+for (const mode of ['guided', 'recall']) $(mode).onclick = () => {
+  if (state.playing || state.busy) return; state.mode = mode; prepareStage();
+  message(mode === 'recall' ? 'Recall: read the complete names. Match to reveal the suffix connection.' : 'Guided: borders, class labels and colored suffixes help you connect.');
+};
+$('start').onclick = $('play').onclick = start;
+$('changeStage').onclick = $('resultMap').onclick = showMap;
+$('again').onclick = () => { if (state.won && state.stageIndex < 2) state.stageIndex++; start(); };
+document.addEventListener('pointerdown', e => { if (!$('settings').contains(e.target)) $('settings').open = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('settings').open = false; });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { gesture = null; audio?.suspend().catch(() => {}); } else if (state.sound) audio?.resume().catch(() => {}); });
+applyAccessibility(); prepareStage();
+
+</script>
+</body>
+</html>
