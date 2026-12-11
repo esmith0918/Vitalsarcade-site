@@ -6,7 +6,7 @@
   var DATA = window.NOVA_CASES;
   if (!DATA) return;
 
-  var IMG_URL = "assets/nova/nova-welcome.webp";
+  var IMG_URL = "assets/nova/nova-welcome-v2.webp";
   var GAMES_URL = "#games";
   var params;
   try { params = new URLSearchParams(window.location.search); } catch (e) { params = null; }

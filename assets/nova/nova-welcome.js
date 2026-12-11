@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var GAMES_URL = "index.html#games";
-  var IMG_URL = "assets/nova/nova-welcome.webp";
+  var IMG_URL = "assets/nova/nova-welcome-v2.webp";
   var KEY = "nova-bubble-dismissed";
   var LAB_KEY = "nova-lab-invite-dismissed-on"; /* local calendar date, so the invitation returns the next day */
   var LAB = !!(window.NovaLab && window.NovaLab.available());
