@@ -1,0 +1,799 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "status": "classification-prototype-not-clinically-reviewed",
+  "sourceGameBlob": "4bbd264aa1f6930736840b0df7cbd003e29266d3",
+  "notice": "For educational game development only. Recognition hints are not universal rules. No dosing or administration guidance. Clinical fields deliberately empty pending source verification.",
+  "sources": [],
+  "classes": [
+    {
+      "id": "ace-inhibitors",
+      "name": "ACE inhibitors",
+      "color": "#39f4a1",
+      "recognitionHint": "-pril",
+      "hintStatus": "draft",
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "beta-blockers",
+      "name": "Beta-blockers",
+      "color": "#55c9f4",
+      "recognitionHint": "-olol",
+      "hintStatus": "draft",
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "statins",
+      "name": "Statins",
+      "color": "#ff6978",
+      "recognitionHint": "-statin",
+      "hintStatus": "draft",
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "ppi",
+      "name": "PPIs",
+      "color": "#ffd166",
+      "recognitionHint": "-prazole",
+      "hintStatus": "draft",
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "arb",
+      "name": "ARBs",
+      "color": "#bca3ff",
+      "recognitionHint": "-sartan",
+      "hintStatus": "draft",
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "dhp-ccb",
+      "name": "DHP CCBs",
+      "color": "#ff9d65",
+      "recognitionHint": "-dipine",
+      "hintStatus": "draft",
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "saba",
+      "name": "SABA bronchodilators",
+      "color": "#55c9f4",
+      "recognitionHint": null,
+      "hintStatus": null,
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "laba",
+      "name": "LABA bronchodilators",
+      "color": "#39f4a1",
+      "recognitionHint": null,
+      "hintStatus": null,
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "ics",
+      "name": "Inhaled corticosteroids",
+      "color": "#ff6978",
+      "recognitionHint": null,
+      "hintStatus": null,
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "dpp4",
+      "name": "DPP-4 inhibitors",
+      "color": "#55c9f4",
+      "recognitionHint": "-gliptin",
+      "hintStatus": "draft",
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "sglt2",
+      "name": "SGLT2 inhibitors",
+      "color": "#39f4a1",
+      "recognitionHint": "-gliflozin",
+      "hintStatus": "draft",
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "sulfonylureas",
+      "name": "Sulfonylureas",
+      "color": "#ff6978",
+      "recognitionHint": null,
+      "hintStatus": null,
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "penicillins",
+      "name": "Penicillins",
+      "color": "#55c9f4",
+      "recognitionHint": "-cillin",
+      "hintStatus": "draft",
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "macrolides",
+      "name": "Macrolides",
+      "color": "#39f4a1",
+      "recognitionHint": null,
+      "hintStatus": null,
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "fluoroquinolones",
+      "name": "Fluoroquinolones",
+      "color": "#ff6978",
+      "recognitionHint": "-floxacin",
+      "hintStatus": "draft",
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "nsaids",
+      "name": "NSAIDs",
+      "color": "#55c9f4",
+      "recognitionHint": null,
+      "hintStatus": null,
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "opioid-analgesics",
+      "name": "Opioid analgesics",
+      "color": "#39f4a1",
+      "recognitionHint": null,
+      "hintStatus": null,
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "triptans",
+      "name": "Triptans",
+      "color": "#ff6978",
+      "recognitionHint": "-triptan",
+      "hintStatus": "draft",
+      "mechanism": null,
+      "adverseEffects": [],
+      "nursingConsiderations": [],
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    }
+  ],
+  "medications": [
+    {
+      "id": "lisinopril",
+      "genericName": "lisinopril",
+      "classId": "ace-inhibitors",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "enalapril",
+      "genericName": "enalapril",
+      "classId": "ace-inhibitors",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "ramipril",
+      "genericName": "ramipril",
+      "classId": "ace-inhibitors",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "captopril",
+      "genericName": "captopril",
+      "classId": "ace-inhibitors",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "metoprolol",
+      "genericName": "metoprolol",
+      "classId": "beta-blockers",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "atenolol",
+      "genericName": "atenolol",
+      "classId": "beta-blockers",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "bisoprolol",
+      "genericName": "bisoprolol",
+      "classId": "beta-blockers",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "propranolol",
+      "genericName": "propranolol",
+      "classId": "beta-blockers",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "atorvastatin",
+      "genericName": "atorvastatin",
+      "classId": "statins",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "simvastatin",
+      "genericName": "simvastatin",
+      "classId": "statins",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "rosuvastatin",
+      "genericName": "rosuvastatin",
+      "classId": "statins",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "pravastatin",
+      "genericName": "pravastatin",
+      "classId": "statins",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "omeprazole",
+      "genericName": "omeprazole",
+      "classId": "ppi",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "pantoprazole",
+      "genericName": "pantoprazole",
+      "classId": "ppi",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "lansoprazole",
+      "genericName": "lansoprazole",
+      "classId": "ppi",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "esomeprazole",
+      "genericName": "esomeprazole",
+      "classId": "ppi",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "losartan",
+      "genericName": "losartan",
+      "classId": "arb",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "valsartan",
+      "genericName": "valsartan",
+      "classId": "arb",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "irbesartan",
+      "genericName": "irbesartan",
+      "classId": "arb",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "candesartan",
+      "genericName": "candesartan",
+      "classId": "arb",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "amlodipine",
+      "genericName": "amlodipine",
+      "classId": "dhp-ccb",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "nifedipine",
+      "genericName": "nifedipine",
+      "classId": "dhp-ccb",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "felodipine",
+      "genericName": "felodipine",
+      "classId": "dhp-ccb",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "nicardipine",
+      "genericName": "nicardipine",
+      "classId": "dhp-ccb",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "albuterol",
+      "genericName": "albuterol",
+      "classId": "saba",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "levalbuterol",
+      "genericName": "levalbuterol",
+      "classId": "saba",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "terbutaline",
+      "genericName": "terbutaline",
+      "classId": "saba",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "metaproterenol",
+      "genericName": "metaproterenol",
+      "classId": "saba",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "salmeterol",
+      "genericName": "salmeterol",
+      "classId": "laba",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "formoterol",
+      "genericName": "formoterol",
+      "classId": "laba",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "indacaterol",
+      "genericName": "indacaterol",
+      "classId": "laba",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "olodaterol",
+      "genericName": "olodaterol",
+      "classId": "laba",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "budesonide",
+      "genericName": "budesonide",
+      "classId": "ics",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "fluticasone",
+      "genericName": "fluticasone",
+      "classId": "ics",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "beclomethasone",
+      "genericName": "beclomethasone",
+      "classId": "ics",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "mometasone",
+      "genericName": "mometasone",
+      "classId": "ics",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "sitagliptin",
+      "genericName": "sitagliptin",
+      "classId": "dpp4",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "linagliptin",
+      "genericName": "linagliptin",
+      "classId": "dpp4",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "saxagliptin",
+      "genericName": "saxagliptin",
+      "classId": "dpp4",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "alogliptin",
+      "genericName": "alogliptin",
+      "classId": "dpp4",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "empagliflozin",
+      "genericName": "empagliflozin",
+      "classId": "sglt2",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "dapagliflozin",
+      "genericName": "dapagliflozin",
+      "classId": "sglt2",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "canagliflozin",
+      "genericName": "canagliflozin",
+      "classId": "sglt2",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "ertugliflozin",
+      "genericName": "ertugliflozin",
+      "classId": "sglt2",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "glipizide",
+      "genericName": "glipizide",
+      "classId": "sulfonylureas",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "glimepiride",
+      "genericName": "glimepiride",
+      "classId": "sulfonylureas",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "glyburide",
+      "genericName": "glyburide",
+      "classId": "sulfonylureas",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "tolbutamide",
+      "genericName": "tolbutamide",
+      "classId": "sulfonylureas",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "amoxicillin",
+      "genericName": "amoxicillin",
+      "classId": "penicillins",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "ampicillin",
+      "genericName": "ampicillin",
+      "classId": "penicillins",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "dicloxacillin",
+      "genericName": "dicloxacillin",
+      "classId": "penicillins",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "nafcillin",
+      "genericName": "nafcillin",
+      "classId": "penicillins",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "azithromycin",
+      "genericName": "azithromycin",
+      "classId": "macrolides",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "clarithromycin",
+      "genericName": "clarithromycin",
+      "classId": "macrolides",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "erythromycin",
+      "genericName": "erythromycin",
+      "classId": "macrolides",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "spiramycin",
+      "genericName": "spiramycin",
+      "classId": "macrolides",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "ciprofloxacin",
+      "genericName": "ciprofloxacin",
+      "classId": "fluoroquinolones",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "levofloxacin",
+      "genericName": "levofloxacin",
+      "classId": "fluoroquinolones",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "moxifloxacin",
+      "genericName": "moxifloxacin",
+      "classId": "fluoroquinolones",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "ofloxacin",
+      "genericName": "ofloxacin",
+      "classId": "fluoroquinolones",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "ibuprofen",
+      "genericName": "ibuprofen",
+      "classId": "nsaids",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "naproxen",
+      "genericName": "naproxen",
+      "classId": "nsaids",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "diclofenac",
+      "genericName": "diclofenac",
+      "classId": "nsaids",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "ketorolac",
+      "genericName": "ketorolac",
+      "classId": "nsaids",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "morphine",
+      "genericName": "morphine",
+      "classId": "opioid-analgesics",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "hydromorphone",
+      "genericName": "hydromorphone",
+      "classId": "opioid-analgesics",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "oxycodone",
+      "genericName": "oxycodone",
+      "classId": "opioid-analgesics",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "fentanyl",
+      "genericName": "fentanyl",
+      "classId": "opioid-analgesics",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "sumatriptan",
+      "genericName": "sumatriptan",
+      "classId": "triptans",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "rizatriptan",
+      "genericName": "rizatriptan",
+      "classId": "triptans",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "zolmitriptan",
+      "genericName": "zolmitriptan",
+      "classId": "triptans",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    },
+    {
+      "id": "eletriptan",
+      "genericName": "eletriptan",
+      "classId": "triptans",
+      "reviewStatus": "unreviewed",
+      "sourceIds": []
+    }
+  ],
+  "packs": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "classIds": [
+        "ace-inhibitors",
+        "beta-blockers",
+        "statins",
+        "ppi",
+        "arb",
+        "dhp-ccb"
+      ],
+      "unlockBlocks": 0
+    },
+    {
+      "id": "cardiovascular",
+      "name": "Cardiovascular",
+      "classIds": [
+        "ace-inhibitors",
+        "beta-blockers",
+        "statins",
+        "arb",
+        "dhp-ccb"
+      ],
+      "unlockBlocks": 12
+    },
+    {
+      "id": "respiratory",
+      "name": "Respiratory",
+      "classIds": [
+        "saba",
+        "laba",
+        "ics"
+      ],
+      "unlockBlocks": 30
+    },
+    {
+      "id": "diabetes",
+      "name": "Diabetes",
+      "classIds": [
+        "dpp4",
+        "sglt2",
+        "sulfonylureas"
+      ],
+      "unlockBlocks": 60
+    },
+    {
+      "id": "antibiotics",
+      "name": "Antibiotics",
+      "classIds": [
+        "penicillins",
+        "macrolides",
+        "fluoroquinolones"
+      ],
+      "unlockBlocks": 90
+    },
+    {
+      "id": "pain-management",
+      "name": "Pain management",
+      "classIds": [
+        "nsaids",
+        "opioid-analgesics",
+        "triptans"
+      ],
+      "unlockBlocks": 120
+    }
+  ]
+}
