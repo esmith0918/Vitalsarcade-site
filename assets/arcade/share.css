@@ -1,0 +1,37 @@
+.game-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:auto}
+.arcade-library .game-actions .btn{min-height:50px;margin:0;padding:0 16px;border-radius:12px;justify-content:space-between}
+.arcade-library .game-actions .btn span{font-size:22px}
+.game-share{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:0 13px;border:1px solid #496875;border-radius:12px;background:transparent;color:#f1f8fa;font:700 14px/1 var(--f-body);cursor:pointer}
+.game-share:hover{background:#183540;border-color:#55c9f4}
+.arcade-share-strip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:30px;padding:22px 24px;border:1px solid #35535f;border-radius:14px;background:#102630}
+.arcade-share-strip h3{font:700 24px/1.1 "Bricolage Grotesque",var(--f-display)}
+.arcade-share-strip p{margin-top:6px;color:var(--soft);font-size:15px}
+.share-site-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 18px;border:1px solid #55c9f4;border-radius:10px;color:#08151c;background:#55c9f4;font:700 15px/1.2 var(--f-body);cursor:pointer}
+.site-footer .footer-share{min-height:44px;padding:0;border:0;background:transparent;color:var(--soft);text-decoration:underline;font:inherit;cursor:pointer}
+.share-dialog{width:min(560px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:3px solid #08151c;border-radius:20px;background:#f4efe3;color:#08151c;font-family:var(--f-body,system-ui,sans-serif);box-shadow:8px 8px 0 rgba(0,0,0,.3)}
+.share-dialog::backdrop{background:rgba(5,13,18,.8)}
+.share-sheet{position:relative;padding:30px;overflow-wrap:anywhere}
+.share-close{position:sticky;top:10px;z-index:2;display:block;margin:10px 10px -54px auto;width:44px;height:44px;border:1px solid #b8beb9;border-radius:12px;background:#fff;color:#08151c;font:28px/1 var(--f-body);cursor:pointer}
+.share-kicker{margin:0 48px 12px 0;font:600 11px/1.4 var(--f-mono,monospace);letter-spacing:1.4px;text-transform:uppercase;color:#0b6b4c}
+.share-dialog #shareTitle{margin:0 36px 12px 0;font:800 clamp(25px,4vw,34px)/1.05 "Bricolage Grotesque",var(--f-display);letter-spacing:-.6px}
+.share-dialog #shareDescription{margin:0 0 22px;color:#2a3f48;font-size:16px;line-height:1.5}
+.share-channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.share-channels a{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 12px;background:#fff;color:#08151c;border:1px solid #bec7c3;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;overflow-wrap:normal}
+.share-channels a:hover{border-color:#08151c}
+.share-symbol{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:8px;background:#e8eff0;color:#08151c;font:800 20px/1 var(--f-body)}
+.symbol-facebook{background:#1877f2;color:#fff}
+.symbol-x{background:#08151c;color:#fff;font-size:17px}
+.symbol-whatsapp{background:#d6f6df;color:#075e33;font-size:17px}
+.symbol-email{background:#fff0c9;color:#684300}
+.share-out{margin-left:auto;font-size:18px}
+.share-copy-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px}
+.share-link-label{grid-column:1 / -1;color:#2a3f48;font-size:13px;font-weight:700}
+.share-copy-row input{min-width:0;width:100%;height:46px;padding:0 12px;color:#2a3f48;background:#fff;border:1px solid #9aaba8;border-radius:10px;font:14px var(--f-body)}
+.share-copy-row button{min-height:46px;padding:0 16px;background:#08151c;color:#fff;border:1px solid #08151c;border-radius:10px;font:700 14px var(--f-body);cursor:pointer}
+.share-native{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;margin-top:14px;border:1px solid #849b99;border-radius:10px;background:transparent;color:#08151c;font:700 15px var(--f-body);cursor:pointer}
+.share-native:disabled{opacity:.65;cursor:wait}
+.share-dialog .share-status{min-height:22px;margin:12px 0 0;color:#0b5c41;font-size:13px;line-height:1.5}
+.share-dialog a:focus-visible,.share-dialog button:focus-visible,.share-dialog input:focus-visible{outline:3px solid #0b6b4c;outline-offset:3px}
+@media(max-width:480px){.share-sheet{padding:24px 18px 18px}.share-channels{gap:8px}.share-channels a{gap:7px;padding:8px;font-size:14px}.share-symbol{width:26px;height:26px;border-radius:6px}.share-out{display:none}.arcade-share-strip{padding:20px}}
+@media(max-width:350px){.share-channels .share-symbol{display:none}.share-channels a{justify-content:center;gap:0;padding:8px 6px}.share-copy-row{grid-template-columns:minmax(0,1fr)}.share-copy-row button{width:100%}.game-share{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){.game-share,.share-site-button{transition:none}}
