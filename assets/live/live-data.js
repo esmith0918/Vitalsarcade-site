@@ -6,7 +6,8 @@ window.VA_LIVE = {
     "muscle-quest",
     "ph-rush",
     "pharma-blocks",
-    "ion-squad"
+    "ion-squad",
+    "pharma-crush"
   ],
   "PINS": [],
   "FALLBACK": "acid-base",
@@ -98,6 +99,22 @@ window.VA_LIVE = {
       "art": "cover",
       "cover": "assets/ion-squad.svg",
       "coverAlt": "Sal and Kay flank an electric pulse"
+    },
+    "pharma-crush": {
+      "title": "Pharma Crush",
+      "shortTitle": "Pharma Crush",
+      "playable": true,
+      "status": "Beta · free",
+      "statusClass": "live-stamp-beta",
+      "kicker": "Browser · Medication classes · Match-3",
+      "blurb": "Swap medication capsules, connect drug classes and charge up row-clearing combos.",
+      "note": "Beta: classifications and effects are pending clinical review.",
+      "url": "labs/pharma-crush/v0.6/",
+      "cta": "Play Pharma Crush",
+      "art": "cover",
+      "cover": "assets/pharma-crush-cover.svg",
+      "coverAlt": "White medication capsules with colored class borders and golden row-charge arrows"
     }
   }
 };
+
