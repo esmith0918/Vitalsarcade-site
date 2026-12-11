@@ -1,5 +1,11 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const Share=require('../assets/arcade/share-links.js');
+
+test('study resources share their public page without answers or results',()=>{
+ const p=Share.create({type:'resource',title:'Study Hub',url:'/study/?topic=med-surg&score=12#session'});
+ assert.equal(p.url,'https://vitalsarcade.com/study/');assert.ok(p.text.startsWith('Explore Study Hub'));
+ for(const channel of ['facebook','twitter','whatsapp','email'])assert.equal(decodeURIComponent(p[channel]).includes('score='),false);
+});
 test('site sharing uses the canonical public home',()=>{const p=Share.create();assert.equal(p.url,'https://vitalsarcade.com/');assert.equal(p.name,'Vitals Arcade');});
 test('all seven games have stable direct share targets',()=>{
  for(const path of ['#play','muscle-quest-beta/','pharma-force-beta/','labs/pharma-blocks/','labs/pharma-crush/v1.0/','ph-rush-beta/','ion-squad/'])assert.equal(Share.create({title:'A game',url:path}).url,new URL(path,Share.HOME).href);

@@ -1,10 +1,16 @@
 # Vitals Arcade community roadmap
-Working proposal · December 11, 2026
+Shipped features and working proposal · December 11, 2026
 
 ## Product direction
 Build a connected place to play, create, study and meet classmates. Keep the existing arcade games focused on learning through gameplay. Offer flashcards, exam practice and classroom activities as optional study tools.
 
 ## What this update ships
+- Dedicated Study Hub and Community pages, linked from the main navigation and a compact homepage section.
+- Two original starter sets: 12 Nursing Fundamentals prompts and 12 Med-Surg prompts. Each supports self-paced practice, flashcards, source-linked explanations and review of missed items.
+- A clear link to the existing 75-question NURS103 practice exam, plus return links from that exam. Its questions remain unchanged.
+- The new starter material is labeled educational beta with independent clinical review pending. It is not a full curriculum or a clinical protocol.
+- Study-session answers remain in memory and reset on reload. No account, score database, live room, group or paid service is enabled.
+- A public community page clearly separates available tools from planned Study Hall, creator and group features.
 - A Share button on every playable homepage game card, plus site-wide sharing.
 - Facebook, X/Twitter, WhatsApp, email, copy link and the device's share menu when supported.
 - Direct public game links. Sharing does not send saved progress, quiz answers or personal data.

@@ -20,7 +20,7 @@
   function create(game) {
     var name=game && cleanTitle(game.title);
     var title=name?name+" | Vitals Arcade":"Vitals Arcade";
-    var text=name?"Play "+name+" on Vitals Arcade. Medical science becomes playable.":
+    var text=name?(game.type==="resource"?"Explore ":"Play ")+name+" on Vitals Arcade. Medical science becomes playable.":
       "Explore free nursing and medical science games on Vitals Arcade. Medical science becomes playable.";
     var url=publicUrl(game && game.url);
     return { name:name||"Vitals Arcade",title:title,text:text,url:url,

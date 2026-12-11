@@ -72,5 +72,8 @@
   document.querySelectorAll("[data-share-site]").forEach(function(button){
     button.hidden=false;button.setAttribute("aria-haspopup","dialog");button.addEventListener("click",function(){open(null,button);});
   });
+  document.querySelectorAll("[data-share-resource]").forEach(function(button){
+    button.hidden=false;button.setAttribute("aria-haspopup","dialog");button.addEventListener("click",function(){open({title:button.dataset.shareName,url:button.dataset.shareUrl,type:"resource"},button);});
+  });
   document.querySelectorAll("[data-share-strip]").forEach(function(section){section.hidden=false;});
 })();
