@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Pharma Crush v0.5 · Browser verification</title>
+<style>body{background:#08151c;color:#eaf9f1;font:14px system-ui;margin:24px}h1{font-size:24px;color:#39f4a1}#status{position:sticky;top:0;background:#102831;padding:16px;border:1px solid #5bbca4;z-index:5}li{margin:8px 0}.pass{color:#7bffc1}.fail{color:#ff9eaa}iframe{background:#08151c;border:1px solid #47646b;display:block}#fixture{overflow:auto;max-height:900px}small{color:#a7c0c7}</style>
+<h1>Smart Capsules · Browser verification</h1><p id="status">Running…</p><small>Isolated test page. It uses the production bundle with a test-only state handle supplied by the localhost server. Synthetic pointer tests exercise the actual gesture handlers; a separate real-browser drag verifies hit testing.</small><ol id="results"></ol><div id="fixture"><iframe id="game" title="Pharma Crush under test" width="390" height="844" src="/?qa=1"></iframe></div>
+<script type="module">
+const frame=document.querySelector('#game'), results=document.querySelector('#results'), status=document.querySelector('#status');
+let passed=0,failed=0,qa,win,doc,lowest=100;const errors=[];
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const assert=(condition,message)=>{if(!condition)throw Error(message)};
+async function until(check,timeout=20000){const end=performance.now()+timeout;while(performance.now()<end){if(check())return;await pause(25)}throw Error('Timed out waiting for browser state')}
+async function load(suffix='?qa=1'){await new Promise(resolve=>{frame.onload=resolve;frame.src='/'+suffix});await until(()=>frame.contentWindow.qa&&frame.contentDocument.querySelectorAll('.tile').length===32);win=frame.contentWindow;doc=frame.contentDocument;qa=win.qa;await doc.fonts.ready;await pause(100);win.addEventListener('error',e=>errors.push(e.message));win.addEventListener('unhandledrejection',e=>errors.push(String(e.reason)))}
+async function check(name,fn){status.textContent='Running: '+name;const li=document.createElement('li');try{await fn();li.className='pass';li.textContent='PASS · '+name;passed++}catch(e){li.className='fail';li.textContent='FAIL · '+name+' · '+e.message;failed++;console.error(name,e)}results.append(li)}
+function click(selector){const el=doc.querySelector(selector);assert(el&&!el.disabled,'Control not available: '+selector);el.click()}
+function reset(index=0){qa.state.busy=false;qa.state.playing=false;qa.state.unlocked=2;qa.selectStage(index)}
+function reduced(value){qa.state.reduced=value;qa.applyAccessibility()}
+function seedRandom(seed){win.Math.random=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
+function bestPair(){const s=qa.state, st=qa.stages[s.stageIndex], active=qa.phaseFor(st,s.progress);return s.core.legalMoves(s.board).map(pair=>{const next=s.core.attempt(s.board,...pair),hits=s.core.matches(next);let value=hits.length*.05;for(const i of hits){const id=next[i].classId;st.goals.forEach((g,j)=>{if(st.id==='boss'&&j!==active)return;if((s.progress[j]||0)<g.need&&g.ids.includes(id))value+=1})}return{pair,value}}).sort((a,b)=>b.value-a.value)[0]?.pair}
+async function tapMove(pair){click(`[data-index="${pair[0]}"]`);click(`[data-index="${pair[1]}"]`);await until(()=>!qa.state.busy);assert(qa.state.board.length===32,'Wrong board length after move');assert(qa.state.core.matches(qa.state.board).length===0,'Cascade did not settle')}
+
+await load();
+await check('Initial 4-column × 8-row board, playable setup and no runtime errors',async()=>{assert(doc.querySelectorAll('.tile').length===32,'Expected 32 capsules');assert(qa.state.core.legalMoves(qa.state.board).length>0,'No legal move');assert(qa.state.core.matches(qa.state.board).length===0,'Initial accidental match');assert(!doc.querySelector('#play').disabled,'Play disabled')});
+
+for(const [width,height] of [[320,740],[360,780],[390,844],[768,1024],[1024,768],[1440,900]])for(const large of [false,true])for(const mode of ['guided','recall']){
+  await check(`${width}×${height} · ${large?'Large Text':'Standard'} · ${mode} · all 20 full names fit`,async()=>{
+    frame.width=width;frame.height=height;reset(2);qa.state.mode=mode;qa.state.large=large;qa.state.playing=true;
+    const meds=qa.data.medications.filter(m=>qa.stages[2].classes.includes(m.classId));
+    qa.state.board=Array.from({length:32},(_,i)=>({...meds[i%meds.length],uid:100000+i}));qa.applyAccessibility();qa.render();await pause(70);
+    assert(doc.documentElement.scrollWidth<=width+1,'Page overflows viewport');
+    const boardStyle=win.getComputedStyle(doc.querySelector('#board'));assert(boardStyle.gridTemplateColumns.split(' ').length===4,'Board column count changed');
+    let minFont=100;
+    for(const tile of doc.querySelectorAll('.tile')){
+      const label=tile.querySelector('.drugname'),r=label.getBoundingClientRect(),t=tile.getBoundingClientRect();
+      assert(label.textContent===label.dataset.name,'Broken or abbreviated name: '+label.textContent);
+      assert(!label.querySelector('br'),'Medication has a line break');assert(win.getComputedStyle(label).whiteSpace==='nowrap','Name can wrap');
+      assert(r.left>=t.left+1&&r.right<=t.right-1,'Name escapes capsule: '+label.textContent);
+      assert(t.height>=44,'Capsule touch target below 44px');
+      const px=parseFloat(win.getComputedStyle(label).fontSize);minFont=Math.min(minFont,px);
+      for(const strong of label.querySelectorAll('strong'))assert(win.getComputedStyle(strong).backgroundColor==='rgba(0, 0, 0, 0)','Suffix has a box');
+      if(mode==='recall')assert(!label.querySelector('strong'),'Recall leaks suffix cue');
+    }
+    lowest=Math.min(lowest,minFont);assert(minFont>=(large?20:12),'Text too small: '+minFont+'px');
+    if(large&&width<700){assert(!doc.querySelector('#boardPan').hidden,'Missing Large Text panning control');const pan=doc.querySelector('#pan');pan.value=100;pan.dispatchEvent(new win.Event('input'));await pause(25);assert(doc.querySelector('#boardViewport').scrollLeft>0,'Board position slider does not pan')}
+  });
+}
+
+await check('Invalid swap animates back without spending a move',async()=>{frame.width=390;frame.height=844;reset();reduced(true);seedRandom(56);qa.start();const s=qa.state;let pair;for(let a=0;a<32&&!pair;a++)for(const b of[a+1,a+4])if(s.core.adjacent(a,b)&&!s.core.attempt(s.board,a,b)){pair=[a,b];break}const before=s.board.map(m=>m.uid).join(','),moves=s.moves;await tapMove(pair);assert(s.moves===moves,'Invalid move spent a turn');assert(s.board.map(m=>m.uid).join(',')===before,'Invalid swap changed board')});
+await check('Tap matches score, clear effects and charge Class Blast',async()=>{const s=qa.state,before=s.moves;await tapMove(bestPair());assert(s.moves===before-1,'Legal move did not cost exactly one move');assert(s.score>0,'No score');assert(s.charge>0,'No blast charge');assert(s.progress.some(Boolean),'No mechanism progress');assert(doc.querySelector('#effectClass').textContent!=='BODY RESPONSE','No passive science feedback')});
+
+await check('Horizontal and vertical swipe handlers use 4-column offsets; edge swipes cannot wrap',async()=>{
+  reset(1);reduced(true);seedRandom(144);qa.start();const el=doc.querySelector('#board');el.setPointerCapture=()=>{};el.hasPointerCapture=()=>false;
+  for(const direction of['horizontal','vertical']){
+    let pair;for(let tries=0;tries<30;tries++){pair=qa.state.core.legalMoves(qa.state.board).find(([a,b])=>b-a===(direction==='horizontal'?1:4));if(pair)break;qa.state.board=qa.state.core.generate();qa.render()}
+    assert(pair,'No fixture for '+direction);const moves=qa.state.moves,[a,b]=pair;
+    const r=doc.querySelector(`[data-index="${a}"]`).getBoundingClientRect(),dx=direction==='horizontal'?36:0,dy=direction==='vertical'?36:0;
+    const target=doc.querySelector('#board');target.setPointerCapture=()=>{};target.hasPointerCapture=()=>false;
+    doc.querySelector(`[data-index="${a}"]`).dispatchEvent(new win.PointerEvent('pointerdown',{bubbles:true,pointerId:7,pointerType:'touch',clientX:r.x+10,clientY:r.y+10}));
+    target.dispatchEvent(new win.PointerEvent('pointerup',{bubbles:true,pointerId:7,pointerType:'touch',clientX:r.x+10+dx,clientY:r.y+10+dy}));
+    await until(()=>!qa.state.busy);assert(qa.state.moves===moves-1,'Swipe did not use the right rectangular neighbor');
+  }
+  const before=qa.state.board.map(m=>m.uid).join(','),moves=qa.state.moves,r=doc.querySelector('[data-index="3"]').getBoundingClientRect();
+  doc.querySelector('[data-index="3"]').dispatchEvent(new win.PointerEvent('pointerdown',{bubbles:true,pointerId:8,pointerType:'touch',clientX:r.x+10,clientY:r.y+10}));
+  el.dispatchEvent(new win.PointerEvent('pointerup',{bubbles:true,pointerId:8,pointerType:'touch',clientX:r.x+50,clientY:r.y+10}));await pause(100);
+  assert(qa.state.moves===moves&&qa.state.board.map(m=>m.uid).join(',')===before,'Edge swipe wrapped into another row');
+});
+
+await check('Keyboard arrows, Shift+arrow swapping, Enter selection and Escape deselection',async()=>{
+  reset();qa.start();reduced(true);let tile=doc.querySelector('[data-index="0"]');tile.focus();tile.dispatchEvent(new win.KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true,cancelable:true}));assert(doc.activeElement.dataset.index==='4','Arrow key did not move one row');doc.activeElement.click();assert(qa.state.selected===4,'Keyboard click did not select');doc.activeElement.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));assert(qa.state.selected===-1,'Escape did not deselect');
+  const[a,b]=bestPair(),key=b-a===1?'ArrowRight':'ArrowDown',before=qa.state.moves;doc.querySelector(`[data-index="${a}"]`).dispatchEvent(new win.KeyboardEvent('keydown',{key,shiftKey:true,bubbles:true,cancelable:true}));await until(()=>!qa.state.busy);assert(qa.state.moves===before-1,'Keyboard swap failed');
+});
+
+await check('Hint marks a real legal swap and spends one hint',async()=>{reset();qa.start();const before=qa.state.hints;click('#hint');assert(qa.state.hints===before-1,'Hint not spent');assert(doc.querySelectorAll('.tile.hint').length===2,'Hint did not mark two capsules');assert(qa.state.core.attempt(qa.state.board,...qa.state.marked),'Hint is not legal')});
+await check('Recall hides cues; a successful match briefly reveals suffixes; Scanner expires',async()=>{
+  reset();qa.state.mode='recall';qa.prepareStage();qa.start();reduced(false);assert(doc.querySelectorAll('.drugname strong').length===0,'Recall cues visible');
+  const pair=bestPair();click(`[data-index="${pair[0]}"]`);click(`[data-index="${pair[1]}"]`);await until(()=>doc.querySelector('.matching strong'));assert(doc.querySelector('.matching .class-symbol'),'Match did not reveal class');await until(()=>!qa.state.busy);assert(doc.querySelectorAll('.drugname strong').length===0,'Recall cues remain after clear');
+  click('#scan');assert(qa.state.scans===1,'Scanner not spent');assert(doc.querySelectorAll('.drugname strong').length>0,'Scanner did not reveal cues');await until(()=>qa.state.scanUntil===0,9000);assert(doc.querySelectorAll('.drugname strong').length===0,'Scanner did not hide cues after 7 seconds');reduced(true);
+});
+await check('Class Blast earns score, uses charge, and cannot complete mechanism objectives or recharge itself',async()=>{reset(1);qa.start();reduced(true);qa.state.charge=12;qa.render();const progress=JSON.stringify(qa.state.progress),moves=qa.state.moves;click('#blast');await until(()=>!qa.state.busy);assert(qa.state.score>0,'Blast did not score');assert(JSON.stringify(qa.state.progress)===progress,'Blast credited mechanism goals');assert(qa.state.charge===0,'Blast recharged itself');assert(qa.state.moves===moves,'Blast spent a move')});
+await check('Reduced motion disables moving particles and animations during a match',async()=>{reset();qa.start();reduced(true);const pair=bestPair();click(`[data-index="${pair[0]}"]`);click(`[data-index="${pair[1]}"]`);await until(()=>doc.querySelector('.matching'));assert(doc.documentElement.dataset.motion==='reduced','Motion setting not applied');assert(doc.querySelectorAll('.particle').length===0,'Particles still present');assert(doc.getAnimations().filter(a=>a.playState==='running').length===0,'Animations still running');await until(()=>!qa.state.busy)});
+
+await check('Combo arpeggios rise in pitch and sound-off creates no new notes',async()=>{
+  const notes=[];win.AudioContext=class{constructor(){this.currentTime=0;this.state='running';this.destination={}}suspend(){this.state='suspended';return Promise.resolve()}resume(){this.state='running';return Promise.resolve()}createOscillator(){const n={type:'',frequency:{value:0},connect(){},start(){notes.push(this.frequency.value)},stop(){}};return n}createGain(){return{gain:{setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){}}}};
+  qa.state.sound=true;qa.sound(1);const first=notes[0];qa.sound(4);assert(notes[3]>first,'Combo pitch did not rise');const count=notes.length;qa.state.sound=false;qa.sound(5);assert(notes.length===count,'Sound off still created notes');
+});
+
+await check('Campaign completes all three stages with legal matches and saves stars/unlocks',async()=>{
+  qa.state.medals=[0,0,0];qa.state.unlocked=0;qa.state.mode='guided';seedRandom(810);reduced(true);
+  for(let index=0;index<3;index++){
+    let won=false;
+    for(let retry=0;retry<4&&!won;retry++){
+      qa.state.playing=false;qa.selectStage(index);qa.start();let moves=0;
+      while(qa.state.playing&&moves<qa.stages[index].moves){const pair=bestPair();assert(pair,'No legal campaign move');await tapMove(pair);moves++}
+      won=qa.state.won;
+    }
+    assert(won,'Could not complete stage '+index);assert(qa.state.medals[index]>0,'No star saved');assert(Number(win.localStorage.getItem('pharma-crush-campaign-stars-'+index))>0,'Stars not persisted');assert(qa.state.unlocked>=Math.min(2,index+1),'Next stage stayed locked');
+  }
+  assert(doc.querySelector('#resultTitle').textContent==='World complete!','Missing campaign finale');
+});
+await check('Previously earned campaign progress and Large Text survive a page reload',async()=>{
+  win.localStorage.setItem('pharma-crush-large-text','1');const saved=qa.state.medals.join(',');await load('?qa=1&reload=1');assert(qa.state.unlocked===2,'Unlocks lost on reload');assert(qa.state.medals.join(',')===saved,'Stars lost on reload');assert(qa.state.large,'Legacy Large Text setting lost');assert(qa.state.stageIndex===2,'Highest unlocked stage not selected');
+});
+await check('Independent Guided/Recall best scores and the no-login feedback link remain correct',async()=>{
+  const guided='pharma-crush-campaign-best-2-guided',recall='pharma-crush-campaign-best-2-recall';win.localStorage.setItem(guided,'12345');win.localStorage.setItem(recall,'6789');qa.state.mode='guided';qa.prepareStage();assert(qa.state.best===12345,'Guided best wrong');qa.state.mode='recall';qa.prepareStage();assert(qa.state.best===6789,'Recall best wrong');const url=new URL(doc.querySelector('#feedback').href);assert(url.protocol==='https:'&&url.hostname==='tally.so','Feedback is not HTTPS Tally');assert(url.searchParams.get('game')==='pharma-crush'&&url.searchParams.get('version')==='0.5','Feedback version tags wrong');
+});
+await check('Gameplay remains usable with localStorage blocked',async()=>{await load('?qa=1&blocked=1');assert(doc.querySelectorAll('.tile').length===32,'Storage block prevented board');qa.start();reduced(true);await tapMove(bestPair());assert(qa.state.score>0,'Storage block prevented scoring')});
+await check('No uncaught JavaScript errors or rejected promises during the browser suite',async()=>assert(errors.length===0,errors.join('; ')));
+status.textContent=`${failed?'FAILED':'PASSED'} · ${passed} checks passed · ${failed} failed · smallest Standard text ${lowest}px`;
+status.dataset.complete='true';status.dataset.passed=String(passed);status.dataset.failed=String(failed);
+</script></html>

@@ -1,0 +1,440 @@
+// Built with core.mjs + campaign.mjs + the unchanged v0.4.2 medication database.
+const $ = id => document.getElementById(id);
+const read = key => { try { const n = Number(localStorage.getItem(key)); return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0; } catch { return 0; } };
+const write = (key, value) => { try { localStorage.setItem(key, String(value)); } catch { /* Play remains available without storage. */ } };
+const stored = key => { try { return localStorage.getItem(key); } catch { return null; } };
+const classes = new Map(data.classes.map(c => [c.id, c]));
+const paint = {
+  'ace-inhibitors': { ink: '#08734f', border: '#36b88a', short: 'ACE' },
+  arb: { ink: '#7041ac', border: '#aa85e1', short: 'ARB' },
+  'dhp-ccb': { ink: '#a94413', border: '#ee935d', short: 'CCB' },
+  'beta-blockers': { ink: '#176494', border: '#5db0de', short: 'BETA' },
+  statins: { ink: '#b13151', border: '#e27790', short: 'STAT' }
+};
+const responses = {
+  'ace-inhibitors': { title: 'Blood vessels relax.', detail: 'Less angiotensin II is formed.', shape: 'vessel', source: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f22bfb4d-dda6-4c7f-a485-cfb7710ef3de' },
+  arb: { title: 'Blood vessels relax.', detail: 'Angiotensin II’s AT1 receptors are blocked.', shape: 'vessel', source: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9949448f-c3b9-44ee-94ed-c1aca8c90f39' },
+  'dhp-ccb': { title: 'Arteries widen.', detail: 'Less calcium enters vascular smooth muscle.', shape: 'vessel', source: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=356d67da-e879-4409-b8e5-fd06d78d361e&type=display' },
+  'beta-blockers': { title: 'Heart rate slows.', detail: 'Beta-adrenergic receptors are blocked.', shape: 'heart', source: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e1bb16fa-4f72-44bc-bc33-d7653c13f55c' },
+  statins: { title: 'Cholesterol synthesis falls.', detail: 'HMG-CoA reductase is inhibited.', shape: 'liver', source: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0d12ae85-71bd-4818-a82d-fd068530bd87' }
+};
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+let motionOverride = stored(saveKeys.motion);
+const state = {
+  stageIndex: Math.min(2, read(saveKeys.unlocked)), mode: 'guided',
+  unlocked: Math.min(2, read(saveKeys.unlocked)), medals: stages.map((_, i) => Math.min(3, read(saveKeys.stars(i)))),
+  board: [], core: null, progress: [], score: 0, moves: 22, best: 0, charge: 0, hints: 3, scans: 2,
+  total: read(saveKeys.total), playing: false, busy: false, won: false, selected: -1, marked: [], hits: [],
+  focusIndex: 0, chain: 0, scanUntil: 0, large: read(saveKeys.large) === 1,
+  reduced: motionOverride === null ? motionQuery.matches : motionOverride === '1',
+  sound: read(saveKeys.sound) === 1
+};
+let uid = 0, scanTimer, effectTimer, effectQueue = [], audio, gesture = null, lastSwipe = 0;
+const measureContext = document.createElement('canvas').getContext('2d');
+const stage = () => stages[state.stageIndex];
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const duration = ms => state.reduced ? Math.min(ms, 90) : ms;
+const bestKey = () => saveKeys.best(state.stageIndex, state.mode);
+const activeCues = () => state.mode === 'guided' || Date.now() < state.scanUntil;
+const message = text => { $('message').textContent = text; };
+
+function createBoard() {
+  state.core = createCore({ pool: data.medications.filter(m => stage().classes.includes(m.classId)), makeTile: m => ({ ...m, uid: ++uid }) });
+  state.board = state.core.generate();
+}
+
+function renderRoute() {
+  $('route').replaceChildren(...stages.map((s, i) => {
+    const button = document.createElement('button');
+    button.disabled = i > state.unlocked || state.playing || state.busy;
+    button.setAttribute('aria-current', state.stageIndex === i ? 'step' : 'false');
+    button.setAttribute('aria-label', `Stage ${i + 1}: ${s.name}. ${i > state.unlocked ? 'Locked' : state.medals[i] + ' of 3 stars'}`);
+    button.innerHTML = `<span class="stage-number">${s.icon}</span><span class="stage-name">${s.name}</span><span class="stage-stars${i > state.unlocked ? ' locked' : ''}">${i > state.unlocked ? 'LOCKED' : '★'.repeat(state.medals[i]) + '☆'.repeat(3 - state.medals[i])}</span>`;
+    button.onclick = () => selectStage(i);
+    return button;
+  }));
+}
+
+function renderMission() {
+  const current = stage(), active = phaseFor(current, state.progress);
+  $('missionTitle').textContent = current.name;
+  $('missionBrief').textContent = current.id === 'boss' ? 'Three phases. Complete the active effect, then tackle the next.' : 'Make the right connections to complete each effect.';
+  $('campaignCount').textContent = state.medals.filter(Boolean).length + ' / 3 CLEARED';
+  $('bossPhase').hidden = current.id !== 'boss';
+  $('bossPhase').textContent = active < 0 ? 'All phases complete!' : `PHASE ${active + 1} / 3 · ${current.goals[active].label}`;
+  $('goals').replaceChildren(...current.goals.map((g, i) => {
+    const n = state.progress[i] || 0, el = document.createElement('div');
+    el.className = 'objective' + (n >= g.need ? ' done' : current.id === 'boss' ? i === active ? ' active' : i > active ? ' waiting' : '' : '');
+    const head = document.createElement('div'); head.className = 'objective-head';
+    const label = document.createElement('span'); label.textContent = g.label;
+    const number = document.createElement('b'); number.textContent = `${n}/${g.need}${n >= g.need ? ' ✓' : ''}`;
+    head.append(label, number);
+    const bar = document.createElement('div'); bar.className = 'goal-track';
+    bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-label', g.label);
+    bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', String(g.need)); bar.setAttribute('aria-valuenow', String(n));
+    const fill = document.createElement('i'); fill.style.width = n / g.need * 100 + '%'; bar.append(fill);
+    el.append(head, bar); return el;
+  }));
+  $('sources').replaceChildren(...current.classes.map(id => {
+    const link = document.createElement('a'); link.textContent = classes.get(id).name + ' ↗';
+    link.href = responses[id].source; link.target = '_blank'; link.rel = 'noopener noreferrer'; return link;
+  }));
+}
+
+function hud() {
+  if (state.score > state.best && state.playing) { state.best = state.score; write(bestKey(), state.best); }
+  $('score').textContent = state.score.toLocaleString(); $('moves').textContent = state.moves;
+  $('best').textContent = state.best.toLocaleString(); $('moves').parentElement.classList.toggle('low', state.moves <= 5);
+  $('stageLabel').textContent = stage().icon + ' / ' + stage().name.toUpperCase();
+  $('hint').querySelector('b').textContent = state.hints;
+  $('scan').querySelector('b').textContent = Date.now() < state.scanUntil ? 'ON' : state.scans;
+  $('blast').querySelector('b').textContent = state.charge >= 12 ? 'READY' : state.charge + '/12';
+  $('chargeBar').style.width = state.charge / 12 * 100 + '%';
+  $('blast').classList.toggle('ready', state.charge >= 12);
+  $('hint').disabled = !state.playing || state.busy || !state.hints;
+  $('scan').disabled = !state.playing || state.busy || !state.scans || Date.now() < state.scanUntil || state.mode === 'guided';
+  $('scan').title = state.mode === 'guided' ? 'Class cues are already visible in Guided mode.' : 'Reveal colors and suffixes for seven seconds.';
+  $('blast').disabled = !state.playing || state.busy || state.charge < 12;
+  $('blast').title = 'Clear the most common class for points. Does not complete objectives.';
+  $('start').disabled = state.busy; $('start').innerHTML = (state.playing ? 'New run' : 'Let’s play') + ' <span aria-hidden="true">↗</span>';
+  $('play').textContent = 'Play ' + stage().name + ' ↗';
+  $('changeStage').hidden = !state.playing; $('changeStage').disabled = state.busy;
+  for (const mode of ['guided', 'recall']) {
+    $(mode).disabled = state.playing || state.busy; $(mode).setAttribute('aria-pressed', String(state.mode === mode));
+  }
+  $('welcome').hidden = state.playing || !$('result').hidden;
+  renderRoute(); renderMission();
+}
+
+function renderLegend() {
+  const colored = activeCues();
+  $('legend').replaceChildren(...stage().classes.map(id => {
+    const el = document.createElement('span'), symbol = document.createElement('i');
+    symbol.textContent = paint[id].short;
+    symbol.style.setProperty('--c', colored ? classes.get(id).color : '#9cb3bb');
+    el.append(symbol, document.createTextNode(classes.get(id).name));
+    return el;
+  }));
+  if (!colored) { const note = document.createElement('em'); note.textContent = 'Class cues appear after a match. Scanner reveals them for 7s.'; $('legend').append(note); }
+}
+
+function renderBoard() {
+  const focused = document.activeElement?.closest('#board .tile');
+  if (focused) state.focusIndex = Number(focused.dataset.index);
+  const colored = activeCues(), fragment = document.createDocumentFragment();
+  state.board.forEach((med, i) => {
+    const c = classes.get(med.classId), p = paint[med.classId], hit = state.hits.includes(i), reveal = colored || hit;
+    const tile = document.createElement('button');
+    tile.className = 'tile' + (!reveal ? ' recall' : '') + (state.selected === i ? ' selected' : '') + (state.marked.includes(i) ? ' hint' : '') + (hit ? ' matching' : '');
+    tile.dataset.index = i; tile.dataset.uid = med.uid;
+    tile.style.setProperty('--c', reveal ? p.border : '#9eafb4');
+    tile.style.setProperty('--ink', p.ink); tile.style.setProperty('--glow', c.color);
+    const name = med.displayName || med.genericName, [prefix, suffix] = splitSuffix(name, c.recognitionHint);
+    const label = document.createElement('span'); label.className = 'drugname'; label.dataset.name = name;
+    label.append(document.createTextNode(reveal ? prefix : name));
+    if (reveal && suffix) { const strong = document.createElement('strong'); strong.textContent = suffix; label.append(strong); }
+    const symbol = document.createElement('span'); symbol.className = 'class-symbol'; symbol.textContent = p.short; symbol.setAttribute('aria-hidden', 'true');
+    tile.append(label, symbol);
+    tile.setAttribute('aria-label', `${name}${reveal ? ', ' + c.name : ''}. Row ${Math.floor(i / 4) + 1}, column ${i % 4 + 1}.`);
+    tile.setAttribute('aria-pressed', String(state.selected === i)); tile.disabled = !state.playing || state.busy;
+    tile.tabIndex = i === state.focusIndex ? 0 : -1;
+    fragment.append(tile);
+  });
+  $('board').replaceChildren(fragment);
+  fitLabels(); renderLegend();
+  if (focused && state.playing && !state.busy) tileAt(state.focusIndex)?.focus({ preventScroll: true });
+}
+const tileAt = i => $('board').querySelector(`[data-index="${i}"]`);
+function render() { renderBoard(); hud(); }
+
+function fitLabels() {
+  for (const tile of $('board').children) {
+    const label = tile.querySelector('.drugname');
+    const style = getComputedStyle(tile), available = Math.max(1, tile.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 3);
+    // Measure whole words before paint, including in inactive tabs. A gentle horizontal
+    // condensation preserves readable letter height instead of breaking medication names.
+    measureContext.font = '700 100px ' + style.fontFamily;
+    const unit = measureContext.measureText(label.dataset.name).width / 100;
+    const desired = state.large ? 24 : Math.min(22, Math.max(14, Math.floor(tile.clientWidth * .2)));
+    const size = Math.min(desired, Math.floor(available / (unit * .82) * 4) / 4);
+    label.style.fontSize = Math.max(9, size) + 'px';
+    label.style.transform = 'scaleX(' + Math.min(1, available / (unit * Math.max(9, size))) + ')';
+  }
+  syncPan();
+}
+function syncPan() {
+  const viewport = $('boardViewport'), overflow = viewport.scrollWidth - viewport.clientWidth;
+  $('boardPan').hidden = !state.large || overflow <= 1;
+  $('pan').value = overflow > 0 ? viewport.scrollLeft / overflow * 100 : 0;
+}
+function applyAccessibility() {
+  document.documentElement.dataset.motion = state.reduced ? 'reduced' : 'full';
+  $('board').classList.toggle('large', state.large);
+  $('largeText').checked = state.large; $('reducedMotion').checked = state.reduced; $('sound').checked = state.sound;
+  if (state.reduced) { document.getAnimations().forEach(a => a.cancel()); $('fx').replaceChildren(); }
+  fitLabels();
+}
+window.addEventListener('resize', fitLabels);
+new ResizeObserver(fitLabels).observe($('boardViewport'));
+document.fonts.ready.then(fitLabels);
+$('boardViewport').addEventListener('scroll', syncPan, { passive: true });
+$('pan').oninput = () => { const el = $('boardViewport'); el.scrollLeft = (el.scrollWidth - el.clientWidth) * Number($('pan').value) / 100; };
+$('largeText').onchange = e => { state.large = e.target.checked; write(saveKeys.large, Number(state.large)); applyAccessibility(); if (state.large) message('Large Text is on. Use Board position below the tray to see every column.'); };
+$('reducedMotion').onchange = e => { state.reduced = e.target.checked; motionOverride = String(Number(state.reduced)); write(saveKeys.motion, motionOverride); applyAccessibility(); };
+motionQuery.addEventListener('change', e => { if (motionOverride === null) { state.reduced = e.matches; applyAccessibility(); } });
+
+function sound(chain = 1, kind = 'match') {
+  if (!state.sound) return;
+  try {
+    audio ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume().catch(() => {});
+    const start = audio.currentTime, base = kind === 'invalid' ? 150 : 330 * Math.pow(2, Math.min(chain - 1, 7) / 12);
+    const notes = kind === 'win' ? [1, 1.25, 1.5, 2] : kind === 'invalid' ? [1, .85] : [1, 1.25, 1.5];
+    notes.forEach((ratio, i) => {
+      const oscillator = audio.createOscillator(), gain = audio.createGain(), at = start + i * .065;
+      oscillator.type = kind === 'invalid' ? 'sine' : 'triangle'; oscillator.frequency.value = base * ratio;
+      gain.gain.setValueAtTime(0, at); gain.gain.linearRampToValueAtTime(.045, at + .008);
+      gain.gain.exponentialRampToValueAtTime(.0001, at + .25);
+      oscillator.connect(gain); gain.connect(audio.destination); oscillator.start(at); oscillator.stop(at + .27);
+    });
+  } catch { /* Unsupported or blocked audio never interrupts a run. */ }
+}
+$('sound').onchange = e => { state.sound = e.target.checked; write(saveKeys.sound, Number(state.sound)); sound(); };
+
+function responseArt(shape, color) {
+  const base = `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="40" r="37" fill="${color}" opacity=".07"/>`;
+  const drawings = {
+    vessel: `<path d="M6 14Q50 27 94 14M6 66Q50 53 94 66" stroke="${color}" stroke-width="7" stroke-linecap="round"/><path d="M18 40h60m-9-8 9 8-9 8" stroke="${color}" stroke-width="3"/><circle cx="33" cy="40" r="5" fill="#ff6978"/><circle cx="52" cy="40" r="5" fill="#ff6978"/>`,
+    heart: `<path d="M50 68C9 44 8 17 30 13Q44 11 50 24Q62 8 78 16C102 36 76 56 50 68Z" fill="#ff6978"/><path d="M22 40h16l5-11 9 24 7-13h18" stroke="#fff6df" stroke-width="2.5" stroke-linejoin="round"/>`,
+    liver: `<path d="M10 25Q48 5 89 24L78 49Q49 75 15 55Z" fill="#b57e73" stroke="#e3a590" stroke-width="2"/><circle cx="34" cy="38" r="5" fill="${color}"/><circle cx="51" cy="34" r="4" fill="${color}"/><path d="M67 34v17m-6-5 6 5 6-5" stroke="#fff1b4" stroke-width="3"/>`
+  };
+  return base + drawings[shape] + '</svg>';
+}
+function showNextEffect() {
+  if (!effectQueue.length) { effectTimer = null; return; }
+  const id = effectQueue.shift(), effect = responses[id], c = classes.get(id);
+  $('effectClass').textContent = c.name.toUpperCase() + ' · ' + c.recognitionHint;
+  $('effectTitle').textContent = effect.title; $('effectDetail').textContent = effect.detail;
+  $('responseArt').innerHTML = responseArt(effect.shape, c.color);
+  $('responseArt').classList.add('active');
+  effectTimer = setTimeout(showNextEffect, 1800);
+}
+function showEffects(ids) {
+  for (const id of ids) if (!effectQueue.includes(id)) effectQueue.push(id);
+  effectQueue = effectQueue.slice(-6);
+  if (!effectTimer) showNextEffect();
+}
+function resetEffects() {
+  clearTimeout(effectTimer); effectTimer = null; effectQueue = [];
+  $('fx').replaceChildren(); $('combo').textContent = 'MAKE A CONNECTION'; $('combo').classList.remove('active');
+  $('effectClass').textContent = 'BODY RESPONSE'; $('effectTitle').textContent = 'Every class has a connection.';
+  $('effectDetail').textContent = 'Make a match to see it in action.';
+  $('responseArt').classList.remove('active');
+  $('responseArt').innerHTML = '<svg viewBox="0 0 100 70"><path d="M4 36h23l9-19 15 37 11-18h34" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
+}
+function animateElement(el, frames, options) {
+  if (state.reduced || !el?.animate) return;
+  const animation = el.animate(frames, options);
+  animation.finished.catch(() => {});
+  return animation;
+}
+function bursts(indices, points, chain) {
+  const bounds = $('playfield').getBoundingClientRect();
+  const centers = indices.map(i => { const r = tileAt(i).getBoundingClientRect(); return { x: r.x - bounds.x + r.width / 2, y: r.y - bounds.y + r.height / 2, color: classes.get(state.board[i].classId).color }; });
+  const center = centers[Math.floor(centers.length / 2)];
+  if (!state.reduced) for (const c of centers.slice(0, 8)) for (let i = 0; i < 7; i++) {
+    const el = document.createElement('i'); el.className = 'particle'; el.style.setProperty('--p', c.color);
+    el.style.left = c.x + 'px'; el.style.top = c.y + 'px'; $('fx').append(el);
+    const angle = (i / 7) * Math.PI * 2 + chain, distance = 25 + Math.random() * 42;
+    const animation = animateElement(el, [{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(angle) * distance}px,${Math.sin(angle) * distance + 16}px) rotate(160deg) scale(.1)`, opacity: 0 }], { duration: 540, easing: 'cubic-bezier(.1,.65,.3,1)', fill: 'forwards' });
+    animation?.finished.catch(() => {}).finally(() => el.remove());
+  }
+  const el = document.createElement('span'); el.className = 'score-popup'; el.textContent = '+' + points.toLocaleString();
+  el.style.left = Math.max(55, Math.min(bounds.width - 75, center.x)) + 'px'; el.style.top = center.y + 'px';
+  el.style.transform = 'translate(-50%,-50%)'; $('fx').append(el);
+  if (state.reduced) setTimeout(() => el.remove(), 400);
+  else animateElement(el, [{ transform: 'translate(-50%,0) scale(.7)', opacity: 0 }, { transform: 'translate(-50%,-16px) scale(1.15)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-60px) scale(1)', opacity: 0 }], { duration: 850, easing: 'ease-out', fill: 'forwards' })?.finished.catch(() => {}).finally(() => el.remove());
+}
+function positions() { return new Map([...$('board').children].map(el => [el.dataset.uid, el.getBoundingClientRect()])); }
+function animateSwap(before) {
+  if (state.reduced) return;
+  for (const el of $('board').children) {
+    const old = before.get(el.dataset.uid), now = el.getBoundingClientRect();
+    if (old && (old.x !== now.x || old.y !== now.y)) animateElement(el, [{ transform: `translate(${old.x - now.x}px,${old.y - now.y}px)` }, { transform: 'translate(0,0)' }], { duration: 180, easing: 'cubic-bezier(.2,.7,.3,1)' });
+  }
+}
+function animateFalls(falls) {
+  if (state.reduced) return;
+  const rowStep = parseFloat(getComputedStyle($('board')).rowGap) + tileAt(0).getBoundingClientRect().height;
+  for (const fall of falls) animateElement(tileAt(fall.to), [{ transform: `translateY(${-fall.distance * rowStep}px)`, opacity: fall.fresh ? 0 : 1 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.16,.75,.3,1.05)' });
+}
+
+function prepareStage() {
+  state.progress = stage().goals.map(() => 0); state.score = 0; state.moves = stage().moves;
+  state.charge = 0; state.hints = 3; state.scans = 2; state.best = read(bestKey());
+  state.selected = -1; state.marked = []; state.hits = []; state.focusIndex = 0; state.won = false;
+  clearTimeout(scanTimer); state.scanUntil = 0; $('result').hidden = true;
+  resetEffects(); createBoard(); render();
+}
+function selectStage(index) {
+  if (state.playing || state.busy || index > state.unlocked) return;
+  state.stageIndex = index; prepareStage();
+}
+function start() {
+  if (state.busy) return;
+  state.playing = true; prepareStage();
+  if (state.sound) sound(1);
+  $('settings').open = false;
+  message(state.mode === 'recall' ? 'Recall mode: match classes from the names. Successful matches reveal suffixes.' : 'Swipe a capsule, or tap two neighbors. Match a class, not identical names.');
+  if (window.innerWidth <= 700) document.querySelector('.arena').scrollIntoView({ behavior: state.reduced ? 'instant' : 'smooth', block: 'start' });
+}
+function showMap() {
+  if (state.busy) return;
+  state.playing = false; prepareStage(); message('Choose your next connection. Your campaign stars are saved.');
+  if (window.innerWidth <= 700) document.querySelector('.setup').scrollIntoView({ behavior: state.reduced ? 'instant' : 'smooth' });
+}
+function finish() {
+  state.won = phaseFor(stage(), state.progress) === -1;
+  if (state.won) {
+    const award = awardStage(state.stageIndex, state.moves, state.medals, state.unlocked);
+    state.medals = award.medals; state.unlocked = award.unlocked;
+    write(saveKeys.stars(state.stageIndex), state.medals[state.stageIndex]); write(saveKeys.unlocked, state.unlocked);
+    sound(3, 'win');
+  }
+  state.playing = false; clearTimeout(scanTimer); state.scanUntil = 0; state.selected = -1; state.marked = [];
+  $('result').hidden = false;
+  const earned = state.won ? starsFor(stage(), state.moves) : 0;
+  $('resultStars').textContent = earned ? '★'.repeat(earned) + '☆'.repeat(3 - earned) : '✧';
+  $('resultStars').setAttribute('aria-label', earned + ' of 3 stars earned');
+  $('resultLabel').textContent = state.won ? 'BRILLIANT CONNECTIONS' : 'ANOTHER CHAIN AWAITS';
+  $('resultTitle').textContent = state.won ? state.stageIndex === 2 ? 'World complete!' : 'Stage cleared!' : 'So close. One more run?';
+  $('summary').textContent = `${state.score.toLocaleString()} points · ${state.moves} moves left. ` + (state.won ? state.stageIndex < 2 ? stages[state.stageIndex + 1].name + ' is ready for you.' : 'Every cardiovascular stage connected.' : 'Target the remaining effects to complete this stage.');
+  $('again').textContent = state.won && state.stageIndex < 2 ? 'Next stage ↗' : 'Play again ↗';
+  render();
+  message(state.won ? 'Stage cleared! Your stars and next stage are saved.' : 'No moves left. Your best score is saved.');
+  $('result').focus({ preventScroll: true });
+  $('result').scrollIntoView({ behavior: state.reduced ? 'instant' : 'smooth', block: 'nearest' });
+}
+
+async function resolve(initial = null, blast = false) {
+  let chain = 0, hits = initial || state.core.matches(state.board);
+  while (hits.length && chain < 24) {
+    chain++; state.chain = chain; state.hits = hits;
+    const matched = hits.map(i => state.board[i]), oldPhase = phaseFor(stage(), state.progress);
+    state.progress = creditMatches(stage(), state.progress, matched, { blast });
+    const points = hits.length * 100 * chain;
+    state.score += points; state.total += hits.length;
+    if (!blast) state.charge = Math.min(12, state.charge + hits.length);
+    write(saveKeys.total, state.total);
+    const ids = [...new Set(matched.map(m => m.classId))]; showEffects(ids);
+    $('combo').textContent = chain === 1 ? hits.length >= 4 ? 'BEAUTIFUL CONNECTION' : 'NICE CONNECTION' : `CHAIN ×${chain} · ${chain >= 4 ? 'UNSTOPPABLE!' : chain >= 3 ? 'CRUSHING IT!' : 'KEEP IT FLOWING'}`;
+    $('combo').classList.add('active');
+    message(`${chain > 1 ? 'Chain ×' + chain + '! ' : ''}${ids.map(id => classes.get(id).name).join(' + ')} · +${points.toLocaleString()}` + (blast ? ' · Bonus points; mission progress needs matches.' : ''));
+    render(); sound(chain);
+    await sleep(duration(360)); // The entire name stays intact while its suffix lights up.
+    bursts(hits, points, chain);
+    if (!state.reduced) hits.forEach(i => tileAt(i).classList.add('burst'));
+    await sleep(duration(150));
+    const collapsed = state.core.collapse(state.board, hits); state.board = collapsed.board; state.hits = [];
+    render(); animateFalls(collapsed.falls);
+    await sleep(duration(360));
+    if (!blast && oldPhase !== phaseFor(stage(), state.progress) && stage().id === 'boss') message('Phase complete! Next: ' + (stage().goals[phaseFor(stage(), state.progress)]?.label || 'all connections made.'));
+    hits = state.core.matches(state.board);
+  }
+  if (hits.length || !state.core.legalMoves(state.board).length) {
+    state.board = state.core.generate(); render(); message('Fresh tray! New connections are ready.');
+    await sleep(duration(150));
+  }
+}
+
+async function move(a, b) {
+  if (!state.playing || state.busy || !state.core.adjacent(a, b)) return;
+  state.busy = true; state.selected = -1; state.marked = [];
+  const before = positions(), original = state.board, next = state.core.attempt(original, a, b);
+  state.focusIndex = b; state.board = next || state.core.swap(original, a, b); render(); animateSwap(before);
+  try {
+    await sleep(duration(185));
+    if (!next) {
+      const backwards = positions(); state.board = original; render(); animateSwap(backwards); sound(1, 'invalid');
+      message('No connection yet. Try three from the same class. No move lost.');
+      await sleep(duration(185)); return;
+    }
+    state.moves--; await resolve();
+  } catch (error) {
+    console.error(error); state.board = state.core.generate(); state.hits = [];
+    message('A fresh tray is ready. Your campaign progress is safe.');
+  } finally {
+    state.busy = false;
+    if (next && (phaseFor(stage(), state.progress) === -1 || state.moves <= 0)) finish();
+    else { render(); if (document.activeElement === document.body) tileAt(state.focusIndex)?.focus({ preventScroll: true }); }
+  }
+}
+function tap(index) {
+  if (!state.playing || state.busy) return;
+  state.focusIndex = index;
+  if (state.selected === index) state.selected = -1;
+  else if (state.selected >= 0 && state.core.adjacent(state.selected, index)) { void move(state.selected, index); return; }
+  else state.selected = index;
+  renderBoard();
+}
+$('board').addEventListener('click', e => { const tile = e.target.closest('[data-index]'); if (tile && (e.detail === 0 || performance.now() - lastSwipe > 350)) tap(Number(tile.dataset.index)); });
+$('board').addEventListener('pointerdown', e => {
+  const tile = e.target.closest('[data-index]');
+  if (!tile || !state.playing || state.busy || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  if (gesture) { gesture = null; return; } // Ignore multi-touch gestures.
+  gesture = { index: Number(tile.dataset.index), x: e.clientX, y: e.clientY, id: e.pointerId };
+  $('board').setPointerCapture?.(e.pointerId);
+});
+$('board').addEventListener('pointercancel', () => { gesture = null; });
+$('board').addEventListener('pointerup', e => {
+  if (!gesture || gesture.id !== e.pointerId) return;
+  const g = gesture; gesture = null;
+  if ($('board').hasPointerCapture?.(e.pointerId)) $('board').releasePointerCapture(e.pointerId);
+  const dx = e.clientX - g.x, dy = e.clientY - g.y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) { lastSwipe = performance.now(); tap(g.index); return; }
+  const neighbor = g.index + (Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : 4 * Math.sign(dy));
+  lastSwipe = performance.now(); void move(g.index, neighbor);
+});
+$('board').addEventListener('keydown', e => {
+  const tile = e.target.closest('[data-index]'); if (!tile || state.busy || !state.playing) return;
+  const i = Number(tile.dataset.index), deltas = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -4, ArrowDown: 4 };
+  if (e.key === 'Escape') { state.selected = -1; renderBoard(); e.preventDefault(); return; }
+  if (!(e.key in deltas)) return;
+  e.preventDefault(); const next = i + deltas[e.key];
+  if (!state.core.adjacent(i, next)) return;
+  if (e.shiftKey) { void move(i, next); return; }
+  state.focusIndex = next;
+  tile.tabIndex = -1; tileAt(next).tabIndex = 0; tileAt(next).focus();
+});
+
+$('hint').onclick = () => {
+  if (!state.playing || state.busy || !state.hints) return;
+  const pair = state.core.legalMoves(state.board)[0];
+  if (pair) { state.hints--; state.marked = pair; state.selected = -1; message('Swap the two outlined capsules. Different names, one class.'); render(); }
+};
+$('scan').onclick = () => {
+  if (!state.playing || state.busy || !state.scans || activeCues()) return;
+  state.scans--; state.scanUntil = Date.now() + 7000;
+  message('Scanner on: class colors and suffixes are visible for 7 seconds.'); render();
+  scanTimer = setTimeout(() => { state.scanUntil = 0; render(); }, 7000);
+};
+$('blast').onclick = async () => {
+  if (!state.playing || state.busy || state.charge < 12) return;
+  state.busy = true; state.charge = 0; state.selected = -1; state.marked = [];
+  const counts = new Map(); state.board.forEach(m => counts.set(m.classId, (counts.get(m.classId) || 0) + 1));
+  const id = [...counts].sort((a, b) => b[1] - a[1])[0][0];
+  const hits = state.board.flatMap((m, i) => m.classId === id ? [i] : []);
+  try { await resolve(hits, true); }
+  finally { state.busy = false; render(); }
+};
+for (const mode of ['guided', 'recall']) $(mode).onclick = () => {
+  if (state.playing || state.busy) return; state.mode = mode; prepareStage();
+  message(mode === 'recall' ? 'Recall: read the complete names. Match to reveal the suffix connection.' : 'Guided: borders, class labels and colored suffixes help you connect.');
+};
+$('start').onclick = $('play').onclick = start;
+$('changeStage').onclick = $('resultMap').onclick = showMap;
+$('again').onclick = () => { if (state.won && state.stageIndex < 2) state.stageIndex++; start(); };
+document.addEventListener('pointerdown', e => { if (!$('settings').contains(e.target)) $('settings').open = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('settings').open = false; });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { gesture = null; audio?.suspend().catch(() => {}); } else if (state.sound) audio?.resume().catch(() => {}); });
+applyAccessibility(); prepareStage();
