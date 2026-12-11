@@ -5,7 +5,8 @@ window.VA_LIVE = {
     "pharma-force",
     "muscle-quest",
     "ph-rush",
-    "pharma-blocks"
+    "pharma-blocks",
+    "ion-squad"
   ],
   "PINS": [],
   "FALLBACK": "acid-base",
@@ -82,6 +83,21 @@ window.VA_LIVE = {
       "art": "cover",
       "cover": "assets/gameplay/pharma-blocks.webp",
       "coverAlt": "Pharma Blocks gameplay with falling medication pairs and colored drug-class matches on the puzzle board"
+    },
+    "ion-squad": {
+      "title": "Ion Squad: Electric Overload",
+      "shortTitle": "Ion Squad",
+      "playable": true,
+      "status": "Beta · free",
+      "statusClass": "live-stamp-beta",
+      "kicker": "Browser · Electrolytes",
+      "blurb": "Switch between Sal and Kay to balance sodium and potassium and keep the heart stable.",
+      "note": "Simplified for learning, not patient care.",
+      "url": "ion-squad/",
+      "cta": "Play now",
+      "art": "cover",
+      "cover": "assets/ion-squad.svg",
+      "coverAlt": "Sal and Kay flank an electric pulse"
     }
   }
 };

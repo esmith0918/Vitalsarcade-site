@@ -104,20 +104,20 @@
           <p class="nova-complete" id="liveNovaComplete" role="status" hidden><span aria-hidden="true">✓</span> Case complete</p>
           <button type="button" class="live-btn live-btn-white" id="liveNovaOpen">Open today's case</button>
         </article>
-        <div class="arcade-shortcut"><p>Five games. A daily mystery.<br>Your next discovery starts here.</p><a class="live-all" href="#games">Explore all <span id="liveAllCount">5</span> games <span aria-hidden="true">↗</span></a></div>
+        <div class="arcade-shortcut"><p>Six games. A daily mystery.<br>Your next discovery starts here.</p><a class="live-all" href="#games">Explore all <span id="liveAllCount">6</span> games <span aria-hidden="true">↗</span></a></div>
       </div>
     </div>
   </div>
   <svg class="live-edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V14 L1400 26 L1350 12 L1300 28 L1240 10 L1190 24 L1130 14 L1080 30 L1020 12 L960 26 L900 10 L850 24 L790 16 L730 30 L680 12 L620 26 L560 14 L500 28 L440 10 L390 24 L330 12 L270 30 L220 14 L160 26 L100 12 L50 28 L0 16 Z" fill="#F4EFE3"/></svg>
 </section>
-<script src="assets/live/live-data.js?v=arcade1"></script>
+<script src="assets/live/live-data.js?v=ion1"></script>
 <script src="assets/live/live.js?v=arcade1"></script>
 
 <section class="games arcade-library" id="games" aria-labelledby="games-title">
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow eyebrow-gold">Explore the arcade</p><h2 id="games-title" tabindex="-1">Pick your next challenge.</h2></div>
-      <span class="mono-note" id="libraryCount">8 titles · 5 playable now</span>
+      <span class="mono-note" id="libraryCount">9 titles · 6 playable now</span>
     </div>
     <p class="library-lead">Free to play. No sign-up. Find a game and learn by playing.</p>
     <aside class="arcade-return" id="recentGame" aria-label="Continue playing" hidden>
@@ -126,12 +126,12 @@
     </aside>
     <div class="game-filter-bar">
       <div class="game-filters" id="gameFilters" role="group" aria-label="Filter games by subject" hidden>
-        <button type="button" data-game-filter="all" aria-pressed="true">All games <span>5</span></button>
+        <button type="button" data-game-filter="all" aria-pressed="true">All games <span>6</span></button>
         <button type="button" data-game-filter="anatomy" aria-pressed="false">Anatomy <span>1</span></button>
         <button type="button" data-game-filter="pharmacology" aria-pressed="false">Pharmacology <span>2</span></button>
-        <button type="button" data-game-filter="physiology" aria-pressed="false">Physiology <span>2</span></button>
+        <button type="button" data-game-filter="physiology" aria-pressed="false">Physiology <span>3</span></button>
       </div>
-      <p class="filter-status" id="gameFilterStatus" role="status" aria-live="polite" aria-atomic="true">Showing 5 playable games</p>
+      <p class="filter-status" id="gameFilterStatus" role="status" aria-live="polite" aria-atomic="true">Showing 6 playable games</p>
     </div>
     <div class="game-grid" id="gameList">
       <article class="game-card" data-game-id="acid-base" data-topic="physiology">
@@ -209,12 +209,26 @@
           <details class="game-note"><summary>About this beta</summary><p>A simplified educational beta, not a patient-care simulator or medical advice.</p></details>
         </div>
       </article>
+      <article class="game-card" data-game-id="ion-squad" data-topic="physiology">
+        <div class="game-art gameplay-art">
+          <img src="assets/ion-squad.svg" alt="Sal and Kay flank an electric pulse" width="1120" height="630" loading="lazy" style="object-fit:contain">
+          <span class="badge badge-yellow">Free beta</span>
+        </div>
+        <div class="game-body">
+          <p class="game-topic">Physiology <span aria-hidden="true">/</span> Electrolytes</p>
+          <h3>Ion Squad: Electric Overload</h3>
+          <p class="game-pitch">Switch between Sal and Kay to balance sodium and potassium. Dodge sparks and time your pulse to keep the heart stable.</p>
+          <ul class="game-facts" aria-label="Play details"><li>Arcade survival</li><li>Phone · Tablet · Desktop</li></ul>
+          <a class="btn btn-yellow btn-block" href="ion-squad/" aria-label="Play Ion Squad">Play now <span aria-hidden="true">↗</span></a>
+          <details class="game-note"><summary>About this beta</summary><p>This game simplifies electrolyte balance for learning. <a href="https://tally.so/r/KpM6MM?game=ion-squad&amp;version=beta" target="_blank" rel="noopener noreferrer">Share your feedback</a></p></details>
+        </div>
+      </article>
     </div>
     <p class="library-fine">These games are study aids. Educational beta content is still being reviewed; follow your course materials and instructors.</p>
     <div class="upcoming" id="upcoming" aria-labelledby="upcoming-title">
       <div class="upcoming-head"><h3 id="upcoming-title">Next in the arcade</h3><p>A look at what we're building.</p></div>
       <div class="upcoming-grid">
-        <article class="upcoming-card"><span class="upcoming-mark mark-ion" aria-hidden="true">Na⁺ / K⁺</span><div><h4>Ion Squad</h4><p>Electrolyte heroes, heart-pounding action.</p><span class="upcoming-status">In development</span></div></article>
+        <article class="upcoming-card"><span class="upcoming-mark mark-ion" aria-hidden="true">Na⁺ / K⁺</span><div><h4>Ion Squad VR</h4><p>Electrolyte heroes, heart-pounding action.</p><span class="upcoming-status">In development</span></div></article>
         <article class="upcoming-card"><span class="upcoming-mark mark-heart" aria-hidden="true">♥</span><div><h4>Rhythm of the Heart</h4><p>A rhythm game played to ECG strips.</p><span class="upcoming-status">Planned</span></div></article>
         <article class="upcoming-card"><span class="upcoming-mark mark-shift" aria-hidden="true">+</span><div><h4>Shift Change</h4><p>Call lights, IV pumps and competing priorities.</p><span class="upcoming-status">Planned</span></div></article>
       </div>
@@ -313,7 +327,7 @@
         <p class="vote-label">On the ballot</p>
         <ul class="vote-options">
           <li>pH Rush</li>
-          <li>Ion Squad</li>
+          <li>Ion Squad VR</li>
           <li>Rhythm of the Heart</li>
           <li>Shift Change</li>
           <li>Something else</li>
@@ -339,7 +353,7 @@
     </div>
     <ul class="vr-list">
       <li><div><h3>Acid-Base Arcade VR</h3><p>Shoot ions inside the bloodstream</p></div><span class="badge badge-yellow">Coming soon on Meta Quest</span></li>
-      <li><div><h3>More games coming</h3><p>Ion Squad, Rhythm of the Heart, Shift Change and more</p></div><span class="badge badge-gray">Stay tuned</span></li>
+      <li><div><h3>More games coming</h3><p>Ion Squad VR, Rhythm of the Heart, Shift Change and more</p></div><span class="badge badge-gray">Stay tuned</span></li>
     </ul>
   </div>
 </section>
