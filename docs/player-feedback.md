@@ -8,6 +8,12 @@ Submissions: https://tally.so/forms/KpM6MM/submissions
 
 This is a separate form from the next-game vote. Existing voting and contact destinations are preserved. Only free Tally features are used, and Made with Tally branding remains visible.
 
+## Contact and notifications
+
+Use **hello@vitalsarcade.com** as Vitals Arcade's professional public contact address and feedback notification destination. This address forwards to the owner's existing inbox. Prefer the branded address for public-facing contact information.
+
+Self email notifications for this feedback form are enabled on the free plan, with **To: hello@vitalsarcade.com**. The saved recipient and enabled setting were verified after reloading Tally on December 11, 2026. Respondent email remains optional.
+
 ## Form contents
 
 - Title: Help us level up!
