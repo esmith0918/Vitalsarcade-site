@@ -24,7 +24,13 @@
 <link rel="stylesheet" href="assets/vote/vote.css">
 <link rel="stylesheet" href="assets/live/live.css">
 <script>document.documentElement.classList.add("js")</script>
-<style>@media (min-width:901px) and (max-width:1200px){.site-nav a{padding-inline:8px;font-size:14px}.site-nav .nav-cta{margin-left:4px}}</style>
+<style>
+.support-section{padding:clamp(32px,5vw,64px) 0;background:#08151C;color:#F1F8FA;text-align:center}
+.support-panel{max-width:720px;margin:0 auto;padding:clamp(24px,4vw,44px);background:#102630;border:1px solid rgba(241,248,250,.15);border-radius:16px}
+.support-panel h2{margin:0 0 12px;font-size:clamp(1.5rem,3vw,2.1rem);color:#F1F8FA}
+.support-panel p{max-width:54ch;margin:0 auto 20px;color:#C4D4DC}
+.support-panel .support-note{display:block;margin-top:12px;color:#C4D4DC;font-size:.85rem}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +50,6 @@
       <a href="#vr">VR Experiences</a>
       <a href="#educators">Educators</a>
       <a href="#projects">Vital Tech Projects</a>
-      <a href="https://buymeacoffee.com/vitalsarcade" target="_blank" rel="noopener noreferrer">Support us</a>
       <a class="nav-cta" href="#play">Play the demo</a>
     </nav>
   </div>
@@ -66,10 +71,6 @@
   <div class="wrap">
     <h1 id="live-title" class="live-h1">The body is the ultimate <span class="live-hl">playground.</span></h1>
     <p style="margin:0 0 1.25rem;font-size:1rem;line-height:1.5"><strong>Play. Explore. Discover.</strong> Medical science becomes playable.</p>
-    <div style="margin:0 0 1.25rem;display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem">
-      <a class="btn btn-yellow" href="https://buymeacoffee.com/vitalsarcade" target="_blank" rel="noopener noreferrer">☕ Support Vitals Arcade</a>
-      <span style="font-size:.9rem">Enjoy the games? Help us build more.</span>
-    </div>
     <div class="live-grid">
       <article class="live-feat" id="liveFeat" data-game="acid-base" aria-labelledby="liveFeatTitle">
         <div class="live-feat-art is-acid" id="liveFeatArt">
@@ -409,6 +410,17 @@
   <div class="wrap about-grid">
     <h2 id="about-title">Made for learners everywhere.</h2>
     <p>Vitals Arcade started with one question: what if studying acid-base and electrolytes felt like playing an arcade game? Every game is built to make hard science stick, and to be fun even if you never open a textbook.</p>
+  </div>
+</section>
+
+<section class="support-section" id="support" aria-labelledby="support-title">
+  <div class="wrap">
+    <div class="support-panel">
+      <h2 id="support-title">Help us build the next adventure.</h2>
+      <p>Enjoying Vitals Arcade? Your support helps us create more educational games and make medical science accessible to more learners.</p>
+      <a class="btn btn-yellow" href="https://buymeacoffee.com/vitalsarcade" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Buy us a coffee</a>
+      <small class="support-note">Always optional. Always appreciated.</small>
+    </div>
   </div>
 </section>
 
