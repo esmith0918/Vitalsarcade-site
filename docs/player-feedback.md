@@ -35,10 +35,26 @@ Update the version parameter when shipping a new game build. Use encodeURICompon
 ## Standard embed
 
 ```html
-<iframe src="https://tally.so/embed/KpM6MM?alignLeft=1&amp;dynamicHeight=1&amp;game=website&amp;version=2026-12-11"
+<iframe data-tally-src="https://tally.so/embed/KpM6MM?alignLeft=1&amp;dynamicHeight=1&amp;game=website&amp;version=2026-12-11"
   loading="lazy" width="100%" height="1048" frameborder="0"
-  title="Help us level up!"></iframe>
-<script async src="https://tally.so/widgets/embed.js"></script>
+  marginheight="0" marginwidth="0" title="Help us level up!"></iframe>
+<script>
+var d=document,w="https://tally.so/widgets/embed.js",
+v=function(){
+  if(typeof Tally!=="undefined") Tally.loadEmbeds();
+  else d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){
+    try {
+      if(/^https?:$/.test(new URL(e.dataset.tallySrc,d.baseURI).protocol))
+        e.src=e.dataset.tallySrc;
+    } catch(r) {}
+  });
+};
+if(typeof Tally!=="undefined") v();
+else if(!d.querySelector('script[src="'+w+'"]')){
+  var s=d.createElement("script");
+  s.src=w; s.onload=v; s.onerror=v; d.body.appendChild(s);
+}
+</script>
 ```
 
 Replace `game` and `version` with the game identifier and actual build version. Use `&amp;` inside HTML attributes. The form title and navy background are visible. Dynamic height is enabled, Tally branding is retained, and no custom domain or paid styling is required. The existing website uses direct HTTPS links so Tally loads only after a player clicks feedback.
