@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="assets/nova/nova-lab.css">
 <link rel="stylesheet" href="assets/vote/vote.css">
 <link rel="stylesheet" href="assets/live/live.css?v=nova2">
+<link rel="stylesheet" href="assets/arcade/arcade.css?v=arcade1">
 <script>document.documentElement.classList.add("js")</script>
 <style>
 .support-section{padding:clamp(32px,5vw,64px) 0;background:#08151C;color:#F1F8FA;text-align:center}
@@ -50,7 +51,7 @@
       <a href="#vr">VR Experiences</a>
       <a href="#educators">Educators</a>
       <a href="#projects">Vital Tech Projects</a>
-      <a class="nav-cta" href="#play">Play the demo</a>
+      <a class="nav-cta" href="#games">Find a game</a>
     </nav>
   </div>
 </header>
@@ -73,16 +74,8 @@
     <p style="margin:0 0 1.25rem;font-size:1rem;line-height:1.5"><strong>Play. Explore. Discover.</strong> Medical science becomes playable.</p>
     <div class="live-grid">
       <article class="live-feat" id="liveFeat" data-game="acid-base" aria-labelledby="liveFeatTitle">
-        <div class="live-feat-art is-acid" id="liveFeatArt">
-          <img class="live-org live-lungs" src="assets/demo/lungs.png" alt="" width="824" height="752" decoding="async" fetchpriority="high">
-          <img class="live-org live-kidneys" src="assets/demo/kidneys.png" alt="" width="823" height="645" decoding="async">
-          <img class="live-ion live-ion-a" src="assets/demo/acid.png" alt="" width="678" height="680" decoding="async">
-          <img class="live-ion live-ion-b" src="assets/demo/base.png" alt="" width="682" height="617" decoding="async">
-          <img class="live-ion live-ion-c" src="assets/demo/co2.png" alt="" width="667" height="517" decoding="async">
-          <div class="live-gauge" aria-hidden="true">
-            <div class="live-gauge-bar"><span class="live-gauge-ok"></span></div>
-            <div class="live-gauge-labels"><span>pH 6.80</span><span class="live-gauge-normal">7.35 to 7.45 normal</span><span>7.80</span></div>
-          </div>
+        <div class="live-feat-art is-cover" id="liveFeatArt">
+          <img class="live-cover" src="assets/gameplay/acid-base.webp" alt="Acid-Base Arcade gameplay with acid and bicarbonate ions, a live pH meter and lung and kidney controls" width="745" height="745" decoding="async" fetchpriority="high">
         </div>
         <div class="live-stamps">
           <span class="live-stamp live-stamp-week" id="liveFeatWeek">Featured this week</span>
@@ -108,24 +101,126 @@
           <p class="live-kicker">NOVA's Mystery Lab · today</p>
           <h3 class="live-nova-title" id="liveNovaTitle">Today's case</h3>
           <p class="live-nova-sub"><span id="liveNovaSubject">Clinical judgment</span> · about 2 minutes</p>
+          <p class="nova-complete" id="liveNovaComplete" role="status" hidden><span aria-hidden="true">✓</span> Case complete</p>
           <button type="button" class="live-btn live-btn-white" id="liveNovaOpen">Open today's case</button>
         </article>
-        <article class="live-more-box" aria-labelledby="liveMoreHead">
-          <h3 class="live-kicker" id="liveMoreHead">Also playable now</h3>
-          <ul class="live-more" id="liveMore">
-            <li><a class="live-more-row" href="ph-rush-beta/"><span class="live-more-name">pH Rush</span><span class="live-stamp live-stamp-beta">Beta</span></a></li>
-            <li><a class="live-more-row" href="pharma-force-beta/"><span class="live-more-name">Pharma Force</span><span class="live-stamp live-stamp-beta">Beta</span></a></li>
-            <li><a class="live-more-row" href="muscle-quest-beta/"><span class="live-more-name">Muscle Quest</span><span class="live-stamp live-stamp-beta">Beta</span></a></li>
-          </ul>
-          <a class="live-all" href="#games">See all 7 games <span aria-hidden="true">→</span></a>
-        </article>
+        <div class="arcade-shortcut"><p>Five games. A daily mystery.<br>Your next discovery starts here.</p><a class="live-all" href="#games">Explore all <span id="liveAllCount">5</span> games <span aria-hidden="true">↗</span></a></div>
       </div>
     </div>
   </div>
   <svg class="live-edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V14 L1400 26 L1350 12 L1300 28 L1240 10 L1190 24 L1130 14 L1080 30 L1020 12 L960 26 L900 10 L850 24 L790 16 L730 30 L680 12 L620 26 L560 14 L500 28 L440 10 L390 24 L330 12 L270 30 L220 14 L160 26 L100 12 L50 28 L0 16 Z" fill="#F4EFE3"/></svg>
 </section>
-<script src="assets/live/live-data.js"></script>
-<script src="assets/live/live.js"></script>
+<script src="assets/live/live-data.js?v=arcade1"></script>
+<script src="assets/live/live.js?v=arcade1"></script>
+
+<section class="games arcade-library" id="games" aria-labelledby="games-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow eyebrow-gold">Explore the arcade</p><h2 id="games-title" tabindex="-1">Pick your next challenge.</h2></div>
+      <span class="mono-note" id="libraryCount">8 titles · 5 playable now</span>
+    </div>
+    <p class="library-lead">Free to play. No sign-up. Find a game and learn by playing.</p>
+    <aside class="arcade-return" id="recentGame" aria-label="Continue playing" hidden>
+      <div><p class="return-kicker">Continue playing · on this device</p><h3 id="recentGameTitle"></h3><p class="return-note">Return to the last game you opened.</p></div>
+      <div class="return-actions"><a class="btn btn-yellow" id="recentGameLink" href="#games">Play again <span aria-hidden="true">↗</span></a><button class="return-clear" id="clearRecent" type="button" aria-label="Clear recently played game">Clear</button></div>
+    </aside>
+    <div class="game-filter-bar">
+      <div class="game-filters" id="gameFilters" role="group" aria-label="Filter games by subject" hidden>
+        <button type="button" data-game-filter="all" aria-pressed="true">All games <span>5</span></button>
+        <button type="button" data-game-filter="anatomy" aria-pressed="false">Anatomy <span>1</span></button>
+        <button type="button" data-game-filter="pharmacology" aria-pressed="false">Pharmacology <span>2</span></button>
+        <button type="button" data-game-filter="physiology" aria-pressed="false">Physiology <span>2</span></button>
+      </div>
+      <p class="filter-status" id="gameFilterStatus" role="status" aria-live="polite" aria-atomic="true">Showing 5 playable games</p>
+    </div>
+    <div class="game-grid" id="gameList">
+      <article class="game-card" data-game-id="acid-base" data-topic="physiology">
+        <div class="game-art gameplay-art preview-acid-base">
+          <img src="assets/gameplay/acid-base.webp" alt="Acid-Base Arcade gameplay with acid and bicarbonate ions, a live pH meter and lung and kidney controls" width="745" height="745" loading="lazy" decoding="async">
+          <span class="badge badge-yellow">Free demo</span>
+          <span class="gameplay-label">Gameplay</span>
+        </div>
+        <div class="game-body">
+          <p class="game-topic">Physiology <span aria-hidden="true">/</span> pH · ABGs</p>
+          <h3>Acid-Base Arcade</h3>
+          <p class="game-pitch">Send ions to the lungs and kidneys before blood pH crashes.</p>
+          <ul class="game-facts" aria-label="Play details"><li>30-second rounds</li><li>Phone · Tablet · Desktop</li></ul>
+          <a class="btn btn-yellow btn-block" href="#play" aria-label="Play Acid-Base Arcade">Play now <span aria-hidden="true">↗</span></a>
+          <details class="game-note"><summary>About this beta</summary><p>A simplified browser demo for study practice. The full VR experience is a separate game. Not medical advice.</p></details>
+        </div>
+      </article>
+      <article class="game-card" data-game-id="muscle-quest" data-topic="anatomy">
+        <div class="game-art gameplay-art preview-muscle-quest">
+          <img src="assets/gameplay/muscle-quest.webp" alt="Muscle Quest gameplay showing the highlighted deltoid on a 3D body and its information panel" width="960" height="640" loading="lazy" decoding="async">
+          <span class="badge badge-yellow">Free beta</span>
+          <span class="gameplay-label">Gameplay</span>
+        </div>
+        <div class="game-body">
+          <p class="game-topic">Anatomy <span aria-hidden="true">/</span> Muscle names · Locations</p>
+          <h3>Muscle Quest</h3>
+          <p class="game-pitch">Explore a 3D body, find muscles by name and race the clock in Blitz.</p>
+          <ul class="game-facts" aria-label="Play details"><li>Untimed + timed modes</li><li>Phone · Tablet · Desktop</li></ul>
+          <a class="btn btn-yellow btn-block" href="muscle-quest-beta/" aria-label="Play Muscle Quest">Play now <span aria-hidden="true">↗</span></a>
+          <details class="game-note"><summary>About this beta</summary><p>Anatomy coverage is incomplete, and study notes are unverified drafts. Not an approved nursing or anatomy study resource.</p><p class="anatomy-credit">3D anatomy: BodyParts3D, © The Database Center for Life Science. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Converted for use in the game.</p></details>
+        </div>
+      </article>
+      <article class="game-card" data-game-id="pharma-force" data-topic="pharmacology">
+        <div class="game-art gameplay-art preview-pharma-force">
+          <img src="assets/gameplay/pharma-force.webp" alt="Pharma Force gameplay showing a heart surrounded by beta-1 receptors, a heart-rate meter and blocker molecules" width="640" height="1342" loading="lazy" decoding="async">
+          <span class="badge badge-yellow">Free beta</span>
+          <span class="gameplay-label">Gameplay</span>
+        </div>
+        <div class="game-body">
+          <p class="game-topic">Pharmacology <span aria-hidden="true">/</span> Beta-blockers · Receptors</p>
+          <h3>Pharma Force: Beta Blockade</h3>
+          <p class="game-pitch">Block receptors, hold back adrenaline and keep the heartbeat steady.</p>
+          <ul class="game-facts" aria-label="Play details"><li>2–3 minutes</li><li>Phone · Tablet · Desktop</li></ul>
+          <a class="btn btn-yellow btn-block" href="pharma-force-beta/" aria-label="Play Pharma Force">Play now <span aria-hidden="true">↗</span></a>
+          <details class="game-note"><summary>About this beta</summary><p>An abstract mechanism game. Drug notes are pending clinical review. Not a clinical treatment simulator or dosing tool.</p></details>
+        </div>
+      </article>
+      <article class="game-card" data-game-id="pharma-blocks" data-topic="pharmacology">
+        <div class="game-art gameplay-art preview-pharma-blocks">
+          <img src="assets/gameplay/pharma-blocks.webp" alt="Pharma Blocks gameplay with falling medication pairs and colored drug-class matches on the puzzle board" width="445" height="774" loading="lazy" decoding="async">
+          <span class="badge badge-yellow">Free beta</span>
+          <span class="gameplay-label">Gameplay</span>
+        </div>
+        <div class="game-body">
+          <p class="game-topic">Pharmacology <span aria-hidden="true">/</span> Drug names · Medication classes</p>
+          <h3>Pharma Blocks: Prescription Overload</h3>
+          <p class="game-pitch">Stack medication pairs, match drug classes and set off chain reactions.</p>
+          <ul class="game-facts" aria-label="Play details"><li>Endless rounds</li><li>Phone · Tablet · Desktop</li></ul>
+          <a class="btn btn-yellow btn-block" href="labs/pharma-blocks/" aria-label="Play Pharma Blocks">Play now <span aria-hidden="true">↗</span></a>
+          <details class="game-note"><summary>About this beta</summary><p>Experimental beta with six medication packs. Medication classifications have not been independently clinically reviewed. Not medication administration guidance.</p></details>
+        </div>
+      </article>
+      <article class="game-card" data-game-id="ph-rush" data-topic="physiology">
+        <div class="game-art gameplay-art preview-ph-rush">
+          <img src="assets/gameplay/ph-rush.webp" alt="pH Rush gameplay with Reddy running through a blood vessel toward pickups and hazards above the live pH display" width="960" height="640" loading="lazy" decoding="async">
+          <span class="badge badge-yellow">Free beta</span>
+          <span class="gameplay-label">Gameplay</span>
+        </div>
+        <div class="game-body">
+          <p class="game-topic">Physiology <span aria-hidden="true">/</span> Blood pH · Acid–base balance</p>
+          <h3>pH Rush: Bloodstream Breakdown</h3>
+          <p class="game-pitch">Run the bloodstream as Reddy. Dodge hazards and keep blood pH in the green.</p>
+          <ul class="game-facts" aria-label="Play details"><li>90-second Classic run</li><li>Phone · Tablet · Desktop</li></ul>
+          <a class="btn btn-yellow btn-block" href="ph-rush-beta/" aria-label="Play pH Rush">Play now <span aria-hidden="true">↗</span></a>
+          <details class="game-note"><summary>About this beta</summary><p>A simplified educational beta, not a patient-care simulator or medical advice.</p></details>
+        </div>
+      </article>
+    </div>
+    <p class="library-fine">These games are study aids. Educational beta content is still being reviewed; follow your course materials and instructors.</p>
+    <div class="upcoming" id="upcoming" aria-labelledby="upcoming-title">
+      <div class="upcoming-head"><h3 id="upcoming-title">Next in the arcade</h3><p>A look at what we're building.</p></div>
+      <div class="upcoming-grid">
+        <article class="upcoming-card"><span class="upcoming-mark mark-ion" aria-hidden="true">Na⁺ / K⁺</span><div><h4>Ion Squad</h4><p>Electrolyte heroes, heart-pounding action.</p><span class="upcoming-status">In development</span></div></article>
+        <article class="upcoming-card"><span class="upcoming-mark mark-heart" aria-hidden="true">♥</span><div><h4>Rhythm of the Heart</h4><p>A rhythm game played to ECG strips.</p><span class="upcoming-status">Planned</span></div></article>
+        <article class="upcoming-card"><span class="upcoming-mark mark-shift" aria-hidden="true">+</span><div><h4>Shift Change</h4><p>Call lights, IV pumps and competing priorities.</p><span class="upcoming-status">Planned</span></div></article>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="play" id="play" aria-labelledby="play-title">
   <div class="wrap play-grid">
@@ -133,6 +228,7 @@
       <p class="eyebrow eyebrow-green">Free web demo · 30 seconds</p>
       <h2 id="play-title">Keep your patient's pH in range.</h2>
       <p>Each run starts with a real-style patient. Acid (H⁺) and base (HCO₃⁻) are flooding their blood. Stop them before they reach the pH zone, then read the ABG and name the problem.</p>
+<details class="demo-instructions"><summary>How to play</summary>
       <ol class="how">
         <li><b>Tap an ion</b> to send it to the lungs or kidneys.</li>
         <li><b>Lungs</b> (<kbd>A</kbd>) are sprinters: they breathe off acid as CO2, fast, but can't remove base.</li>
@@ -143,6 +239,8 @@
         <li>After the run, read the patient's ABG with ABA-BAB and name the problem.</li>
       </ol>
       <p class="science"><b>The real science:</b> normal arterial blood pH is 7.35 to 7.45. Within minutes your lungs adjust acid by breathing off more or less CO2, and over hours to days your kidneys excrete H⁺ and keep or release bicarbonate. The full VR game lets you play as both.</p>
+      </details>
+
     </div>
 
     <div class="cabinet">
@@ -196,113 +294,7 @@
   </div>
 </section>
 
-<section class="games" id="games" aria-labelledby="games-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow eyebrow-gold">Explore the arcade</p><h2 id="games-title">More worlds to discover.</h2></div>
-      <span class="mono-note">7 titles · 4 playable now</span>
-    </div>
-    <div class="game-grid">
-      <article class="game-card">
-        <div class="game-art art-acid">
-          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" font-family="IBM Plex Mono, monospace" font-weight="600" text-anchor="middle"><circle cx="200" cy="60" r="44" fill="#FF6978"/><text x="200" y="69" font-size="24" fill="#3A0A14">H+</text><circle cx="96" cy="112" r="34" fill="#55C9F4"/><text x="96" y="118" font-size="15" fill="#082A3A">HCO3</text><circle cx="270" cy="140" r="18" fill="#FF6978" fill-opacity="0.7"/><circle cx="40" cy="40" r="10" fill="#55C9F4" fill-opacity="0.7"/></svg>
-          <span class="badge badge-yellow">Early Access</span>
-        </div>
-        <div class="game-body">
-          <h3>Acid-Base Arcade</h3>
-          <p>Blast acid and base invaders with the Lung Blaster and Kidney Launcher, read the ABG, and call the diagnosis.</p>
-          <dl class="meta"><dt>Learn</dt><dd>pH, ABGs, ABA-BAB</dd><dt>Play on</dt><dd>Meta Quest controllers · web demo with touch or keyboard</dd></dl>
-          <a class="btn btn-yellow btn-block" href="#play">Play the demo</a>
-        </div>
-      </article>
-      <article class="game-card">
-        <div class="game-art art-mq">
-          <img src="assets/muscle-quest-cover.webp" alt="Muscle Quest cover art: front and back views of a 3D human muscle figure on a dark background" width="1120" height="630" loading="lazy">
-          <span class="badge badge-yellow">Beta · Play now</span>
-        </div>
-        <div class="game-body">
-          <h3>Muscle Quest</h3>
-          <p>Learn the muscles on a full 3D body. Explore, find muscles by name, and race the clock in Blitz. Still in beta, and the study notes are unverified drafts.</p>
-          <dl class="meta"><dt>Learn</dt><dd>Muscle names and locations</dd><dt>Play on</dt><dd>Phone, tablet or desktop browser</dd></dl>
-          <a class="btn btn-yellow btn-block" href="muscle-quest-beta/">Play the beta</a>
-        </div>
-      </article>
-      <article class="game-card">
-        <div class="game-art art-pf">
-          <img src="assets/pharma-force-cover.webp" alt="Pharma Force: Beta Blockade cover art, a beating heart surrounded by beta-1 receptors, with adrenaline and metoprolol molecules" width="1120" height="630" loading="lazy">
-          <span class="badge badge-yellow">Beta · Play now</span>
-        </div>
-        <div class="game-body">
-          <h3>Pharma Force: Beta Blockade</h3>
-          <p>Enter the microscopic world of pharmacology. Block beta-1 receptors, hold back adrenaline and keep the heart rate stable for 4 waves. Still in beta, and the drug notes are not yet clinically reviewed.</p>
-          <dl class="meta"><dt>Learn</dt><dd>Beta-blockers, how they work, nursing safety</dd><dt>Play on</dt><dd>Phone, tablet or desktop browser · 2 to 3 min</dd></dl>
-          <a class="btn btn-yellow btn-block" href="pharma-force-beta/">Play the beta</a>
-        </div>
-      </article>
-      <article class="game-card">
-        <div class="game-art art-pb">
-          <img src="assets/pharma-blocks-cover.svg" alt="Pharma Blocks cover: colorful falling medication tiles on a navy puzzle board" width="1120" height="630" loading="lazy">
-          <span class="badge badge-yellow">Free beta · Play now</span>
-        </div>
-        <div class="game-body">
-          <h3>Pharma Blocks: Prescription Overload</h3>
-          <p>Stack falling medication pairs, match drug classes and trigger chain reactions. Unlock six medication packs and challenge yourself without color hints. Experimental beta; medication classifications have not yet been independently reviewed.</p>
-          <dl class="meta"><dt>Learn</dt><dd>Medication names and drug classes · 72 medications</dd><dt>Play on</dt><dd>Phone, tablet or desktop browser</dd></dl>
-          <a class="btn btn-yellow btn-block" href="labs/pharma-blocks/">Play the free beta</a>
-          <p><a href="https://tally.so/r/KpM6MM?game=pharma-blocks&amp;version=0.3.1" target="_blank" rel="noopener noreferrer">Share your feedback</a></p>
-        </div>
-      </article>
-      <article class="game-card">
-        <div class="game-art art-phrush">
-          <img src="assets/ph-rush-cover.webp" alt="pH Rush: Bloodstream Breakdown cover art, a red blood cell character running through a blood vessel past bicarbonate, CO2, lung and kidney gates" width="560" height="315" loading="lazy">
-          <span class="badge badge-yellow">Beta · Play now</span>
-        </div>
-        <div class="game-body">
-          <h3>pH Rush: Bloodstream Breakdown</h3>
-          <p>Run through the bloodstream as Reddy, a red blood cell. Dodge CO2 clouds and acid blobs to keep blood pH in balance, then test yourself in a Quick Check. Still in beta, and simplified for learning, not patient care.</p>
-          <dl class="meta"><dt>Learn</dt><dd>Blood pH (Level 1)</dd><dt>Play on</dt><dd>Desktop, phone or tablet browser</dd></dl>
-          <a class="btn btn-yellow btn-block" href="ph-rush-beta/">Play the beta</a>
-        </div>
-      </article>
-      <article class="game-card">
-        <div class="game-art art-ion">
-          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" font-family="IBM Plex Mono, monospace" font-weight="600" text-anchor="middle"><circle cx="180" cy="62" r="34" fill="#55C9F4"/><text x="180" y="70" font-size="20" fill="#082A3A">K+</text><circle cx="250" cy="120" r="28" fill="#39F4A1"/><text x="250" y="127" font-size="16" fill="#063A26">Na+</text><circle cx="100" cy="110" r="24" fill="#FFD166"/><text x="100" y="116" font-size="14" fill="#3A2A00">Ca</text></svg>
-          <span class="badge badge-blue">In development</span>
-        </div>
-        <div class="game-body">
-          <h3>Ion Squad</h3>
-          <p>Play as the electrolyte heroes and take down the hyper and hypo villains.</p>
-          <dl class="meta"><dt>Learn</dt><dd>Electrolytes</dd><dt>Play on</dt><dd>Meta Quest</dd></dl>
-          <span class="btn btn-disabled btn-block">Coming later</span>
-        </div>
-      </article>
-      <article class="game-card">
-        <div class="game-art art-heart">
-          <svg viewBox="0 0 300 170" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,100 60,100 74,60 90,140 106,30 120,100 190,100 204,60 220,140 236,30 250,100 300,100" fill="none" stroke="#FF6978" stroke-width="4" stroke-linejoin="round"/></svg>
-          <span class="badge badge-gray">Planned</span>
-        </div>
-        <div class="game-body">
-          <h3>Rhythm of the Heart</h3>
-          <p>A rhythm game played to ECG strips. Shock V-fib right on the beat.</p>
-          <dl class="meta"><dt>Learn</dt><dd>Cardiac rhythms</dd><dt>Play on</dt><dd>Meta Quest</dd></dl>
-          <span class="btn btn-disabled btn-block">Planned</span>
-        </div>
-      </article>
-      <article class="game-card">
-        <div class="game-art art-shift">
-          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="60" y="40" width="180" height="90" rx="10" fill="none" stroke="#FFD166" stroke-width="3"/><circle cx="100" cy="70" r="10" fill="#FF6978"/><circle cx="150" cy="70" r="10" fill="#FFD166"/><circle cx="200" cy="70" r="10" fill="#FFD166" fill-opacity="0.4"/><rect x="90" y="100" width="120" height="8" rx="4" fill="#FFD166" fill-opacity="0.5"/></svg>
-          <span class="badge badge-gray">Planned</span>
-        </div>
-        <div class="game-body">
-          <h3>Shift Change</h3>
-          <p>Juggle call lights, IV pumps and priorities on a chaotic med-surg floor.</p>
-          <dl class="meta"><dt>Learn</dt><dd>Prioritization and safety</dd><dt>Play on</dt><dd>Meta Quest</dd></dl>
-          <span class="btn btn-disabled btn-block">Planned</span>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+
 
 <section class="vote" id="vote" aria-labelledby="vote-title" data-tally-id="o9MMke" hidden>
   <div class="wrap vote-grid">
@@ -413,6 +405,18 @@
   </div>
 </section>
 
+<section class="connect-section" id="connect" aria-labelledby="connect-title">
+  <div class="wrap connect-grid">
+    <div class="connect-copy"><p class="eyebrow eyebrow-ink">Be part of the arcade</p><h2 id="connect-title">Let's build something together.</h2><p>Have an idea, question, or want to get involved? We'd love to hear from you.</p><a class="connect-email" href="mailto:hello@vitalsarcade.com">hello@vitalsarcade.com <span aria-hidden="true">↗</span></a></div>
+    <div class="connect-links">
+      <a href="mailto:hello@vitalsarcade.com?subject=An%20idea%20for%20Vitals%20Arcade"><span><strong>Share an idea</strong><small>A game, a feature or a spark of inspiration.</small></span><span aria-hidden="true">↗</span></a>
+      <a href="https://tally.so/r/KpM6MM?game=website&amp;version=homepage-2026-12-11" target="_blank" rel="noopener noreferrer"><span><strong>Give feedback</strong><small>Tell us what worked. Anonymous is welcome.</small></span><span aria-hidden="true">↗</span></a>
+      <a href="mailto:hello@vitalsarcade.com?subject=Collaborating%20with%20Vitals%20Arcade"><span><strong>Collaborate</strong><small>Bring your skills to the next adventure.</small></span><span aria-hidden="true">↗</span></a>
+      <a href="mailto:hello@vitalsarcade.com?subject=Vitals%20Arcade%20educator%20inquiry"><span><strong>Educator inquiries</strong><small>Explore classroom use or share your expertise.</small></span><span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="support-section" id="support" aria-labelledby="support-title">
   <div class="wrap">
     <div class="support-panel">
@@ -440,6 +444,7 @@
       <a href="https://intelligencemilwaukee.org/" target="_blank" rel="noopener">Intelligence Milwaukee</a>
       <a href="https://buymeacoffee.com/vitalsarcade" target="_blank" rel="noopener noreferrer">Buy us a coffee</a>
       <a href="privacy.html">Privacy policy</a>
+      <a href="#connect">Get involved</a>
       <a href="mailto:hello@vitalsarcade.com">Contact</a>
       <a href="https://tally.so/r/KpM6MM?game=website&amp;version=2026-12-11" target="_blank" rel="noopener noreferrer">Give feedback</a>
     </nav>
@@ -448,9 +453,11 @@
 </footer>
 
 <script src="main.js"></script>
+<script src="assets/arcade/arcade-state.js?v=arcade1" defer></script>
 <script src="assets/nova/nova-cases.js" defer></script>
-<script src="assets/nova/nova-lab.js?v=nova2" defer></script>
-<script src="assets/nova/nova-welcome.js?v=nova2" defer></script>
+<script src="assets/nova/nova-lab.js?v=arcade1" defer></script>
+<script src="assets/nova/nova-welcome.js?v=arcade1" defer></script>
 <script src="assets/vote/vote.js" defer></script>
+<script src="assets/arcade/arcade.js?v=arcade1" defer></script>
 </body>
 </html>

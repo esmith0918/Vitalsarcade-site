@@ -86,8 +86,8 @@
     document.body.appendChild(root);
 
     /* Step aside while the web demo is on screen so NOVA never covers game buttons. */
-    /* Arcade LIVE: also step aside while the featured game card and its Play button are on screen. */
-    var watch = [document.getElementById("play"), document.getElementById("live")].filter(Boolean);
+    /* Also step aside over the featured game, game library and contact links. */
+    var watch = [document.getElementById("play"), document.getElementById("live"), document.getElementById("games"), document.getElementById("connect")].filter(Boolean);
     if (watch.length && "IntersectionObserver" in window) {
       var inView = {};
       var io = new IntersectionObserver(function (entries) {

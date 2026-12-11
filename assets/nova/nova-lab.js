@@ -13,6 +13,26 @@
   var PREVIEW = !!params && params.get("novalab") === "preview";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  var completedInSession = null;
+  var deviceStorage;
+  try { deviceStorage = window.localStorage; } catch (e) {}
+
+  function completedToday() {
+    if (PREVIEW || !window.ArcadeState) return false;
+    var c = todaysCase(), State = window.ArcadeState, date = new Date();
+    if (!c) return false;
+    return !!(completedInSession && completedInSession.id === c.id && completedInSession.date === State.dayKey(date)) ||
+      State.caseComplete(deviceStorage, c.id, date);
+  }
+  function markComplete(c) {
+    if (PREVIEW || !window.ArcadeState) return;
+    var State = window.ArcadeState, date = new Date();
+    completedInSession = { id: c.id, date: State.dayKey(date) };
+    State.completeCase(deviceStorage, c.id, date);
+    document.dispatchEvent(new CustomEvent("nova:complete"));
+  }
+
+
   function todaysCase() {
     if (PREVIEW) {
       var want = params.get("case");
@@ -125,6 +145,7 @@
     fb.innerHTML = "";
     if (isCorrect(current, ch.id)) {
       solved = true;
+      markComplete(current);
       btn.classList.add("is-correct");
       btn.querySelector(".nova-lab__mark").textContent = "Correct";
       Array.prototype.forEach.call(body.querySelectorAll(".nova-lab__choice"), function (b) { b.disabled = true; });
@@ -212,6 +233,7 @@
   window.NovaLab = {
     preview: PREVIEW,
     available: function () { return !!todaysCase(); },
+    completedToday: completedToday,
     open: openLab,
     close: closeLab,
     /* exposed for tests */
