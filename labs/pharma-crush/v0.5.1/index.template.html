@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08151C">
+  <meta name="description" content="Make a little chemistry. Match medication classes, spark satisfying chains, and take on the cardiovascular campaign in Pharma Crush.">
+  <title>Pharma Crush v0.5.1 · Smart Capsules | Vitals Arcade</title>
+  <style>
+    @font-face{font-family:Capsule;src:url(data:font/woff2;base64,/* CAPSULE_FONT */) format('woff2');font-weight:700;font-display:swap}
+    /* STYLES */
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="masthead">
+    <a class="brand" href="../../../#games" aria-label="Vitals Arcade home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="11" fill="#39f4a1"/><path d="M8 21h7l3-9 5 17 3-8h6" fill="none" stroke="#08151c" stroke-width="2.8" stroke-linejoin="round"/></svg><span>VITALS<span>ARCADE</span></span></a>
+    <div class="edition"><i></i> THE CAPSULE COLLECTION <span>v0.5.1</span></div>
+    <details class="settings" id="settings">
+      <summary aria-label="Game settings">Options <span aria-hidden="true">☷</span></summary>
+      <div class="settings-menu">
+        <strong>Make yourself comfortable.</strong>
+        <label><span>Large Text<small>Bigger names; a wider board on phones.</small></span><input type="checkbox" id="largeText"></label>
+        <label><span>Reduce motion<small>Gentle highlights, no moving particles.</small></span><input type="checkbox" id="reducedMotion"></label>
+        <label><span>Sound<small>Musical matches &amp; rising combos.</small></span><input type="checkbox" id="sound"></label>
+      </div>
+    </details>
+  </header>
+
+  <div class="intro"><div><p class="eyebrow">A LITTLE CHEMISTRY. A LOT OF SATISFACTION.</p><h1>PHARMA <span>CRUSH</span><sup>05.1</sup></h1></div><p class="intro-note">Smart capsules.<br>Sweet connections.</p></div>
+
+  <main class="game-layout">
+    <section class="setup" aria-label="Campaign and mode">
+      <div class="section-title"><span>WORLD 01</span><span class="world-tag">CARDIOVASCULAR</span></div>
+      <nav class="route" id="route" aria-label="Cardiovascular campaign"></nav>
+      <div class="mode-picker" role="group" aria-label="Learning mode">
+        <button id="guided" aria-pressed="true"><b>Guided</b><small>Colors + suffixes</small></button>
+        <button id="recall" aria-pressed="false"><b>Recall</b><small>Know the names</small></button>
+      </div>
+      <button class="primary" id="start">Let’s play <span aria-hidden="true">↗</span></button>
+      <button class="quiet" id="changeStage" hidden>Change stage or mode</button>
+      <p class="setup-tip">Swap neighbors. Connect 3+ of one class.<br>Different names can belong together.</p>
+    </section>
+
+    <section class="arena" aria-label="Pharma Crush puzzle">
+      <div class="scoreboard"><div><span>SCORE</span><b id="score">0</b></div><div class="moves"><span>MOVES LEFT</span><b id="moves">22</b></div><div><span>PERSONAL BEST</span><b id="best">0</b></div></div>
+      <div class="mission-rail"><div class="nearby-goals" id="nearbyGoals" role="group" aria-label="Live mission progress"></div>
+      <div class="milestone" id="milestone" role="status" aria-live="polite" hidden><span aria-hidden="true">✓</span><div><b id="milestoneTitle">Connection complete!</b><small id="milestoneDetail"></small></div></div></div>
+      <div class="playfield" id="playfield">
+        <div class="tray-top"><span id="stageLabel">01 / ARTERY RELAY</span><span class="combo" id="combo">MAKE A CONNECTION</span></div>
+        <div class="board-viewport" id="boardViewport">
+          <div class="board" id="board" role="group" aria-label="Medication puzzle: 4 columns, 8 rows. Tap two adjacent capsules or swipe to swap."></div>
+        </div>
+        <div class="fx-layer" id="fx" aria-hidden="true"></div>
+        <div class="welcome" id="welcome"><div><span class="welcome-icon" aria-hidden="true">✦</span><strong>Find your flow.</strong><p>Little matches.<br>Brilliant chain reactions.</p><button class="primary" id="play">Play Artery Relay <span aria-hidden="true">↗</span></button></div></div>
+        <div class="board-pan" id="boardPan" hidden><label for="pan">Board position</label><span aria-hidden="true">←</span><input id="pan" type="range" min="0" max="100" value="0" aria-label="Scroll the Large Text board horizontally"><span aria-hidden="true">→</span></div>
+        <div class="tray-bottom"><span><i></i> SMART CAPSULES</span><span>4 × 8</span></div>
+      </div>
+      <div class="body-response live-response" id="effect"><div class="response-art" id="responseArt" aria-hidden="true"><svg viewBox="0 0 100 70"><path d="M4 36h23l9-19 15 37 11-18h34" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="response-copy"><span class="eyebrow" id="effectClass">BODY RESPONSE</span><b id="effectTitle">Every class has a connection.</b><small id="effectDetail">Make a match to see it in action.</small></div><button class="sound-quick" id="soundQuick" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="sound-waves" d="M16 8q5 4 0 8m3-11q8 7 0 14" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="sound-mute" d="m17 10 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.5"/></svg><span>Sound off</span></button></div>
+      <div class="message" id="message" role="status" aria-live="polite">Match a class. Watch the suffixes light up.</div>
+      <div class="tools"><button id="hint" disabled><span aria-hidden="true">✧</span> Hint <b>3</b></button><button id="scan" disabled><span aria-hidden="true">◎</span> Scanner <b>2</b></button><button id="blast" disabled><span aria-hidden="true">ϟ</span> Class Blast <b>0/12</b><i id="chargeBar"></i></button></div>
+      <div class="legend" id="legend" aria-label="Medication class key"></div>
+      <section class="result" id="result" tabindex="-1" aria-labelledby="resultTitle" hidden>
+        <div class="result-stars" id="resultStars" aria-label="Stars earned"></div><p class="eyebrow" id="resultLabel">NICE CONNECTIONS</p><h2 id="resultTitle">Stage cleared!</h2><p id="summary"></p><button class="primary" id="again">Next stage <span aria-hidden="true">↗</span></button><button class="quiet" id="resultMap">Back to stage map</button>
+      </section>
+    </section>
+
+    <section class="mission" aria-labelledby="missionTitle">
+      <div class="section-title"><span>YOUR MISSION</span><span id="campaignCount">0 / 3 CLEARED</span></div>
+      <h2 id="missionTitle">Artery Relay</h2><p id="missionBrief">Make the right connections to complete each effect.</p>
+      <div class="boss-phase" id="bossPhase" hidden></div><div id="goals"></div>
+      <p class="science-note">Symbolic effects, not drug onset or patient vital signs. Suffixes are recognition hints, with exceptions.</p>
+      <details class="reference"><summary>About the science</summary><p>Educational classification prototype. Mechanisms are simplified, reference-linked drafts; independent clinical review is pending. No dosing or medication-administration guidance.</p><div id="sources"></div><p>Class Blast earns points, but does not complete mission objectives.</p></details>
+    </section>
+  </main>
+
+  <footer><span>MEDICAL SCIENCE BECOMES PLAYABLE.</span><nav aria-label="Related links"><a href="../../../#games">The arcade ↗</a><a href="../../pharma-blocks/">Pharma Blocks ↗</a><a href="../v0.5/">v0.5 ↗</a><a id="feedback" href="https://tally.so/r/KpM6MM?game=pharma-crush&amp;version=0.5.1" target="_blank" rel="noopener noreferrer">Send feedback ↗</a></nav><small>Progress stays on this device. No account needed.</small></footer>
+</div>
+<script type="module">
+/* GAME */
+</script>
+</body>
+</html>
