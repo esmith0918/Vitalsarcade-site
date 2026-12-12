@@ -31,3 +31,26 @@ html[data-va-appearance=light] .va-search :is(input,select){background:#fff;colo
 html[data-va-appearance=light] .va-search .suggestions button{background:#e5eff6;color:#142f40}
 html[data-va-appearance=light] .va-search .action{color:#08151c}
 @media(max-width:600px){.header-row{gap:8px;flex-wrap:wrap}.va-appearance{padding:7px 10px;font-size:13px}.header-row .brand{font-size:16px;gap:6px}.header-row .brand svg{width:29px;height:29px}}
+
+/* Light appearance contrast correction: dark text on light UI, preserve dark artwork. */
+html[data-va-appearance=light] :is(.game-share,.btn-glass,.hub-share,.hub-outline,.return-clear,.menu-btn,.game-filters button:not([aria-pressed=true]),.study-text-link,.nova-welcome__menu .nova-welcome__open){color:#142f40;background:#eef5fa;border-color:#8ba8ba;opacity:1}
+html[data-va-appearance=light] :is(.game-share,.btn-glass,.hub-share,.hub-outline,.menu-btn):hover{color:#08151c;background:#dceaf4;border-color:#52778d}
+html[data-va-appearance=light] :is(.live-btn-white,.live-btn-white:hover,.btn-yellow,.btn-mint,.nav-cta,.creator-cta,.game-filters button[aria-pressed=true]){color:#08151c;opacity:1}
+html[data-va-appearance=light] :is(.live-more-box,.live-nova,.vote-panel,.study-notebook){color:#142f40}
+html[data-va-appearance=light] :is(.live-more-box,.live-nova,.vote-panel,.study-notebook) :is(p,small){color:#294754}
+html[data-va-appearance=light] .arcade-word-play{color:#895200;text-shadow:none}
+html[data-va-appearance=light] .arcade-word-ground{color:#116b91;text-shadow:none}
+html[data-va-appearance=light] .arcade-word-dot{color:#08734c}
+html[data-va-appearance=light] :is(.nova-lab__draft,.nova-lab__pick:not([aria-pressed=true]),.nova-lab__cluebtn,.nova-lab__clue){color:#805000;border-color:#a67a32}
+html[data-va-appearance=light] :is(.nova-lab__kicker,.nova-lab__result--correct .nova-lab__verdict,.nova-lab__choice.is-correct .nova-lab__mark){color:#08734c}
+html[data-va-appearance=light] :is(.nova-lab__result--wrong .nova-lab__verdict,.nova-lab__choice.is-wrong .nova-lab__mark){color:#a51e36}
+html[data-va-appearance=light] :is(.live-feat,.cabinet,.creator-spotlight,.support-section,.project-card){--text:#f1f8fa;--soft:#d5e4e9;--muted:#b1c8d2;--line:#46616e}
+html[data-va-appearance=light] :is(.live-feat,.cabinet,.creator-spotlight,.support-section,.project-card) :is(.game-share,.btn-glass,.hub-outline){background:#f1f8fa;color:#142f40;border-color:#9bbbcf}
+html[data-va-appearance=light] .support-section :is(p,small){color:#d5e4e9}
+html[data-va-appearance=light] .game-card .game-body :is(h3,p:not(.game-topic),summary){color:#142f40}
+html[data-va-appearance=light] .gameplay-label{color:#f1f8fa}
+body[data-appearance=light] :is(.builder-template,.builder-template strong,.builder-template small){color:#17354b}
+body[data-appearance=light] .builder-template:not([data-template]){background:#e8f4ff;border-color:#92b6cd}
+body[data-appearance=light] .template-art{color:#175b91}
+body[data-appearance=light] .arena-answer{color:#fff}
+body[data-appearance=light] .arena-answer.correct{background:#164a3a;color:#fff}
