@@ -33,4 +33,26 @@ function atlas(){run=null;app.innerHTML=`<h1>Visual learning atlas</h1><p>Simple
 const builderCases=[{q:'Order 250 mg; available 125 mg per 5 mL.',start:'250 mg',target:'mL',steps:[['5 mL','125 mg']],answer:'10 mL'},{q:'Patient weighs 44 lb; practice order 6 mg/kg.',start:'44 lb',target:'mg',steps:[['1 kg','2.2 lb'],['6 mg','1 kg']],answer:'120 mg'},{q:'Infuse 100 mL over 30 min. Find pump rate.',start:'100 mL / 30 min',target:'mL/hr',steps:[['60 min','1 hr']],answer:'200 mL/hr'},{q:'Infuse 100 mL over 30 min with 10 gtt/mL tubing.',start:'100 mL / 30 min',target:'gtt/min',steps:[['10 gtt','1 mL']],answer:'33 gtt/min (rounded)'},{q:'Order 0.5 g; tablets contain 250 mg.',start:'0.5 g',target:'tablets',steps:[['1000 mg','1 g'],['1 tablet','250 mg']],answer:'2 tablets'}];
 function unitBuilder(){run=null;let c=shuffle(builderCases)[0],i=0,chosen=[];function draw(){let done=i===c.steps.length;let factor=p=>`<span class="factor"><span>${esc(p[0])}</span><span>${esc(p[1])}</span></span>`;app.innerHTML=`<h1>Dimensional Analysis Builder</h1><div class="panel"><h2>${esc(c.q)}</h2><p>Target unit: <strong>${esc(c.target)}</strong></p><div class="formula">${esc(c.start)} ${chosen.map(p=>' × '+factor(p)).join('')}</div><p>${done?'All factors placed! Check the remaining units.':'Choose the fraction that cancels an unwanted unit.'}</p><div id="factorOptions" class="options"></div><p id="builderFeedback" role="status"></p>${done?`<p class="formula">= ${esc(c.answer)}</p><button id="builderAgain" class="primary">New builder puzzle</button>`:''}</div><button id="builderGuide">Math strategy guide</button>`;$('builderGuide').onclick=guide;if(done){$('builderAgain').onclick=unitBuilder;return}let p=c.steps[i];shuffle([p,[p[1],p[0]]]).forEach(opt=>{let b=document.createElement('button');b.innerHTML=factor(opt);b.onclick=()=>{if(opt===p){chosen.push(p);i++;burst(i===c.steps.length);$('novaMsg').textContent='Great! The units are lining up. Keep going.';draw()}else{$('builderFeedback').textContent='Try flipping the fraction so the unwanted unit cancels.';$('novaMsg').textContent='You are learning. Check the numerator and denominator.'}};$('factorOptions').append(b)})}draw()}
 
+
+
+function mountStudyHints(anchor,answers,correct,clue,focus,mathSetup){
+ if(!anchor||document.getElementById('studyHintPanel'))return;
+ const panel=document.createElement('section');panel.id='studyHintPanel';panel.className='panel';panel.style.cssText='padding:12px;margin:12px 0;border-color:#55c9f4';
+ const label=document.createElement('strong');label.textContent='💡 NOVA’s hint station';panel.append(label);
+ const msg=document.createElement('p');msg.setAttribute('aria-live','polite');msg.textContent='Need a little help? Choose a hint. No XP penalty.';
+ const row=document.createElement('div');row.className='row';row.style.justifyContent='flex-start';
+ function add(name,fn){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>{if(!panel.isConnected||[...answers.querySelectorAll('button,input')].some(e=>e.disabled))return;msg.textContent=fn();};row.append(b)}
+ add('1 · Focus',()=>focus);
+ add('2 · Concept clue',()=>clue);
+ if(mathSetup)add('3 · Show setup',()=>mathSetup);
+ else if(!Array.isArray(correct))add('3 · Eliminate one',()=>{const wrong=[...answers.querySelectorAll('button')].find(b=>b.textContent.trim()!==String(correct).trim()&&!b.disabled&&!b.dataset.hintRemoved);if(!wrong)return 'No more choices to eliminate. Use the concept clue.';wrong.dataset.hintRemoved='yes';wrong.style.opacity='.45';wrong.style.textDecoration='line-through';wrong.setAttribute('aria-label',wrong.textContent+' — unlikely option');return 'One unlikely choice is crossed out. Compare the remaining options.'});
+ else add('3 · Selection strategy',()=> 'Judge each statement separately as true or false. Do not assume a fixed number of correct selections.');
+ panel.append(row,msg);anchor.before(panel);
+}
+function maskedClue(reason,correct){
+ let s=String(reason||'Review the relevant mechanism and compare it with each choice.');for(const a of (Array.isArray(correct)?correct:[correct])){if(typeof a==='string'&&a.length>2){const escaped=a.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&');s=s.replace(new RegExp(escaped,'gi'),'[key concept]')}}return s;
+}
+
+const fundHintQuestion=question;question=function(){fundHintQuestion();let q=run.qs[run.i];if(run.boss)return;const old=document.getElementById('hintBtn');if(old)old.hidden=true;let focus=q.w==='Math'?'Identify the requested unit, then list the given quantities and conversion factors.':'Focus on '+q.sub+'. '+(q.priority?'Compare airway, breathing, circulation and immediate threats.':'Read the question carefully and distinguish relevant findings from distractors.');let clue=q.w==='Math'?'Place unwanted units on opposite sides of the fractions. Multiply numerators, divide denominators and round only at the end.':maskedClue(q.r,q.a);mountStudyHints(document.getElementById('feedback'),document.getElementById('answers'),q.a,clue,focus,q.w==='Math'?String(q.h||'Use the given quantity and conversion factors to reach the target unit.'):null);};
+
 home();</script></body></html>
