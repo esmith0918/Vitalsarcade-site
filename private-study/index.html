@@ -135,4 +135,28 @@ const oldCelebrate=celebrate;celebrate=function(label,big,anchor){oldCelebrate(l
 setInterval(()=>{if(!document.hidden&&Date.now()-last>75000)speak('general')},15000);
 })();
 
+
+
+function mountStudyHints(anchor,answers,correct,clue,focus,mathSetup){
+ if(!anchor||document.getElementById('studyHintPanel'))return;
+ const panel=document.createElement('section');panel.id='studyHintPanel';panel.className='panel';panel.style.cssText='padding:12px;margin:12px 0;border-color:#55c9f4';
+ const label=document.createElement('strong');label.textContent='💡 NOVA’s hint station';panel.append(label);
+ const msg=document.createElement('p');msg.setAttribute('aria-live','polite');msg.textContent='Need a little help? Choose a hint. No XP penalty.';
+ const row=document.createElement('div');row.className='row';row.style.justifyContent='flex-start';
+ function add(name,fn){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>{if(!panel.isConnected||[...answers.querySelectorAll('button,input')].some(e=>e.disabled))return;msg.textContent=fn();};row.append(b)}
+ add('1 · Focus',()=>focus);
+ add('2 · Concept clue',()=>clue);
+ if(mathSetup)add('3 · Show setup',()=>mathSetup);
+ else if(!Array.isArray(correct))add('3 · Eliminate one',()=>{const wrong=[...answers.querySelectorAll('button')].find(b=>b.textContent.trim()!==String(correct).trim()&&!b.disabled&&!b.dataset.hintRemoved);if(!wrong)return 'No more choices to eliminate. Use the concept clue.';wrong.dataset.hintRemoved='yes';wrong.style.opacity='.45';wrong.style.textDecoration='line-through';wrong.setAttribute('aria-label',wrong.textContent+' — unlikely option');return 'One unlikely choice is crossed out. Compare the remaining options.'});
+ else add('3 · Selection strategy',()=> 'Judge each statement separately as true or false. Do not assume a fixed number of correct selections.');
+ panel.append(row,msg);anchor.before(panel);
+}
+function maskedClue(reason,correct){
+ let s=String(reason||'Review the relevant mechanism and compare it with each choice.');for(const a of (Array.isArray(correct)?correct:[correct])){if(typeof a==='string'&&a.length>2){const escaped=a.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&');s=s.replace(new RegExp(escaped,'gi'),'[key concept]')}}return s;
+}
+
+const pathoHintQuestion=question;question=function(){pathoHintQuestion();let q=run[idx];mountStudyHints(document.getElementById('fb'),document.getElementById('opts'),q.a,maskedClue(WHY[q.id-1],q.a),'Focus on '+q.t+'. Identify the mechanism or finding that distinguishes it from the alternatives.');};
+const pathoHintLab=labDraw;labDraw=function(){pathoHintLab();let q=LABS[li][1][lj];mountStudyHints(document.getElementById('fb'),document.getElementById('opts'),q[1],maskedClue(q[3],q[1]),'Look closely at the illustration and identify the key physiological change.');};
+const pathoHintCase=caseDraw;caseDraw=function(){pathoHintCase();let q=mq[mi];mountStudyHints(document.getElementById('casefb'),document.getElementById('caseopts'),q[1],maskedClue(q[3],q[1]),'Identify the most distinctive symptom, then connect it to the underlying disease process.');};
+
 home();</script></html>
