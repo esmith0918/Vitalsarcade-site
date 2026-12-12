@@ -41,7 +41,7 @@
 .support-panel h2{margin:0 0 12px;font-size:clamp(1.5rem,3vw,2.1rem);color:#F1F8FA}
 .support-panel p{max-width:54ch;margin:0 auto 20px;color:#C4D4DC}
 .support-panel .support-note{display:block;margin-top:12px;color:#C4D4DC;font-size:.85rem}
-</style>
+.discover-form{display:flex;align-items:stretch;gap:8px;max-width:680px;margin:0 0 1.5rem}.discover-form input{flex:1;min-width:0;font:inherit;color:#f1f8fa;background:#102630;border:1px solid #55c9f4;border-radius:12px;padding:12px 15px;min-height:48px}.discover-form input::placeholder{color:#b9ced7}.discover-form button{font:inherit;font-weight:700;background:#ffd166;color:#08151c;border:0;border-radius:12px;padding:10px 16px;cursor:pointer}.discover-form :focus-visible{outline:3px solid #55c9f4;outline-offset:3px}@media(max-width:420px){.discover-form button{padding:10px}.discover-form input{padding:10px;font-size:16px}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -60,6 +60,7 @@
       <a href="#games">Games</a>
       <a href="study/">Study Hub</a>
       <a href="study-lab/">Study Lab</a>
+      <a href="search/">Search</a>
       <a href="community/">Community</a>
       <a href="#educators">Educators</a>
       <a class="nav-cta" href="#games">Find a game</a>
@@ -83,6 +84,7 @@
   <div class="wrap">
     <h1 id="live-title" class="live-h1">The body is the ultimate <span class="live-hl">playground.</span></h1>
     <p style="margin:0 0 1.25rem;font-size:1rem;line-height:1.5"><strong>Play. Explore. Discover.</strong> Medical science becomes playable.</p>
+    <form class="discover-form" action="search/" method="get" role="search"><input type="search" name="q" maxlength="200" aria-label="Search games and learning resources" placeholder="Search games, topics and study tools…"><button type="submit">Search</button></form>
     <div class="live-grid">
       <article class="live-feat" id="liveFeat" data-game="acid-base" aria-labelledby="liveFeatTitle">
         <div class="live-feat-art is-cover" id="liveFeatArt">
@@ -500,6 +502,8 @@
     <nav aria-label="Footer">
       <a href="#games">Games</a>
       <a href="study/">Study Hub</a>
+      <a href="study-lab/">Study Lab</a>
+      <a href="search/">Search</a>
       <a href="community/">Community</a>
       <a href="#projects">Vital Tech Projects</a>
       <a href="#vr">VR Experiences</a>
