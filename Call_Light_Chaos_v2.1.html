@@ -1871,6 +1871,7 @@ const cast21=[["Rae","Charge RN","Pens","A blue pen has gone missing. I’m aski
 //   point      a bedside test: its reading key, labels, and how the value follows severity
 //   remedy     an ordered treatment gated on that test (given below `below`); never by mouth
 //              once the patient is critical; the rapid team treats on arrival
+//   upNote     what to say after raising the backrest, when breathing is not the point
 //   moveHarm   false when the wrong bed position is unhelpful rather than harmful
 // EDUCATIONAL REVIEW NEEDED for every threshold and dose named in the text below
 // (94%, 70 mg/dL, 15 g). They are simplified teaching values, not local policy.
@@ -1908,7 +1909,8 @@ const Conditions21={
  rate:.6,relief:{support:.15,oxygen:0},
  oxygen:null,
  point:{key:'glu',name:'Glucose',unit:' mg/dL',label:'Check glucose',step:'Check blood glucose',value:(x,w)=>Math.round(74-x*.55+w)},
- remedy:{label:'Give ordered juice',chip:'Juice given',below:70,relief:1.2,step:'Give the ordered fast-acting carbohydrate',
+ upNote:'ready for the bedside glucose check',
+ remedy:{label:'Give ordered juice',chip:'Juice given',teamChip:'Treated by team',below:70,relief:1.2,step:'Give the ordered fast-acting carbohydrate',
   done:'Ordered 15 g fast-acting carbohydrate given · recheck glucose when the trend fills',
   unsafe:'Too drowsy to swallow safely · nothing by mouth. Activate rapid response.',
   team:'Rapid team treating low glucose · continue monitoring',check:'Low glucose treated'},
@@ -1981,7 +1983,7 @@ const WardModel=(()=>{
  if(active(s,p)){
  if(p.call&&s.t>=p.call.due&&!p.arrived){
  p.arrived=true;log(s,p,p.call.rapid?'Rapid team at bedside · evaluation underway':'Clinician at bedside · evaluation underway');
- if(p.call.rapid&&c.remedy&&!p.remedy){p.remedy=true;p.changed=s.t;p.checked=null;log(s,p,c.remedy.team)}
+ if(p.call.rapid&&c.remedy&&!p.remedy){p.remedy=true;p.remedyTeam=true;p.changed=s.t;p.checked=null;log(s,p,c.remedy.team)}
  }
  const supported=p.pos===c.support;
  const clinical=supported&&(!c.oxygen||p.oxygen)&&(!c.remedy||p.remedy);
@@ -2071,7 +2073,7 @@ const WardModel=(()=>{
  p.unsafe++;p.load=Math.min(78,p.load+7);change();vitals(p,s.t);if(p.critical){p.everRed=true;p.redAt??=s.t}
  return msg('Symptoms worsened with movement. Stopped and supported in previous position. Reassess now.')
  }
- p.pos=k;change();return msg(k==='up'?'Supported upright · observe breathing':'Assisted back to a supported lying position')
+ p.pos=k;change();return msg(k==='up'?'Supported upright · '+(c.upNote||'observe breathing'):'Assisted back to a supported lying position')
  }
  if(k==='oxygen'){
  if(p.oxygen)return msg('Oxygen in use · continue monitoring against the order');
@@ -2259,9 +2261,9 @@ function paint21(){
  el21('alert21',alert);$('alert21').hidden=!alert;if(most&&most!==p)el21('alert21',alert+' · Select room '+most.room+' for controls');
  const expr=p.critical?'worry':!W21.active(s,p)?'sleep':p.load>=12?'call':'happy';
  const d=W21.spec[p.kind];
- const key=expr+p.pos+p.oxygen+p.safe+p.probe+!!p.remedy;
+ const key=expr+p.pos+p.oxygen+p.safe+p.probe+!!p.remedy+!!p.remedyTeam;
  if(key!==last21){
- $('face21').innerHTML=art21(p.id,expr)+equipment21(p)+'<div class="gear21"><span>'+(p.pos==='up'?'Upright':p.pos==='edge'?'Sitting':'Reclined')+'</span>'+(p.safe?'<span>Locked</span>':'')+(p.oxygen?'<span>O₂ on</span>':'')+(p.remedy?'<span>'+d.remedy.chip+'</span>':'')+'</div>';last21=key
+ $('face21').innerHTML=art21(p.id,expr)+equipment21(p)+'<div class="gear21"><span>'+(p.pos==='up'?'Upright':p.pos==='edge'?'Sitting':'Reclined')+'</span>'+(p.safe?'<span>Locked</span>':'')+(p.oxygen?'<span>O₂ on</span>':'')+(p.remedy?'<span>'+(p.remedyTeam?d.remedy.teamChip:d.remedy.chip)+'</span>':'')+'</div>';last21=key
  }
  el21('cue21',W21.cue(s,p));el21('lastRN21',p.finding&&p.finding!==p.status?p.finding:'');
  const v=p.v,m=p.last,age=m?s.t-m.t:0;
