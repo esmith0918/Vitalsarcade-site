@@ -4,7 +4,7 @@ Use independent, school-neutral language in navigation, search results, game men
 
 - Use **ABCs of Care** for introductory nursing care.
 - Use **Adult Care** for the adult clinical care topic.
-- Title the 75-question resource **ABCs of Care — Practice Assessment**.
+- Title the 75-item resource **ABCs of Care — Practice Challenges**. Do not use the word "assessment" in visitor-facing text (Eric, December 12, 2026). Clinical content that uses "assess" as a nursing term is unaffected.
 - Call the configurable game sets **Simulated scenarios**. Use **Scenario review** for results.
 - Omit course numbers and school branding from public titles. Retain clinical terms, factual citations and honest safety or review notices.
 
@@ -36,7 +36,7 @@ Keep published paths, query parameters, source URLs, saved progress keys, deck I
 - A clean, professional, colorful, accessible, mobile-friendly interface. Every color cue has text with it.
 
 ### How to apply
-- Decided by Eric, December 12, 2026: "ABCs of Care — Practice Assessment" keeps its title. It is not renamed to an Ultimate Round.
+- Decided by Eric, December 12, 2026: the 75-item page is titled "ABCs of Care — Practice Challenges". The word "assessment" is not used in visitor-facing text. It is not called an Ultimate Round.
 - Decided by Eric, December 12, 2026: the Study Lab authoring tool is **Challenge Creator**. A player-made collection is a "challenge set" (short: "set") and each item in it is a "challenge". "Friend challenge" keeps its meaning (a shared link). Internal names, storage keys and file names still say quiz and must not change.
 - New or changed player-facing text must follow this section. When older wording conflicts with it, this section wins, except for the names of existing resources, which change only when Eric approves the new name.
 - Open naming decisions as of December 12, 2026 (ask Eric before changing): whether "Simulated scenarios" and "Scenario review" stay as the collection and results names alongside the round names; whether "Study Hub" and "Study Lab" keep their names.
