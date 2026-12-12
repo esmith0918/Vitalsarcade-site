@@ -37,5 +37,6 @@ Keep published paths, query parameters, source URLs, saved progress keys, deck I
 
 ### How to apply
 - Decided by Eric, December 12, 2026: "ABCs of Care — Practice Assessment" keeps its title. It is not renamed to an Ultimate Round.
+- Decided by Eric, December 12, 2026: the Study Lab authoring tool is **Challenge Creator**. A player-made collection is a "challenge set" (short: "set") and each item in it is a "challenge". "Friend challenge" keeps its meaning (a shared link). Internal names, storage keys and file names still say quiz and must not change.
 - New or changed player-facing text must follow this section. When older wording conflicts with it, this section wins, except for the names of existing resources, which change only when Eric approves the new name.
 - Open naming decisions as of December 12, 2026 (ask Eric before changing): whether "Simulated scenarios" and "Scenario review" stay as the collection and results names alongside the round names; whether "Study Hub" and "Study Lab" keep their names.
