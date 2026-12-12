@@ -1,0 +1,33 @@
+/* Shared site appearance; game canvases retain their authored colors. */
+.va-appearance{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;flex:none;padding:8px 13px;border:1px solid #53717f;border-radius:999px;background:#183540;color:#f1f8fa;font:700 14px/1.2 system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.va-appearance:focus-visible{outline:3px solid #55c9f4;outline-offset:3px}
+html[data-va-appearance=light]{color-scheme:light;--bg:#f5f9fc;--surface:#fff;--elevated:#e4eff6;--text:#142f40;--muted:#4a6575;--soft:#345367;--line:#bfd2de}
+html[data-va-appearance=light] .va-appearance{background:#fff;color:#153549;border-color:#9bbbcf}
+html[data-va-appearance=light] .site-header{background:#f5f9fcf2;border-color:#bfd2de}
+html[data-va-appearance=light] .site-nav a:hover{background:#dbeaf4}
+html[data-va-appearance=light] .site-nav a[aria-current=page],html[data-va-appearance=light] .eyebrow-green,html[data-va-appearance=light] .hub-hero-copy h1 span,html[data-va-appearance=light] .collection-category,html[data-va-appearance=light] .live-dot{color:#08734c}
+html[data-va-appearance=light] .eyebrow-blue,html[data-va-appearance=light] .game-topic,html[data-va-appearance=light] .collection-blue .collection-category,html[data-va-appearance=light] .upcoming-status{color:#14658e}
+html[data-va-appearance=light] .eyebrow-gold,html[data-va-appearance=light] .resource-marker{color:#895600}
+html[data-va-appearance=light] .live-strip,html[data-va-appearance=light] .arcade-library .game-card,html[data-va-appearance=light] .upcoming-card,html[data-va-appearance=light] .arcade-return{background:#fff;color:#142f40;border-color:#bfd2de}
+html[data-va-appearance=light] .live-strip-note,html[data-va-appearance=light] .game-note summary{color:#345367}
+html[data-va-appearance=light] .game-facts li,html[data-va-appearance=light] .topic-tags span{background:#e5f0f7;color:#25485c;border-color:#bfd2de}
+html[data-va-appearance=light] .live-feat{background:#102630;color:#f1f8fa;--muted:#a9c1ca;--text:#f1f8fa}
+html[data-va-appearance=light] .cabinet{--text:#f1f8fa;--muted:#a9c1ca;--soft:#c9d8de;color:#f1f8fa}
+html[data-va-appearance=light] .return-kicker{color:#08734c}
+html[data-va-appearance=light] .hub-share:hover,html[data-va-appearance=light] .hub-outline:hover{color:#142f40}
+html[data-va-appearance=dark] .live{background:#102630;color:#f1f8fa}
+html[data-va-appearance=dark] .live-side-head{color:#c9d8de}
+html[data-va-appearance=dark] .live-nova,html[data-va-appearance=dark] .live-more-box{color:#08151c}
+html[data-va-appearance=dark] .doc{background:#102630;color:#f1f8fa;background-image:none}
+html[data-va-appearance=dark] .doc p,html[data-va-appearance=dark] .doc .updated{color:#c9d8de}
+html[data-va-appearance=dark] .doc a,html[data-va-appearance=dark] .doc .eyebrow{color:#39f4a1}
+.discover-form input{background:#fff!important;color:#102630!important}
+.discover-form input::placeholder{color:#546a78!important}
+html[data-va-appearance=light] body.va-search{background:#f5f9fc;color:#142f40}
+html[data-va-appearance=light] .va-search :is(p,footer){color:#405d71}
+html[data-va-appearance=light] .va-search :is(a,.type){color:#17668f}
+html[data-va-appearance=light] .va-search .result{background:#fff;border-color:#bfd2de}
+html[data-va-appearance=light] .va-search :is(input,select){background:#fff;color:#142f40}
+html[data-va-appearance=light] .va-search .suggestions button{background:#e5eff6;color:#142f40}
+html[data-va-appearance=light] .va-search .action{color:#08151c}
+@media(max-width:600px){.header-row{gap:8px;flex-wrap:wrap}.va-appearance{padding:7px 10px;font-size:13px}.header-row .brand{font-size:16px;gap:6px}.header-row .brand svg{width:29px;height:29px}}
