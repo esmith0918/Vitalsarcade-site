@@ -6,8 +6,8 @@ Build a connected place to play, create, study and meet classmates. Keep the exi
 
 ## What this update ships
 - Dedicated Study Hub and Community pages, linked from the main navigation and a compact homepage section.
-- Two original starter sets: 12 Nursing Fundamentals prompts and 12 Med-Surg prompts. Each supports self-paced practice, flashcards, source-linked explanations and review of missed items.
-- A clear link to the existing 75-question NURS103 practice exam, plus return links from that exam. Its questions remain unchanged.
+- Two original starter sets: 12 ABCs of Care prompts and 12 Adult Care prompts. Each supports self-paced practice, flashcards, source-linked explanations and review of missed items.
+- A clear link to the existing 75-question ABCs of Care — Practice Assessment, plus return links from that assessment. Its questions remain unchanged.
 - The new starter material is labeled educational beta with independent clinical review pending. It is not a full curriculum or a clinical protocol.
 - Study-session answers remain in memory and reset on reload. No account, score database, live room, group or paid service is enabled.
 - A public community page clearly separates available tools from planned Study Hall, creator and group features.
@@ -17,9 +17,9 @@ Build a connected place to play, create, study and meet classmates. Keep the exi
 - No social-media SDKs, account requirement or recurring service added for sharing.
 
 ## Recommended first community pilot: Study Hall
-A host chooses a Nursing Fundamentals activity, creates a room, and shares a short join code or invite link. Students enter a nickname on their own phones. The host starts the session, everyone receives the same activity, and a room leaderboard updates after each round.
+A host chooses an ABCs of Care activity, creates a room, and shares a short join code or invite link. Students enter a nickname on their own phones. The host starts the session, everyone receives the same activity, and a room leaderboard updates after each round.
 
-Start with one classroom-sized pilot (target: 20 participants), one activity template, a Fundamentals starter pack, and a private host report. Measure connection reliability and whether people want another round before adding more game formats.
+Start with one classroom-sized pilot (target: 20 participants), one activity template, an ABCs of Care starter pack, and a private host report. Measure connection reliability and whether people want another round before adding more game formats.
 
 Required behavior:
 - Lobby with host controls, join/leave handling, lock room, remove player, and reconnect.
@@ -50,8 +50,8 @@ These are proposed games, not newly published titles.
 
 | Track | Working concept | Player experience |
 | --- | --- | --- |
-| Nursing Fundamentals | Safety Rounds | Explore a ward, spot hazards, complete safe care actions and protect patient comfort. Topics: fall prevention, infection prevention, communication and assessment. |
-| Med-Surg | Watch the Trend | Notice changes in patient observations across short shifts, reassess, monitor and escalate concerns. Topics: respiratory deterioration, fluid balance, diabetes and postoperative care. |
+| ABCs of Care | Safety Rounds | Explore a ward, spot hazards, complete safe care actions and protect patient comfort. Topics: fall prevention, infection prevention, communication and assessment. |
+| Adult Care | Watch the Trend | Notice changes in patient observations across short shifts, reassess, monitor and escalate concerns. Topics: respiratory deterioration, fluid balance, diabetes and postoperative care. |
 | Pharmacology | Existing Pharma titles and future packs | Reuse the separated medication data for class recognition and nursing-focused assess, monitor and teach mechanics. |
 
 Create original starter material and arrange clinical review before presenting new medical content as reviewed. Keep numerical models and rationale sources separate from the visual game so corrections can be tested and applied consistently.
@@ -70,13 +70,13 @@ Current published Supabase pricing on December 11, 2026:
 
 ## Rollout order
 1. Sharing: implemented in this update.
-2. A real Study Hall pilot with a Fundamentals starter activity and classroom playtest.
-3. Creator tools and a Med-Surg starter pack.
+2. A real Study Hall pilot with an ABCs of Care starter activity and classroom playtest.
+3. Creator tools and an Adult Care starter pack.
 4. Private groups, shared resources, activity discussions and asynchronous challenges.
 5. Broader community features and optional institutional plans, based on actual use.
 
 ## Decisions before online hosting
-- Working first-pilot recommendation, requested by the owner: live rooms with a Nursing Fundamentals starter pack. Creator tools and additional solo games follow.
+- Working first-pilot recommendation, requested by the owner: live rooms with an ABCs of Care starter pack. Creator tools and additional solo games follow.
 - Hosting account and acceptable monthly budget.
 - Initial host, learner age policy, retention period and who handles content review/moderation.
 

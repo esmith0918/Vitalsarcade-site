@@ -12,7 +12,7 @@ window.VA_LIVE = {
   "PINS": [],
   "FALLBACK": "acid-base",
   "GAMES": {
-    "call-light-chaos": {"title":"Call Light Chaos","playable":true,"url":"Call_Light_Chaos_v2.0.html","art":"cover","cover":"assets/call-light-cover.jpg","coverAlt":"Call Light Chaos","cta":"Play Call Light Chaos","status":"Beta","kicker":"Nursing fundamentals","blurb":"Manage eight rooms or practice with an untimed exam.","note":"Fictional practice cases."},
+    "call-light-chaos": {"title":"Call Light Chaos","playable":true,"url":"Call_Light_Chaos_v2.0.html","art":"cover","cover":"assets/call-light-cover.jpg","coverAlt":"Call Light Chaos","cta":"Play Call Light Chaos","status":"Beta","kicker":"ABCs of Care","blurb":"Manage eight rooms or try untimed simulated scenarios.","note":"Fictional practice cases."},
     "acid-base": {
       "title": "Acid-Base Arcade",
       "playable": true,
