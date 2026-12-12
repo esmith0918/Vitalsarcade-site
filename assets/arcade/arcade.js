@@ -6,7 +6,7 @@
   var filters = document.getElementById("gameFilters");
   var status = document.getElementById("gameFilterStatus");
   var buttons = filters ? Array.prototype.slice.call(filters.querySelectorAll("button")) : [];
-  var names = { all: "playable", anatomy: "anatomy", pharmacology: "pharmacology", physiology: "physiology" };
+  var names = { all: "playable", nursing: "nursing", anatomy: "anatomy", pharmacology: "pharmacology", physiology: "physiology" };
   function count(topic) { return cards.filter(function (card) { return topic === "all" || card.dataset.topic === topic; }).length; }
   function filter(topic) {
     if (!Object.prototype.hasOwnProperty.call(names, topic)) return;
@@ -18,9 +18,26 @@
   buttons.forEach(function (button) {
     var number = button.querySelector("span");
     if (number) number.textContent = count(button.dataset.gameFilter);
-    button.addEventListener("click", function () { filter(button.dataset.gameFilter); });
+    button.addEventListener("click", function () {
+      var topic = button.dataset.gameFilter;
+      filter(topic);
+      var url = new URL(location.href);
+      if (topic === "all") url.searchParams.delete("subject");
+      else url.searchParams.set("subject", topic);
+      url.hash = "games";
+      if (url.href !== location.href) history.pushState(null, "", url);
+    });
   });
-  if (filters && cards.length) { filters.hidden = false; filter("all"); }
+  function restoreSubject() {
+    var topic = new URL(location.href).searchParams.get("subject");
+    filter(Object.prototype.hasOwnProperty.call(names, topic) ? topic : "all");
+  }
+  if (filters && cards.length) {
+    filters.hidden = false;
+    restoreSubject();
+    window.addEventListener("popstate", restoreSubject);
+    window.addEventListener("pageshow", restoreSubject);
+  }
   var countLabel = document.getElementById("libraryCount");
   if (countLabel) countLabel.textContent = (cards.length + upcoming.length) + " titles · " + cards.length + " playable now";
   var liveCount = document.getElementById("liveAllCount");
