@@ -11,9 +11,9 @@
     deckId=id;round=Core.create(cards||Data.decks[id].cards,mode);
     $("studyCatalogue").hidden=true;$("session").hidden=false;
     $("sessionTitle").textContent=Data.decks[id].title;
-    $("sessionMode").textContent=round.mode==="flashcards"?"Flashcards · Rate your own recall":"Self-paced practice · One answer per question";
+    $("sessionMode").textContent=round.mode==="flashcards"?"Flashcards · Rate your own recall":"Self-paced practice · One answer per challenge";
     $("switchMode").textContent=round.mode==="flashcards"?"Switch to practice":"Switch to flashcards";
-    $("studyProgress").setAttribute("aria-label",round.mode==="flashcards"?"Reviewed cards":"Completed questions");
+    $("studyProgress").setAttribute("aria-label",round.mode==="flashcards"?"Reviewed cards":"Completed challenges");
     setLocation(id,round.mode);render();focus($("sessionTitle"));
   }
   function reveal(isCorrect){
@@ -39,10 +39,10 @@
     $("questionPanel").hidden=round.complete;$("sessionResults").hidden=!round.complete;
     if(round.complete){renderResults(summary);return;}
     var card=round.cards[round.index],flash=round.mode==="flashcards";
-    $("sessionStep").textContent=(flash?"Card ":"Question ")+(round.index+1)+" of "+round.cards.length;
+    $("sessionStep").textContent=(flash?"Card ":"Challenge ")+(round.index+1)+" of "+round.cards.length;
     $("questionTopic").textContent=card.topic;$("questionPrompt").textContent=card.prompt;
     $("studyFeedback").hidden=true;$("flashcardRatings").hidden=true;$("nextQuestion").hidden=true;$("revealCard").hidden=!flash;
-    $("nextQuestion").textContent=round.index===round.cards.length-1?"See session results":"Next question";
+    $("nextQuestion").textContent=round.index===round.cards.length-1?"See session results":"Next challenge";
     var choices=$("answerChoices");choices.replaceChildren();choices.hidden=flash;
     if(!flash)card.choices.forEach(function(choice,i){
       var button=document.createElement("button");button.type="button";button.className="answer-choice";
@@ -51,10 +51,10 @@
     });
   }
   function renderResults(summary){
-    var flash=round.mode==="flashcards";$("sessionStep").textContent=summary.total+" "+(flash?(summary.total===1?"card reviewed":"cards reviewed"):(summary.total===1?"question completed":"questions completed"));
+    var flash=round.mode==="flashcards";$("sessionStep").textContent=summary.total+" "+(flash?(summary.total===1?"card reviewed":"cards reviewed"):(summary.total===1?"challenge completed":"challenges completed"));
     $("resultsTitle").textContent=summary.correct+" of "+summary.total+(flash?" marked ‘Got it’.":" correct.");
-    $("resultsDescription").textContent=summary.missed.length?(flash?"You marked "+summary.missed.length+" for another look. Give those ideas one more pass.":"You have "+summary.missed.length+" to revisit. Review the explanation, then try those questions again."):"You've worked through this round. Try the other study mode or choose a new topic when you're ready.";
-    $("reviewMissed").hidden=summary.missed.length===0;$("reviewMissed").textContent=flash?"Review those cards":"Review missed questions";
+    $("resultsDescription").textContent=summary.missed.length?(flash?"You marked "+summary.missed.length+" for another look. Give those ideas one more pass.":"You have "+summary.missed.length+" to revisit. Review the explanation, then try those challenges again."):"You've worked through this round. Try the other study mode or choose a new topic when you're ready.";
+    $("reviewMissed").hidden=summary.missed.length===0;$("reviewMissed").textContent=flash?"Review those cards":"Review missed challenges";
     $("restartSet").textContent=flash?"Review the full set":"Practice the full set";
     var topics=[];round.cards.forEach(function(card){if(summary.missed.indexOf(card.id)!==-1&&topics.indexOf(card.topic)===-1)topics.push(card.topic);});
     $("reviewTopics").hidden=!topics.length;$("reviewTopicList").replaceChildren();topics.forEach(function(topic){var li=document.createElement("li");li.textContent=topic;$("reviewTopicList").appendChild(li);});

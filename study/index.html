@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>document.documentElement.classList.add("js")</script>
 <title>Study Hub | Vitals Arcade</title>
-<meta name="description" content="Free practice for ABCs of Care and Adult Care, flashcards and a 75-question practice assessment. Choose a short study session on Vitals Arcade.">
+<meta name="description" content="Free practice for ABCs of Care and Adult Care, flashcards and a 75-challenge practice assessment. Choose a short study session on Vitals Arcade.">
 <meta name="theme-color" content="#08151C">
 <link rel="canonical" href="https://vitalsarcade.com/study/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Study Hub | Vitals Arcade">
-<meta property="og:description" content="ABCs of Care, Adult Care, flashcards and practice assessments. Find your focus, then take it one question at a time.">
+<meta property="og:description" content="ABCs of Care, Adult Care, flashcards and practice assessments. Find your focus, then take it one challenge at a time.">
 <meta property="og:url" content="https://vitalsarcade.com/study/">
 <meta property="og:image" content="https://vitalsarcade.com/assets/logo/vitals-arcade-icon.png">
 <meta name="twitter:card" content="summary">
@@ -82,7 +82,7 @@
       </article>
     </div>
     <div class="study-resource-list">
-      <article class="study-resource"><div class="resource-marker" aria-hidden="true">75</div><div><p class="collection-category">Self-paced review</p><h3>ABCs of Care — Practice Assessment</h3><p>75 independent practice questions covering essential care concepts, with explanations for self-study.</p><small>AI-assisted learning material; not an official examination or a source of answers for graded work.</small></div><a class="hub-outline" href="../fundamentals-practice/">Open assessment</a></article>
+      <article class="study-resource"><div class="resource-marker" aria-hidden="true">75</div><div><p class="collection-category">Self-paced review</p><h3>ABCs of Care — Practice Assessment</h3><p>75 independent practice challenges covering essential care concepts, with explanations for self-study.</p><small>AI-assisted learning material; not an official examination or a source of answers for graded work.</small></div><a class="hub-outline" href="../fundamentals-practice/">Open assessment</a></article>
       <article class="study-resource"><div class="resource-marker marker-blue" aria-hidden="true">Rx</div><div><p class="collection-category">Learn through play</p><h3>Take a pharmacology game break.</h3><p>Match medication classes in Pharma Crush, or defend receptors in Pharma Force. More practice, with an arcade twist.</p></div><a class="hub-outline" href="../#games">Browse arcade games</a></article>
     </div>
   </section>
@@ -91,7 +91,7 @@
 <section class="study-session wrap" id="session" aria-labelledby="sessionTitle" hidden>
   <div class="session-toolbar"><a href="./" id="backToCollections">All study resources</a><button type="button" id="switchMode" class="study-text-link">Switch to flashcards</button></div>
   <div class="session-heading"><div><p class="eyebrow eyebrow-green" id="sessionMode">Self-paced practice</p><h1 id="sessionTitle" tabindex="-1">ABCs of Care</h1></div><span class="session-step" id="sessionStep"></span></div>
-  <progress class="study-progress" id="studyProgress" value="0" max="12" aria-label="Completed questions"></progress>
+  <progress class="study-progress" id="studyProgress" value="0" max="12" aria-label="Completed challenges"></progress>
   <div class="session-card" id="questionPanel">
     <p class="question-topic" id="questionTopic"></p>
     <h2 id="questionPrompt" tabindex="-1"></h2>
@@ -102,12 +102,12 @@
       <a id="answerSource" target="_blank" rel="noopener noreferrer">Read the source</a>
     </div>
     <div class="flashcard-ratings" id="flashcardRatings" hidden aria-label="Rate your recall"><button type="button" class="hub-outline" id="reviewCard">Review again</button><button type="button" class="btn btn-yellow" id="knowCard">Got it</button></div>
-    <button class="btn btn-yellow next-question" type="button" id="nextQuestion" hidden>Next question</button>
+    <button class="btn btn-yellow next-question" type="button" id="nextQuestion" hidden>Next challenge</button>
   </div>
   <div class="session-results" id="sessionResults" hidden>
     <span class="results-mark" aria-hidden="true">✓</span><p class="eyebrow eyebrow-green">Session complete</p><h2 id="resultsTitle" tabindex="-1"></h2><p id="resultsDescription"></p><p class="results-note">A practice result is a starting point for review, not a measure of clinical readiness.</p>
     <div id="reviewTopics" class="review-topics" hidden><h3>Worth another look</h3><ul id="reviewTopicList"></ul></div>
-    <div class="results-actions"><button class="btn btn-yellow" type="button" id="reviewMissed" hidden>Review missed questions</button><button class="hub-outline" type="button" id="restartSet">Practice the full set</button><a class="study-text-link" href="./" id="finishSession">Choose another resource</a></div>
+    <div class="results-actions"><button class="btn btn-yellow" type="button" id="reviewMissed" hidden>Review missed challenges</button><button class="hub-outline" type="button" id="restartSet">Practice the full set</button><a class="study-text-link" href="./" id="finishSession">Choose another resource</a></div>
   </div>
   <p class="session-privacy">Your answers stay in this page session and reset when you reload.</p>
 </section>
