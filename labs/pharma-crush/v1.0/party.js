@@ -1,7 +1,7 @@
 // Decorative effects never delay or mutate the puzzle.
 function ribbonFor(run,stars){
  if(!stars)return '';
- if(run.stageIndex===8 && run.medals.every(n=>n===3))return 'ALL 27 STARS · ARCADE LEGEND';
+ if(run.stageIndex===11 && run.medals.every(n=>n===3))return 'ALL 36 STARS · ARCADE LEGEND';
  if(run.maxChain>=4)return 'CASCADE ROYALTY · ×'+run.maxChain;
  if(run.rowSweeps)return 'SWEEP SUPERSTAR';
  if(stars===3)return 'THREE-STAR SPARK';

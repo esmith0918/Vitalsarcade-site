@@ -11,7 +11,8 @@ const lipid = need => ({ label: 'Reduce cholesterol synthesis', short: 'Chol syn
 export const chapters = [
   { name: 'Artery Relay', subtitle: 'Make room to flow.', color: '#39f4a1' },
   { name: 'Heart Circuit', subtitle: 'Find a steadier rhythm.', color: '#55c9f4' },
-  { name: 'Full Circulation', subtitle: 'Bring every connection together.', color: '#ffd166' }
+  { name: 'Full Circulation', subtitle: 'Bring every connection together.', color: '#ffd166' },
+  { name:'Neon Encore', subtitle:'Three remixes. Five families.', color:'#ff86dc' }
 ];
 export const stages = [
   { id: 'first-flow', chapter: 0, name: 'First Flow', moves: 12, classes: vascular, goals: [ace(2), arb(1), ccb(1)], brief: 'Three families. Different names. Find your first connections.' },
@@ -22,7 +23,10 @@ export const stages = [
   { id: 'heart-checkpoint', chapter: 1, name: 'In the Groove', moves: 16, classes: heart, sequential: true, goals: [beta(3), vessels(3)], brief: 'Two effects, in sequence. Save your best moves for each phase.' },
   { id: 'lipid-link', chapter: 2, name: 'The Lipid Link', moves: 18, classes: all, goals: [lipid(3), vessels(3), beta(2)], brief: 'Statins join the tray. Connect their -statin suffix to cholesterol synthesis.' },
   { id: 'cross-connections', chapter: 2, name: 'Cross Connections', moves: 20, classes: all, goals: [beta(4), vessels(4), lipid(4)], brief: 'Five classes in one tray. Plan the next connection and let the score cascade.' },
-  { id: 'grand-circulation', chapter: 2, name: 'Grand Circulation', moves: 24, classes: all, sequential: true, goals: [beta(3), vessels(4), lipid(3)], brief: 'The final circuit. Three phases. Every connection you have learned.' }
+  { id: 'grand-circulation', chapter: 2, name: 'Grand Circulation', moves: 24, classes: all, sequential: true, goals: [beta(3), vessels(4), lipid(3)], brief: 'Three phases. Bring every connection together.' },
+  {id:'pulse-pair',chapter:3,name:'Pulse Pair',moves:18,classes:all,goals:[beta(4),lipid(4)],brief:'Alternate between two targets. Save charged rows for a fresh tray.'},
+  {id:'prism-path',chapter:3,name:'Prism Path',moves:21,classes:all,goals:[ace(3),arb(3),ccb(3)],brief:'Find three vessel classes while five families compete for space.'},
+  {id:'neon-encore',chapter:3,name:'Neon Encore',moves:25,classes:all,sequential:true,goals:[lipid(3),beta(3),vessels(5)],brief:'Start with statins, then beta blockers. Finish with five vessel connections.'}
 ].map((s, i) => ({ ...s, icon: String(i + 1).padStart(2, '0') }));
 export const saveKeys = Object.freeze({
   unlocked: 'pharma-crush-v1-unlocked', stars: i => 'pharma-crush-v1-stars-' + i,

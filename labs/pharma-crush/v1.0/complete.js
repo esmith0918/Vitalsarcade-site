@@ -47,13 +47,13 @@ window.addEventListener('pagehide', saveRun);
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveRun(); });
 
 function renderCampaignSummary() {
-  const complete = state.medals.every(Boolean), finale = state.won && state.stageIndex === 8;
+  const complete = state.medals.every(Boolean), finale = state.won && state.stageIndex === stages.length - 1;
   $('campaignSummary').hidden = !finale;
   if (!finale) return;
   const title = document.createElement('b');
-  title.textContent = state.medals.reduce((a, b) => a + b, 0) + ' / 27 stars collected';
+  title.textContent = state.medals.reduce((a, b) => a + b, 0) + ' / 36 stars collected';
   const note = document.createElement('p');
-  note.textContent = complete ? 'All nine circuits connected. Your next challenge: earn every star, or play in Recall.' : 'Your finale is complete. Connect the remaining stages to finish the full collection.';
+  note.textContent = complete ? 'All twelve circuits connected. Your next challenge: earn every star, or play in Recall.' : 'Your finale is complete. Connect the remaining stages to finish the full collection.';
   const grid = document.createElement('div'); grid.className = 'finale-grid';
   stages.forEach((s, i) => {
     const button = document.createElement('button');

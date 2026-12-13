@@ -25,3 +25,7 @@
 @media(max-width:780px){#welcome:not([hidden]){grid-template-columns:1fr;margin:14px auto 20px;max-width:530px}#welcome>div{padding:14px 16px 20px}.beatLine{display:none}#welcome p{font-size:13px;margin:7px 0 12px}#welcome strong{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.coverStage i,.beatLine path,#welcome #play:after{animation:none;opacity:0}.beatLine path{opacity:1}}
 html[data-motion=reduced] .coverStage i,html[data-motion=reduced] #welcome #play:after{animation:none;opacity:0}html[data-motion=reduced] .beatLine path{animation:none}
+.vaSign{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(#28237c,#140f49);color:white;border:1px solid #82fbff;border-radius:40px;padding:.25em .85em .25em .4em;font:900 12px system-ui;letter-spacing:1px;box-shadow:0 3px 0 #141045,0 0 14px #22ffff66}
+.vaSign svg{height:1.9em;width:1.9em}.vaSign b{color:#66fff4}
+.coverStage .vaSign{position:absolute;left:4%;bottom:4%;font-size:clamp(9px,1.2vw,14px)}
+.intro .vaSign{margin-bottom:10px}#chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}#chapters button{min-width:0;padding-inline:1px}

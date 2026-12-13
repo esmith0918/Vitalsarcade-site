@@ -30,8 +30,8 @@ const responses = {
 const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 let motionOverride = stored(saveKeys.motion);
 const state = {
-  stageIndex: Math.min(8, read(saveKeys.selected), read(saveKeys.unlocked)), mode: 'guided', tutorial: 0, paused: false,
-  unlocked: Math.min(8, read(saveKeys.unlocked)), medals: stages.map((_, i) => Math.min(3, read(saveKeys.stars(i)))),
+  stageIndex: Math.min(stages.length - 1, read(saveKeys.selected), read(saveKeys.unlocked)), mode: 'guided', tutorial: 0, paused: false,
+  unlocked: Math.min(stages.length - 1, read(saveKeys.unlocked)), medals: stages.map((_, i) => Math.min(3, read(saveKeys.stars(i)))),
   board: [], core: null, progress: [], score: 0, moves: 22, best: 0, charge: 0, hints: 3, scans: 2,
   total: read(saveKeys.total), playing: false, busy: false, won: false, selected: -1, marked: [], hits: [], bonusHits: [],
   focusIndex: 0, chain: 0, maxChain: 0, cleared: 0, rowSweeps: 0, chargesMade: 0, scanUntil: 0, large: read(saveKeys.large) === 1,
@@ -44,6 +44,7 @@ const stage = () => stages[state.stageIndex];
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const duration = ms => state.reduced ? Math.min(ms, 90) : ms;
 // The new bonus mechanic has its own records; earlier version best scores stay intact.
+if(read(saveKeys.stars(8))>0 && state.unlocked<9){state.unlocked=9;write(saveKeys.unlocked,9);}
 const bestKey = () => saveKeys.best(state.stageIndex, state.mode);
 const activeCues = () => state.tutorial > 0 || state.mode === 'guided' || Date.now() < state.scanUntil;
 const message = text => { $('message').textContent = text; };
@@ -66,7 +67,7 @@ function renderRoute() {
   }));
   $('chapterName').textContent = chapters[mapChapter].name;
   $('chapterNote').textContent = chapters[mapChapter].subtitle;
-  $('campaignStars').textContent = state.medals.reduce((a, b) => a + b, 0) + ' / 27 stars';
+  $('campaignStars').textContent = state.medals.reduce((a, b) => a + b, 0) + ' / 36 stars';
   $('route').replaceChildren(...stages.map((s, i) => {
     if (s.chapter !== mapChapter) return null;
     const button = document.createElement('button');
@@ -83,7 +84,7 @@ function renderMission() {
   const current = stage(), active = phaseFor(current, state.progress);
   $('missionTitle').textContent = current.name;
   $('missionBrief').textContent = current.brief;
-  $('campaignCount').textContent = state.medals.filter(Boolean).length + ' / 9 CLEARED';
+  $('campaignCount').textContent = state.medals.filter(Boolean).length + ' / 12 CLEARED';
   $('bossPhase').hidden = !current.sequential;
   $('bossPhase').textContent = active < 0 ? 'All phases complete!' : `PHASE ${active + 1} / ${current.goals.length} · ${current.goals[active].label}`;
   $('goals').replaceChildren(...current.goals.map((g, i) => {
@@ -410,8 +411,8 @@ function finish() {
   $('resultStars').textContent = earned ? '★'.repeat(earned) + '☆'.repeat(3 - earned) : '✧';
   $('resultStars').setAttribute('aria-label', earned + ' of 3 stars earned');
   $('resultLabel').textContent = state.won ? 'BRILLIANT CONNECTIONS' : 'ANOTHER CHAIN AWAITS';
-  $('resultTitle').textContent = state.won ? state.stageIndex === 8 && state.medals.every(Boolean) ? 'Campaign complete!' : state.stageIndex === 8 ? 'Finale cleared!' : state.stageIndex % 3 === 2 ? 'Chapter complete!' : 'Stage cleared!' : 'So close. One more run?';
-  $('summary').textContent = `${state.score.toLocaleString()} points · ${state.moves} moves left. ` + (state.won ? state.stageIndex < stages.length - 1 ? stages[state.stageIndex + 1].name + ' is ready for you.' : 'The final circuit is connected. Replay any stage to collect all 27 stars.' : 'Target the remaining effects to complete this stage.');
+  $('resultTitle').textContent = state.won ? state.stageIndex === stages.length - 1 && state.medals.every(Boolean) ? 'Campaign complete!' : state.stageIndex === stages.length - 1 ? 'Finale cleared!' : state.stageIndex % 3 === 2 ? 'Chapter complete!' : 'Stage cleared!' : 'So close. One more run?';
+  $('summary').textContent = `${state.score.toLocaleString()} points · ${state.moves} moves left. ` + (state.won ? state.stageIndex < stages.length - 1 ? stages[state.stageIndex + 1].name + ' is ready for you.' : 'The final circuit is connected. Replay any stage to collect all 36 stars.' : 'Target the remaining effects to complete this stage.');
   const run = document.createElement('span'); run.className = 'run-highlight';
   run.textContent = `Best chain ×${state.maxChain} · ${state.cleared} capsules cleared`;
   if (state.rowSweeps) run.textContent += ` · ${state.rowSweeps} row ${state.rowSweeps === 1 ? 'sweep' : 'sweeps'}`;

@@ -194,24 +194,24 @@ await check('v1.0 scores use separate records while legacy scores remain untouch
   assert(Number(win.localStorage.getItem(current))>0,'New best was not saved');assert(win.localStorage.getItem(old)==='900','Legacy score was overwritten');
 });
 
-await check('Campaign completes all nine stages with legal matches and saves stars/unlocks',async()=>{
+await check('Campaign completes all twelve stages with legal matches and saves stars/unlocks',async()=>{
   qa.state.medals=qa.stages.map(()=>0);qa.state.unlocked=0;qa.state.mode='guided';seedRandom(810);reduced(true);
-  qa.fast=true;for(let index=0;index<9;index++){
+  qa.fast=true;for(let index=0;index<qa.stages.length;index++){
     let won=false;
     for(let retry=0;retry<4&&!won;retry++){
       qa.state.playing=false;qa.selectStage(index);qa.start();let moves=0;
       while(qa.state.playing&&moves<qa.stages[index].moves){const pair=bestPair();assert(pair,'No legal campaign move');await tapMove(pair);moves++}
       won=qa.state.won;
     }
-    assert(won,'Could not complete stage '+index);assert(qa.state.medals[index]>0,'No star saved');assert(Number(win.localStorage.getItem('pharma-crush-v1-stars-'+index))>0,'Stars not persisted');assert(qa.state.unlocked>=Math.min(8,index+1),'Next stage stayed locked');
+    assert(won,'Could not complete stage '+index);assert(qa.state.medals[index]>0,'No star saved');assert(Number(win.localStorage.getItem('pharma-crush-v1-stars-'+index))>0,'Stars not persisted');assert(qa.state.unlocked>=Math.min(qa.stages.length-1,index+1),'Next stage stayed locked');
   }
   assert(doc.querySelector('#resultTitle').textContent==='Campaign complete!','Missing campaign finale');assert(doc.querySelector('.run-highlight').textContent.includes('Best chain ×'+qa.state.maxChain),'Missing run highlight');assert(qa.state.cleared>0&&qa.state.maxChain>=1,'Run stats missing');
 });
 await check('Previously earned campaign progress and Large Text survive a page reload',async()=>{
-  win.localStorage.setItem('pharma-crush-large-text','1');const saved=qa.state.medals.join(',');await load('?qa=1&reload=1');assert(qa.state.unlocked===8,'Unlocks lost on reload');assert(qa.state.medals.join(',')===saved,'Stars lost on reload');assert(qa.state.large,'Legacy Large Text setting lost');assert(qa.state.stageIndex===8,'Highest unlocked stage not selected');
+  win.localStorage.setItem('pharma-crush-large-text','1');const saved=qa.state.medals.join(',');await load('?qa=1&reload=1');assert(qa.state.unlocked===11,'Unlocks lost on reload');assert(qa.state.medals.join(',')===saved,'Stars lost on reload');assert(qa.state.large,'Legacy Large Text setting lost');assert(qa.state.stageIndex===11,'Highest unlocked stage not selected');
 });
 await check('Independent Guided/Recall best scores and the no-login feedback link remain correct',async()=>{
-  const guided='pharma-crush-v1-best-8-guided',recall='pharma-crush-v1-best-8-recall';win.localStorage.setItem(guided,'12345');win.localStorage.setItem(recall,'6789');qa.state.mode='guided';qa.prepareStage();assert(qa.state.best===12345,'Guided best wrong');qa.state.mode='recall';qa.prepareStage();assert(qa.state.best===6789,'Recall best wrong');const url=new URL(doc.querySelector('#feedback').href);assert(url.protocol==='https:'&&url.hostname==='tally.so','Feedback is not HTTPS Tally');assert(url.searchParams.get('game')==='pharma-crush'&&url.searchParams.get('version')==='1.0','Feedback version tags wrong');
+  const guided='pharma-crush-v1-best-11-guided',recall='pharma-crush-v1-best-11-recall';win.localStorage.setItem(guided,'12345');win.localStorage.setItem(recall,'6789');qa.state.mode='guided';qa.prepareStage();assert(qa.state.best===12345,'Guided best wrong');qa.state.mode='recall';qa.prepareStage();assert(qa.state.best===6789,'Recall best wrong');const url=new URL(doc.querySelector('#feedback').href);assert(url.protocol==='https:'&&url.hostname==='tally.so','Feedback is not HTTPS Tally');assert(url.searchParams.get('game')==='pharma-crush'&&url.searchParams.get('version')==='1.0','Feedback version tags wrong');
 });
 await check('Pause locks the board and resumes without changing moves or capsules',async()=>{
   reset(4);qa.state.mode='guided';qa.start();reduced(true);const before=qa.state.board.map(m=>m.uid).join(','),moves=qa.state.moves;

@@ -14,4 +14,4 @@ function setup(reduced){
 test('no celebration on loss',()=>{const c=setup(false);c.winShow(0);assert.equal(c.animations.length,0);assert.equal(c.result.children.length,0)});
 test('reduced motion retains earned stars and title without confetti',()=>{const c=setup(true);c.winShow(2);assert.equal(c.resultStars.children.map(n=>n.textContent).join(''),'★★☆');assert.equal(c.result.children.length,0);assert.match(c.resultLabel.textContent,/ACE/)});
 test('three star finale launches and cleans up confetti',()=>{const c=setup(false);c.winShow(3);assert.equal(c.animations.length,67);c.cleanup[0]();assert.ok(c.result.children[0].removed)});
-test('final badge requires all stars',()=>{const c=setup(false);const run={stageIndex:8,medals:Array(9).fill(3)};assert.match(c.ribbonFor(run,3),/LEGEND/);run.medals[0]=2;assert.doesNotMatch(c.ribbonFor(run,3),/LEGEND/)});
+test('final badge requires all stars',()=>{const c=setup(false);const run={stageIndex:11,medals:Array(12).fill(3)};assert.match(c.ribbonFor(run,3),/LEGEND/);run.medals[0]=2;assert.doesNotMatch(c.ribbonFor(run,3),/LEGEND/)});

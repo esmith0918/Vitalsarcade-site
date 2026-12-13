@@ -41,4 +41,4 @@ for (const [index, stage] of stages.entries()) {
   report.push(row);
 }
 console.table(report);
-console.log('1,440 seeded campaign runs checked. Strategy reads immediate matches; it does not peek at refills.');
+console.log('1,920 seeded campaign runs checked. Strategy reads immediate matches; it does not peek at refills.');
