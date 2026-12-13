@@ -93,4 +93,79 @@ function maskedClue(reason,correct){
 
 const fundHintQuestion=question;question=function(){fundHintQuestion();let q=run.qs[run.i];if(run.boss)return;const old=document.getElementById('hintBtn');if(old)old.hidden=true;let focus=q.w==='Math'?'Identify the requested unit, then list the given quantities and conversion factors.':'Focus on '+q.sub+'. '+(q.priority?'Compare airway, breathing, circulation and immediate threats.':'Read the question carefully and distinguish relevant findings from distractors.');let clue=q.w==='Math'?'Place unwanted units on opposite sides of the fractions. Multiply numerators, divide denominators and round only at the end.':maskedClue(q.r,q.a);mountStudyHints(document.getElementById('feedback'),document.getElementById('answers'),q.a,clue,focus,q.w==='Math'?String(q.h||'Use the given quantity and conversion factors to reach the target unit.'):null);};
 
+
+/* NOVA_ACADEMY_V1 — portable, course-independent coaching rules. */
+const NovaAcademy = (() => {
+ const steps=[
+ ['Read the last sentence','Identify exactly what the question is asking.'],
+ ['Find the keyword','Look for first, priority, best, further teaching, avoid, or expected.'],
+ ['Check the direction','Are you choosing a safe/correct action or an unsafe/incorrect one?'],
+ ['Restate it','Say the task in your own words, using only the stated facts.'],
+ ['Predict','Think of a safe answer before you study the options.'],
+ ['Eliminate and compare','Use the clinical context and compare the remaining choices.']
+ ];
+ const rules={
+ Math:['Dosage calculation','Identify the target unit, cancel unwanted units, calculate, then round as directed. Check reasonableness.'],
+ Negative:['Negative stem','Look for the unsafe or incorrect statement, not the one that sounds most familiar.'],
+ Delegation:['Delegation','Keep assessment, initial teaching, evaluation and nursing judgment with the RN. Match routine tasks to a stable client and authorized, competent staff.'],
+ Priority:['Priority / first action','Compare immediate ABC threats and safety, acute changes, and stability. Assess when data are missing; act and summon help when delay would be dangerous.'],
+ SATA:['Select all that apply','Judge each choice independently for this specific client. Do not assume a fixed number of correct choices.'],
+ General:['Knowledge / clinical reasoning','Use the given facts, check scope and safety, and compare every answer. Avoid guessing from keywords alone.']
+ };
+ function classify(q){
+  const t=String(q.q||q.prompt||'');
+  if(q.w==='Math'||q.type==='math')return 'Math';
+  if(q.mode==='sata'||q.type==='multi')return 'SATA';
+  if(/further teaching|needs correction|requires correction|contraindicated|which .*\b(?:not|avoid|incorrect|unsafe)\b/i.test(t))return 'Negative';
+  if(/delegat|\bUAP\b|\bLPN\b/i.test(t))return 'Delegation';
+  if(q.priority||/\b(?:first|priority|immediate|most urgent)\b/i.test(t))return 'Priority';
+  return 'General';
+ }
+ return {steps,rules,classify};
+})();
+window.VitalsNovaAcademy=NovaAcademy;
+const novaMistakeLabels=['Misread the question','Knowledge gap','Priority / safety rule','Calculation / units','Distractor or guessing','Changed answer','Other / unsure'];
+function novaPanel(title,body){
+ const section=document.createElement('section');section.className='panel';section.style.borderColor='#b39aff';
+ const h=document.createElement('h2');h.textContent=title;section.append(h);
+ if(body){const p=document.createElement('p');p.textContent=body;section.append(p)}return section;
+}
+function novaButton(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b}
+function novaAcademyHome(){
+ run=null;app.replaceChildren();const h=document.createElement('h1');h.textContent='🌟 NOVA Academy';app.append(h);
+ const p=novaPanel('Think like a nurse','Practice a repeatable reading method, not a trick for guessing answers. Hints are optional; your Final Boss stays unassisted.');
+ const ol=document.createElement('ol');NovaAcademy.steps.forEach(([title,detail])=>{const li=document.createElement('li');const b=document.createElement('strong');b.textContent=title+': ';li.append(b,detail);ol.append(li)});p.append(ol);app.append(p);
+ const missions=novaPanel('Choose your training mission','Each round uses your existing Fundamentals Quest question bank.');const grid=document.createElement('div');grid.className='grid';
+ for(const k of ['Priority','Negative','Delegation','SATA','Math','General']){
+  const pool=bank.filter(q=>NovaAcademy.classify(q)===k);
+  const b=novaButton(NovaAcademy.rules[k][0]+' · '+pool.length+' items',()=>start(shuffle(pool).slice(0,10),false,'NOVA Academy · '+NovaAcademy.rules[k][0]));b.disabled=!pool.length;grid.append(b);
+ }missions.append(grid);app.append(missions);
+ const mem=novaPanel('🧠 Memory Mania','Tap each memory key to reveal the meaning.');
+ const mn=[['ABCs / safety','Airway, breathing, circulation, then immediate safety; CPR for a pulseless client begins with compressions.'],['ADPIE','Assessment, diagnosis, planning, implementation, evaluation.'],['EAT','Evaluation, assessment, teaching: keep nursing judgment with the RN.'],['MTV','Measles, tuberculosis, varicella: airborne precautions; varicella also requires contact precautions.'],['RACE','Rescue if safe, alarm, contain, extinguish or evacuate.'],['ROME','Respiratory opposite; metabolic equal: compare pH with PaCO₂ or HCO₃⁻.'],['DABDA','Denial, anger, bargaining, depression, acceptance; grief is individual, not a fixed sequence.'],['CPA','Cognitive knowledge, psychomotor skills, affective attitudes.'],['CATS','Convulsions, arrhythmias, tetany, spasms/tingling: possible hypocalcemia findings.'],['3-2-1','Three medication label checks, two identifiers, one client at a time.']];
+ for(const [a,b] of mn){const d=document.createElement('details');d.style.margin='10px 0';const sm=document.createElement('summary');sm.textContent=a;const tx=document.createElement('p');tx.textContent=b;d.append(sm,tx);mem.append(d)}app.append(mem);
+ const log=novaPanel('🔍 Mistake Detective','Your self-reported reasons for missed practice questions. These are not automatically inferred diagnoses.');const counts=state.novaErrors||{};const seen=novaMistakeLabels.filter(x=>counts[x]);if(!seen.length){const msg=document.createElement('p');msg.textContent='No reasons logged yet. After a missed practice answer, choose what made it difficult.';log.append(msg)}else{for(const x of seen.sort((a,b)=>counts[b]-counts[a])){const row=document.createElement('p');row.textContent=x+' · '+counts[x];log.append(row)}}log.append(novaButton('Review missed questions',()=>start(bank.filter(q=>state.missed.includes(q.id)),false,'Comeback Challenge')));if(!state.missed.length)log.lastChild.disabled=true;app.append(log,novaButton('← Return to Fundamentals Quest',home));$('novaMsg').textContent='Let’s practice how to read the question, not just how to remember the answer.';
+}
+const novaBaseHome=home;home=function(){
+ novaBaseHome();const panel=novaPanel('🌟 NOVA Academy · Test-taking coach','Train your reading strategy, priority rules, delegation and math without leaving Fundamentals Quest.');const b=novaButton('Open NOVA Academy',novaAcademyHome);b.className='primary';panel.append(b);const first=app.querySelector('.panel');if(first)first.after(panel);else app.prepend(panel);
+};
+const novaBaseQuestion=question;question=function(){
+ novaBaseQuestion();if(!run||run.boss)return;const q=run.qs[run.i],k=NovaAcademy.classify(q),training=run.name.startsWith('NOVA Academy');
+ const a=$('answers');if(!a)return;
+ const d=document.createElement('details');d.className='panel';d.id='novaStrategy';d.open=training;d.style.borderColor='#b39aff';const sm=document.createElement('summary');sm.textContent='🔍 NOVA · Read, predict, compare';d.append(sm);
+ const rule=document.createElement('p');rule.textContent=NovaAcademy.rules[k][1];d.append(rule);
+ const checks=document.createElement('div');NovaAcademy.steps.forEach(([title,detail])=>{const label=document.createElement('label');label.style.cssText='display:block;margin:9px 0';const box=document.createElement('input');box.type='checkbox';label.append(box,' '+title+' — '+detail);checks.append(label)});d.append(checks);
+ if(training){a.hidden=true;const show=novaButton('I have predicted my answer — show choices',()=>{a.hidden=false;show.disabled=true;$('novaMsg').textContent='Now compare the options against your prediction.'});d.append(show)}a.before(d);
+};
+const novaBaseAnswer=answer;answer=function(v,b){
+ const g=run;if(!g||g.locked)return;novaBaseAnswer(v,b);if(g.boss||!g.history.length)return;const h=g.history[g.history.length-1];if(h.good)return;
+ const section=novaPanel('🔍 What made this question difficult?','Optional: choose one reason. NOVA saves it for your personal review.');const wrap=document.createElement('div');wrap.className='row';
+ for(const label of novaMistakeLabels){const button=novaButton(label,()=>{state.novaErrors??={};state.novaErrors[label]=(state.novaErrors[label]||0)+1;save();wrap.querySelectorAll('button').forEach(b=>b.disabled=true);const status=document.createElement('p');status.textContent='Saved: '+label+'. Every mistake is useful feedback.';section.append(status)});wrap.append(button)}section.append(wrap);$('next').before(section);
+};
+const novaBaseFinish=finish;finish=function(){
+ const g=run;novaBaseFinish();if(!g)return;const section=novaPanel('📊 NOVA’s strategy report','Question types are grouped by their wording; this is a study signal, not a diagnosis of why you missed an item.');
+ const groups={};for(const h of g.history){const k=NovaAcademy.classify(h.q);const t=groups[k]??={n:0,c:0};t.n++;if(h.good)t.c++}
+ for(const [k,t] of Object.entries(groups)){const p=document.createElement('p');p.textContent=NovaAcademy.rules[k][0]+' · '+t.c+'/'+t.n+' ('+Math.round(100*t.c/t.n)+'%)';section.append(p)}
+ const weak=Object.entries(groups).filter(([k,t])=>t.c<t.n).sort((a,b)=>a[1].c/a[1].n-b[1].c/b[1].n)[0];if(weak){const [k]=weak;section.append(novaButton('Train '+NovaAcademy.rules[k][0],()=>start(shuffle(bank.filter(q=>NovaAcademy.classify(q)===k)).slice(0,10),false,'NOVA Academy · '+NovaAcademy.rules[k][0])))}section.append(novaButton('Open NOVA Academy',novaAcademyHome));const first=app.querySelector('.panel');if(first)first.after(section);else app.prepend(section);
+};
+
 home();</script></body></html>
