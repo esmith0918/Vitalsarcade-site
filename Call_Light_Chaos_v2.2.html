@@ -439,6 +439,78 @@ body{background:radial-gradient(ellipse at top,#183944,#08151c 70%);color:#edf9f
 @keyframes crew21{from{translate:160% 0}}
 }
 @media(prefers-reduced-motion:reduce){.juice21 .level21{scale:1 .12}}
+/* Graphics and animation sprint (v2.2): interface motion, Beepzilla the IV pump, staff poses, rewards. Display only. */
+#beep21{position:absolute;right:6px;bottom:6px;width:46px;z-index:2;pointer-events:none;filter:drop-shadow(0 3px 4px #000a)}
+#beep21 svg{display:block;width:100%}
+#beep21 .say21b{position:absolute;right:70%;top:18%;background:#ffd166;color:#08151c;font:900 11px system-ui;padding:3px 7px;border-radius:9px 9px 2px 9px;white-space:nowrap;opacity:0}
+#beep21.alarm21b .eye21b,#beep21.alarm21b .smile21b{display:none}
+#beep21.alarm21b .lamp21b{fill:#ff6978}
+#beep21 .lamp21b{fill:#39f4a1}
+.tally21{display:inline-block;margin-left:8px;font-style:normal;font-weight:800;color:#08151c;background:#55c9f4;border-radius:8px;padding:2px 8px;font-size:12px}
+.badge21{position:relative;overflow:hidden;border-color:#ffd166;font-weight:800;color:#ffd166;font-size:17px}
+.burst21{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 50%,#ffd16655 0,#ffd16600 38%),radial-gradient(circle at 80% 30%,#39f4a133 0,#39f4a100 30%)}
+#sim21 button{transition:scale .09s ease-out,filter .12s}
+#sim21 button:active:not(:disabled){scale:.955;filter:brightness(1.25)}
+#sim21 .keys21 button.ok21{box-shadow:0 0 0 2px #39f4a1,0 0 14px #39f4a188}
+@media(max-width:680px){#beep21{width:27px;right:2px;bottom:2px}#beep21 .say21b{font-size:9px;padding:2px 4px}.badge21{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){
+/* scene and room transitions */
+#screen21>*:not(#pause21){animation:scene21 .3s ease-out both}
+#screen21>*:nth-child(2){animation-delay:.04s}#screen21>*:nth-child(3){animation-delay:.08s}#screen21>*:nth-child(4){animation-delay:.12s}#screen21>*:nth-child(n+5){animation-delay:.16s}
+@keyframes scene21{from{opacity:0;translate:0 10px}}
+#patient21>.read21,#patient21>.monitor21{animation:scene21 .22s ease-out both}
+/* room lights */
+#sim21 .rooms21 button i{animation:lamp21 3.6s ease-in-out infinite}
+#sim21 .rooms21 .calling21 i{animation:lampcall21 1.1s ease-in-out infinite}
+#sim21 .rooms21 .danger21 i{animation:lampcall21 .5s ease-in-out infinite}
+#sim21 .rooms21 .danger21{animation:nudge21 .9s ease-in-out infinite}
+@keyframes lamp21{50%{opacity:.55}}
+@keyframes lampcall21{50%{scale:1.45;box-shadow:0 0 10px currentColor}}
+@keyframes nudge21{0%,100%{translate:0 0}50%{translate:0 -2px}}
+/* alert: bounce in, then keep a quiet urgency pulse while critical */
+#alert21:not([hidden]){animation:alertin21 .5s cubic-bezier(.2,1.6,.4,1)}
+.hot21 #alert21:not([hidden]){animation:alertin21 .5s cubic-bezier(.2,1.6,.4,1),urgent21 1s ease-in-out .5s infinite}
+@keyframes alertin21{0%{scale:.9;opacity:0;translate:0 -8px}}
+@keyframes urgent21{50%{box-shadow:0 0 0 3px #ff697899}}
+/* action feedback */
+#sim21 .keys21 button.ok21{animation:ok21 .42s ease-out}
+@keyframes ok21{0%{scale:.94}45%{scale:1.05}100%{scale:1}}
+#sim21 #bar21 i{transition:width .9s linear}
+/* bed lowers as smoothly as it rises */
+.lower21{animation:lowerbed21 .52s ease-out}
+@keyframes lowerbed21{from{transform:rotate(48deg)}to{transform:rotate(0deg)}}
+/* Beepzilla */
+#beep21 .eye21b{transform-box:fill-box;transform-origin:center;animation:blink21 4.3s infinite}
+#beep21 .eye21b+.eye21b{animation-delay:.04s}
+@keyframes blink21{0%,93%,100%{scale:1 1}96%{scale:1 .1}}
+#beep21 .drop21b{animation:drip21 2.4s ease-in infinite}
+@keyframes drip21{0%{opacity:0;translate:0 0}15%{opacity:1}70%,100%{opacity:0;translate:0 9px}}
+#beep21.alarm21b .lamp21b{animation:alarm21 .5s steps(1) infinite}
+#beep21.talk21b{animation:beephop21 .5s cubic-bezier(.3,1.8,.5,1) 2}
+#beep21.talk21b .say21b{animation:beepsay21 1.9s ease-out both}
+@keyframes beephop21{50%{translate:0 -5px;rotate:-5deg}}
+@keyframes beepsay21{0%{opacity:0;scale:.3}12%{opacity:1;scale:1.15}20%,80%{opacity:1;scale:1}100%{opacity:0}}
+/* staff poses: hop, side-eye, double take. Long holds make the joke read. */
+.cameo21{transform-origin:50% 90%}
+.pose210{animation:hop21 .55s cubic-bezier(.3,1.7,.5,1)}
+.pose211{animation:sideeye21 1.9s ease-in-out}
+.pose212{animation:take21 1.1s ease-in-out}
+@keyframes hop21{0%{translate:0 14px;opacity:0}60%{translate:0 -6px}}
+@keyframes sideeye21{0%{rotate:0deg}18%,72%{rotate:-11deg;translate:-3px 0}86%{rotate:3deg}100%{rotate:0deg}}
+@keyframes take21{0%,100%{scale:1 1}20%{scale:1.08 .9}35%{scale:.94 1.1;translate:0 -4px}50%{scale:1}65%{rotate:6deg}80%{rotate:-4deg}}
+#banner21 em:not(:empty){display:inline-block;animation:prop21 1.2s cubic-bezier(.3,1.9,.4,1) both}
+@keyframes prop21{0%{scale:0;rotate:-40deg}30%{scale:0;rotate:-40deg}60%{scale:1.5;rotate:12deg}80%{scale:.92;rotate:-6deg}100%{scale:1;rotate:0deg}}
+/* debrief rewards */
+.badge21{animation:badge21 .8s cubic-bezier(.2,1.9,.4,1) .25s both}
+@keyframes badge21{0%{scale:.2;rotate:-8deg;opacity:0}60%{scale:1.08;rotate:2deg;opacity:1}}
+.burst21{animation:burst21 1.6s ease-out .5s both}
+@keyframes burst21{0%{opacity:0;scale:.4}30%{opacity:1}100%{opacity:.55;scale:1.6}}
+.checks21 span{animation:tick21 .32s cubic-bezier(.3,1.7,.5,1) both}
+.checks21 span:nth-child(1){animation-delay:.3s}.checks21 span:nth-child(2){animation-delay:.38s}.checks21 span:nth-child(3){animation-delay:.46s}.checks21 span:nth-child(4){animation-delay:.54s}.checks21 span:nth-child(5){animation-delay:.62s}.checks21 span:nth-child(6){animation-delay:.7s}.checks21 span:nth-child(7){animation-delay:.78s}.checks21 span:nth-child(n+8){animation-delay:.86s}
+@keyframes tick21{0%{scale:.3;opacity:0}}
+.tally21{animation:tick21 .4s cubic-bezier(.3,1.7,.5,1) 1s both}
+.praise21{animation:scene21 .4s ease-out 1.1s both}
+}
 </style></head>
 <body>
 <style>
@@ -2382,7 +2454,7 @@ function begin21(adult){
 }
 function open21(i){
  index21=i;const p=ward21.patients[i],d=W21.spec[p.kind];last21='';
- $('patient21').innerHTML='<div class="stage21"><div class="face21" id="face21"></div></div><div class="read21"><strong>'+PT[p.id][0]+'</strong> · '+d.title+'<div id="cue21"></div></div><div class="monitor21" id="mon21"></div><svg id="ecg21" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" hidden><path d="M0 15H96l6-3 6 3h10l4 5 7-19 6 21 5-7h14l8-5 8 5H300"/></svg><details class="orders21"><summary>Chart &amp; orders</summary><p>'+d.hx+' Risk · '+p.risk+'. '+d.order+'</p></details><div id="history21"></div><div id="jo21"></div><div id="lastRN21"></div><div id="fx21" aria-hidden="true"></div>';
+ $('patient21').innerHTML='<div class="stage21"><div class="face21" id="face21"></div>'+beepArt21+'</div><div class="read21"><strong>'+PT[p.id][0]+'</strong> · '+d.title+'<div id="cue21"></div></div><div class="monitor21" id="mon21"></div><svg id="ecg21" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" hidden><path d="M0 15H96l6-3 6 3h10l4 5 7-19 6 21 5-7h14l8-5 8 5H300"/></svg><details class="orders21"><summary>Chart &amp; orders</summary><p>'+d.hx+' Risk · '+p.risk+'. '+d.order+'</p></details><div id="history21"></div><div id="jo21"></div><div id="lastRN21"></div><div id="fx21" aria-hidden="true"></div>';
 
 
  const actions=[['assess','Assess ABCs'],['vitals','Cuff + SpO₂'],['safe','Low bed + lock'],['up','Raise backrest'],['rest','Recline safely'],['oxygen','Connect O₂'],...(d.point?[['test',d.point.label]]:[]),...(d.remedy?[['remedy',d.remedy.label]]:[]),['call','Urgent review'],['rapid','Rapid response'],['delegate','Jo · Get vitals'],['ack','Read report'],['recheck','Reassess patient']];
@@ -2404,9 +2476,9 @@ function paint21(){
  const d=W21.spec[p.kind];
  const key=mood+expr+p.pos+p.oxygen+p.safe+p.probe+!!p.remedy+!!p.remedyTeam+(p.doses||0);
  if(key!==last21){
- $('face21').dataset.mood=mood;$('face21').innerHTML=art21(p.id,expr)+'<div class="mood21">'+props21[mood]+'</div>'+equipment21(p)+'<span class="moodchip21">'+moodWord21[mood]+'</span><div class="gear21"><span>'+(p.pos==='up'?'Upright':p.pos==='edge'?'Sitting':'Reclined')+'</span>'+(p.safe?'<span>Locked</span>':'')+(p.oxygen?'<span>O₂ on</span>':'')+(p.remedy?'<span>'+(p.remedyTeam?d.remedy.teamChip:d.remedy.chip)+(p.doses>1?' ×'+p.doses:'')+'</span>':'')+'</div>';last21=key
+ $('face21').dataset.mood=mood;$('face21').innerHTML=art21(p.id,expr)+'<div class="mood21">'+props21[mood]+'</div>'+bed21(p)+'<span class="moodchip21">'+moodWord21[mood]+'</span><div class="gear21"><span>'+(p.pos==='up'?'Upright':p.pos==='edge'?'Sitting':'Reclined')+'</span>'+(p.safe?'<span>Locked</span>':'')+(p.oxygen?'<span>O₂ on</span>':'')+(p.remedy?'<span>'+(p.remedyTeam?d.remedy.teamChip:d.remedy.chip)+(p.doses>1?' ×'+p.doses:'')+'</span>':'')+'</div>';last21=key
  }
- team21(p);ecg21(p);el21('cue21',W21.cue(s,p));el21('lastRN21',p.finding&&p.finding!==p.status?p.finding:'');
+ team21(p);ecg21(p);beepz21(p);el21('cue21',W21.cue(s,p));el21('lastRN21',p.finding&&p.finding!==p.status?p.finding:'');
  const v=p.v,m=p.last,age=m?s.t-m.t:0;
  const j=p.jo;
  el21('jo21',p.report&&j?'Jo at '+time21(j.t)+' · HR '+j.hr+' · RR '+j.rr+' · SpO₂ '+j.sat+'% · BP '+j.bp+'/'+j.dia+(W21.active(s,p)?' · Pre-change values. Recheck now.':''):'');
@@ -2427,8 +2499,8 @@ function paint21(){
  $('bar21').hidden=!remaining;$('bar21').firstChild.style.width=(100-remaining*100/6)+'%';
  el21('do21recheck',remaining?'Reassess · trend in '+remaining+'s':'Reassess patient');
  const c=s.comic,quip=W21.canJoke(s)&&c.text,stamp=quip?c.turn:'quiet';
- if(stamp!==said21){said21=stamp;$('banner21').hidden=!quip;
- $('banner21').innerHTML=quip?'<div class="cameo21">'+actor21(c.actor)+'</div><div><b>'+cast21[c.actor][0]+' · '+(c.head||cast21[c.actor][1])+'</b><br>'+c.text+'</div><em>'+c.prop+'</em><button class="chat21" data-do="reply" aria-label="Hear more from this character">↪</button>':'<strong>Clinical channel · '+(em?'Urgent support':'Care in progress')+'</strong>'
+ if(stamp!==said21){said21=stamp;beepSay21(!!quip);$('banner21').hidden=!quip;
+ $('banner21').innerHTML=quip?'<div class="cameo21 pose21'+(c.turn%3)+'">'+actor21(c.actor)+'</div><div><b>'+cast21[c.actor][0]+' · '+(c.head||cast21[c.actor][1])+'</b><br>'+c.text+'</div><em>'+c.prop+'</em><button class="chat21" data-do="reply" aria-label="Hear more from this character">↪</button>':'<strong>Clinical channel · '+(em?'Urgent support':'Care in progress')+'</strong>'
  }
 }
 
@@ -2445,10 +2517,10 @@ function finish21(){
  const s=ward21;W21.stop(s);
  const badges=Sitcom21.awards(s);
  surface.innerHTML=top21('Clinical debrief','brief','Rounds')+'<p>'+time21(s.t)+' elapsed · '+(s.t<s.len?'Early handoff':'Shift complete')+' · Care continues with the next team.</p>'+
- (badges.length?'<div class="paper21">★ '+badges.join(' · ')+'</div>':'')+
+ (badges.length?'<div class="paper21 badge21"><i class="burst21"></i>★ '+badges.join(' · ')+'</div>':'')+
  s.patients.map(p=>{
  const r=W21.report(s,p);
- return '<article class="handoff21"><h3>'+p.room+' · '+PT[p.id][0]+'</h3><strong>'+r.state+'</strong><p>'+W21.spec[p.kind].why+'</p>'+
+ return '<article class="handoff21"><h3>'+p.room+' · '+PT[p.id][0]+'</h3><strong>'+r.state+'</strong><em class="tally21">'+r.checks.filter(x=>x[1]).length+' of '+r.checks.length+' care steps</em><p>'+W21.spec[p.kind].why+'</p>'+
  '<div class="checks21">'+r.checks.map(([k,b])=>'<span class="'+(b?'did21':'')+'">'+(b?'✓ ':'○ ')+k+'</span>').join('')+'</div>'+
  r.praise.map(t=>'<p class="praise21">★ '+t+'</p>').join('')+
  (p.fallRisk?'<p>Unsecured bedside during dizziness. Prepare the bed and call light before mobility and remain available to assist.</p>':'')+
@@ -2535,8 +2607,23 @@ function fx21(kind,text){
  if(kind==='juice')[0,330,660].forEach(d=>setTimeout(()=>beep(250,.09,'triangle'),300+d));
  if(kind==='team')[0,140,280].forEach((d,i)=>setTimeout(()=>beep(660+i*110,.1,'square'),d))
 }
+// Beepzilla, the IV pump with opinions. Decorative: blinks and drips, says BEEP
+// when a new line lands, and turns into a plain alarm light (no face) while the
+// patient in this room is critical.
+const beepArt21='<div id="beep21" aria-hidden="true"><b class="say21b">BEEP!</b><svg viewBox="0 0 46 80"><path d="M23 2v74M12 76h22" stroke="#9fb7c8" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M15 6h16l-2 16a6 6 0 0 1-12 0z" fill="#bfe9ff" stroke="#08151c" stroke-width="2"/><circle class="drop21b" cx="23" cy="29" r="2" fill="#55c9f4"/><rect x="7" y="38" width="32" height="26" rx="6" fill="#143b52" stroke="#55c9f4" stroke-width="2"/><circle class="eye21b" cx="17" cy="48" r="3.2" fill="#fff"/><circle class="eye21b" cx="29" cy="48" r="3.2" fill="#fff"/><path class="smile21b" d="M18 56q5 4 10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle class="lamp21b" cx="35" cy="42" r="2.4"/></svg></div>';
+const bedWas21={};
+function bed21(p){
+ const up=p.pos==='up'||p.pos==='edge',key=ward21.rec.seed+':'+p.i,lowering=bedWas21[key]===true&&!up;bedWas21[key]=up;
+ return equipment21(p).replace('pivot21 ','pivot21 '+(lowering?'lower21':''))
+}
+function beepz21(p){const n=$('beep21');if(n)n.classList.toggle('alarm21b',!!p.critical)}
+function beepSay21(on){
+ const n=$('beep21');if(!n)return;n.classList.remove('talk21b');
+ if(on&&!W21.red(ward21)){void n.offsetWidth;n.classList.add('talk21b')}
+}
 // Called after an action: the equipment effect and any short reaction.
 function afterAct21(p,k,was){
+ const btn=$('do21'+k);if(btn&&!/blocked|already|No /.test(p.status)){btn.classList.remove('ok21');void btn.offsetWidth;btn.classList.add('ok21');setTimeout(()=>btn.classList.remove('ok21'),450)}
  const d=W21.spec[p.kind];
  if(k==='test'&&d.point&&p.point&&p.point.t===ward21.t)fx21(d.point.fx||'meter',p.point.v);
  if(k==='remedy'&&d.remedy&&(p.doses||0)>was.doses)fx21(d.remedy.fx||'juice');
