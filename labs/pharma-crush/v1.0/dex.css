@@ -1,0 +1,33 @@
+.dexBar{display:flex;gap:8px;margin:10px 0}
+.dexBar button,#dex button,#dex input{font:700 14px system-ui;min-height:44px;border-radius:14px;border:1px solid #9185ef;background:#43339a;color:white;padding:9px 12px;cursor:pointer}
+.dexBar button:first-child,#dex #simulate,#inspectMed[aria-pressed=true]{background:linear-gradient(#87ffe5,#29dfc6);color:#171358;flex:1;border-color:#caffed}
+#dex{margin:auto;padding:0;width:min(94vw,510px);max-height:90dvh;border-radius:24px;border:2px solid #aaa0ff;background:linear-gradient(140deg,#362987,#181451);color:white;font:15px/1.45 system-ui;overscroll-behavior:contain}
+#dex::backdrop{background:#0e083bc9;backdrop-filter:blur(4px)}
+#dex header{position:sticky;top:0;z-index:3;background:#342584;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;font-size:22px;color:#ffed68}
+#dex section{padding:10px 18px 20px}
+#dex input{width:100%;background:white;color:#21164e;font-size:16px;margin:6px 0 12px;cursor:text}
+#dexList:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:6px;max-height:38dvh;overflow:auto}
+#dexList button{border-left:5px solid var(--tone);text-align:left}
+#dexList span{float:right;color:var(--tone);font-size:11px}
+#dex button:hover{filter:brightness(1.2)}
+#dex h2{margin:8px 0 0;font:700 36px Capsule;color:var(--tone);text-transform:capitalize}
+#dex h3,#dex p{margin:6px 0 12px}
+#dex a{color:#83ffef;font-size:13px;text-decoration:underline}
+#mini{margin:10px 0;text-align:center;background:#171044;border-radius:18px;overflow:hidden}
+#mini strong{display:block;padding:8px;color:var(--tone)}
+#mini svg{display:block;width:100%;max-height:136px}
+#mini .wallA,#mini .wallB,#mini .product{transition:transform 1s,opacity 1s}
+#mini.active .wallA{transform:translateY(-20px)}#mini.active .wallB{transform:translateY(20px)}#mini.active .product{opacity:0}
+#mini .pulse{transform-origin:center;animation:beatDex .72s infinite}#mini.active .pulse{animation-duration:1.35s}
+@keyframes beatDex{20%{transform:scale(1.12)}40%{transform:scale(.98)}}
+#mini .cell{animation:flowDex 1.6s linear infinite}
+@keyframes flowDex{to{transform:translateX(76px)}}
+#dex #simulate,#dex #pairShortcut{width:100%;margin:5px 0}
+#dex .safety,#dex details{background:#211958;border-radius:15px;padding:12px;margin:10px 0}
+#dex .safety b,#dex summary,#dexExample b{color:#ffe575;font-weight:bold;cursor:pointer}
+#dexChoices button{width:100%;margin:6px 0}
+#dex small{color:#dfdeff;display:block;font-size:12px}
+#dex #allMeds{float:right;font-size:12px}
+@media(max-width:450px){#dex #allMeds{float:none}.dexBar button{font-size:12px;padding:6px}}
+@media(prefers-reduced-motion:reduce){#mini *{animation:none!important;transition:none!important}}
+html[data-motion=reduced] #mini *{animation:none!important;transition:none!important}

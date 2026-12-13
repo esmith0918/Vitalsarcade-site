@@ -1,0 +1,20 @@
+#dex #formLaunch{width:100%;background:linear-gradient(#ffe987,#ffbb34);color:#361758;margin-bottom:10px}
+#formPanel p,#formPanel h2{margin:9px 0}#types{display:flex;gap:4px}#dex #types button{flex:1;padding:4px;font-size:13px}
+#dex #types [aria-pressed=true]{background:#60ffdc;color:#201750}
+#model{text-align:center;padding:12px 0;background:radial-gradient(ellipse,#5131ac,#130e39);border-radius:18px;margin-top:10px;overflow:hidden}
+#shell{height:69px;width:146px;position:relative;margin:16px auto;filter:drop-shadow(0 6px 4px #0c063e)}
+#shell i{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:45px;background:linear-gradient(#ffffffb0,transparent 40%,#29074b44),#ffcc49;box-shadow:inset 0 3px #fff8,inset 0 -6px #7c226033;transition:transform .45s}
+#shell i+i{display:none}
+.Capsule #shell i{width:52%;border-radius:45px 6px 6px 45px;background-color:#ff5089}
+.Capsule #shell i+i{display:block;left:49%;border-radius:6px 45px 45px 6px;background-color:#30e9dc}
+.Capsule.cutaway #shell i:first-child{transform:translateX(-44%)}
+.Capsule.cutaway #shell i+i{transform:translateX(44%)}
+#beads{opacity:0;transition:opacity .35s;position:absolute;inset:10px;border-radius:35px;background:#39205c;display:grid;grid-template-columns:repeat(8,1fr);padding:6px 12px;gap:2px}
+#beads:empty{background:radial-gradient(#fff5d1 1px,#e19c4a 2px);background-size:5px 5px}
+#beads span{background:radial-gradient(circle at 30% 30%,white,#ffd344 60%,#b34421);border-radius:50%}
+.cutaway #beads{opacity:1}.Capsule.cutaway #beads{inset:10px 16px}
+#dex #clockForm{padding:0;margin:0;accent-color:#62ffe4}
+.track{font-size:13px;padding:5px 8px;border:1px solid transparent;border-radius:10px}.track.chosen{border-color:#fff9}
+.track div{height:10px;background:#130f39;border-radius:12px;margin-top:4px}.track i{display:block;height:100%;background:#ffca4c;border-radius:12px}.track+.track i{background:#62ffe4}
+@media(prefers-reduced-motion:reduce){#shell i,#beads{transition:none}}
+html[data-motion=reduced] #shell i,html[data-motion=reduced] #beads{transition:none} #dex section[hidden]{display:none}

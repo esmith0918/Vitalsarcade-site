@@ -123,7 +123,7 @@ async function tutorialMatch() {
     write(saveKeys.tutorial, 1); state.tutorial = 0; state.playing = false; prepareStage();
     $('play').textContent = 'Start the campaign →';
     message('You have got the flow! Match classes for connections. Cascades and row sweeps build your score.');
-    sound(3, 'win'); $('play').focus({ preventScroll: true });
+    partyShower($('welcome'),38); $('welcome').querySelector('strong').textContent='Practice complete!'; sound(3, 'win'); $('play').focus({ preventScroll: true });
   } else setPracticeStep(correct ? step + 1 : step);
 }
 $('skipTutorial').onclick = () => {

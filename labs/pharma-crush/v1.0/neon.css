@@ -1,0 +1,27 @@
+#welcome:not([hidden])+.intro{display:none}
+#welcome:not([hidden]){display:grid;grid-template-columns:minmax(0,1.95fr) minmax(255px,1fr);position:relative;inset:auto;z-index:auto;margin:22px 0 28px;border:2px solid #c2abff;border-radius:28px;overflow:hidden;align-items:stretch;justify-items:stretch;background:radial-gradient(ellipse at 100% 3%,#cc209b,transparent 44%),linear-gradient(135deg,#192aa6,#461497 70%,#20208a);box-shadow:0 5px 0 #421395,0 11px 24px #26075577,0 0 24px #5eefff66}
+.coverStage{position:relative;align-self:center;margin:0;isolation:isolate}
+.coverStage .boxArt{width:100%;margin:0;border-radius:0}
+.coverStage i{position:absolute;color:white;line-height:1;font-size:clamp(20px,3vw,44px);font-style:normal;text-shadow:0 0 8px gold,0 0 17px #ff8811;animation:twinkleStar 2.6s ease-in-out infinite;top:51%;left:64%}
+.coverStage i+i{top:41%;left:87%;animation-delay:-.9s}
+.coverStage i:last-child{top:25%;left:14%;animation-delay:-1.8s}
+@keyframes twinkleStar{0%,65%,100%{transform:rotate(0) scale(.1);opacity:0}32%{transform:rotate(95deg) scale(1.16);opacity:1}}
+#welcome>div{width:100%;max-width:none;display:flex;flex-direction:column;justify-content:center;align-items:center;border:0;background:none;box-shadow:none;padding:18px}
+#welcome strong{font:700 clamp(31px,3.5vw,48px)/1 Capsule;color:#fff777;text-shadow:0 3px #b42769,0 5px #44115a}
+#welcome p{font:600 15px/1.45 system-ui;margin:12px 0 20px}
+.beatLine{width:78%;max-width:238px;fill:none;stroke:#91ffff;stroke-width:3;filter:drop-shadow(0 0 4px cyan);margin-bottom:10px}
+.beatLine path{stroke-dasharray:350 45;animation:beatTrail 3s linear infinite}
+@keyframes beatTrail{to{stroke-dashoffset:-395}}
+#welcome #play,#heroDex{width:100%;max-width:288px;min-height:48px;font:800 16px system-ui;border-radius:40px;cursor:pointer}
+#welcome #play{background:linear-gradient(#fff994,#ffd51e 48%,#ffa811);border:2px solid #fff695;box-shadow:inset 0 4px #fff8,0 5px #e15b17,0 9px 14px #20073680;position:relative;overflow:hidden}
+#welcome #play:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fff8,transparent 60%);animation:shineDex 4s infinite;pointer-events:none}
+@keyframes shineDex{0%,64%{transform:translateX(-110%)}96%,100%{transform:translateX(110%)}}
+#heroDex{margin-top:15px;border:1px solid #75fff5;color:#a3fff6;background:#221569;font-size:14px}
+#welcome button:hover{filter:brightness(1.12)}
+.playfield{background:radial-gradient(ellipse at 90% 0,#9b1bc5,transparent 58%),linear-gradient(145deg,#2023a8,#290956 62%,#6218bb);box-shadow:inset 0 0 15px #cd6cff,0 4px #750bc7,0 0 18px #55d9ff85}
+.board .tile.matching,.board .tile.hint{border-color:#fffbb0;box-shadow:0 0 0 2px #fff,0 0 0 4px #ffb415,0 0 21px 6px #ffbe13,inset 0 2px white;outline:none}
+.board .tile.matching .drugname strong{animation:none;text-shadow:none}
+.board .tile:not(.recall):not(.matching){background-image:radial-gradient(ellipse at 22% 7%,#ffffffe0,transparent 25%),linear-gradient(#fff6,transparent 40%,transparent 72%,#3d004338),linear-gradient(90deg,#fff2 49%,transparent 51%)}
+@media(max-width:780px){#welcome:not([hidden]){grid-template-columns:1fr;margin:14px auto 20px;max-width:530px}#welcome>div{padding:14px 16px 20px}.beatLine{display:none}#welcome p{font-size:13px;margin:7px 0 12px}#welcome strong{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.coverStage i,.beatLine path,#welcome #play:after{animation:none;opacity:0}.beatLine path{opacity:1}}
+html[data-motion=reduced] .coverStage i,html[data-motion=reduced] #welcome #play:after{animation:none;opacity:0}html[data-motion=reduced] .beatLine path{animation:none}

@@ -18,6 +18,8 @@ const paint = {
   'beta-blockers': { ink: '#176494', border: '#5db0de', short: 'BETA' },
   statins: { ink: '#b13151', border: '#e27790', short: 'STAT' }
 };
+const tones = {'ace-inhibitors':['#23f1b0','#003b32'],arb:['#c28aff','#330853'],'dhp-ccb':['#ffba23','#521d03'],'beta-blockers':['#32d9ff','#002859'],statins:['#ff779e','#51092b']};
+for(const [id,[color,ink]] of Object.entries(tones)){Object.assign(paint[id],{border:color,ink});classes.set(id,{...classes.get(id),color});}
 const responses = {
   'ace-inhibitors': { title: 'Blood vessels relax.', detail: 'Less angiotensin II is formed.', shape: 'vessel', source: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f22bfb4d-dda6-4c7f-a485-cfb7710ef3de' },
   arb: { title: 'Blood vessels relax.', detail: 'Angiotensin II’s AT1 receptors are blocked.', shape: 'vessel', source: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9949448f-c3b9-44ee-94ed-c1aca8c90f39' },
@@ -244,9 +246,9 @@ function sound(chain = 1, kind = 'match') {
     audio ||= new (window.AudioContext || window.webkitAudioContext)();
     if (audio.state === 'suspended') audio.resume().catch(() => {});
     const start = audio.currentTime, base = kind === 'invalid' ? 150 : 330 * Math.pow(2, Math.min(chain - 1, 7) / 12);
-    const notes = kind === 'win' ? [1, 1.25, 1.5, 2] : kind === 'goal' ? [1, 1.5, 2] : kind === 'invalid' ? [1, .85] : [1, 1.25, 1.5];
+    const notes = kind === 'win' ? [1,1.25,1.5,2,1.875,2.5,3] : kind === 'goal' ? [1, 1.5, 2] : kind === 'invalid' ? [1, .85] : [1, 1.25, 1.5];
     notes.forEach((ratio, i) => {
-      const oscillator = audio.createOscillator(), gain = audio.createGain(), at = start + i * .065 + (kind === 'goal' ? .12 : 0);
+      const oscillator = audio.createOscillator(), gain = audio.createGain(), at = start + i * (kind === 'win' ? .095 : .065) + (kind === 'goal' ? .12 : 0);
       oscillator.type = kind === 'invalid' ? 'sine' : 'triangle'; oscillator.frequency.value = base * ratio;
       gain.gain.setValueAtTime(0, at); gain.gain.linearRampToValueAtTime(.045, at + .008);
       gain.gain.exponentialRampToValueAtTime(.0001, at + .25);
@@ -323,6 +325,7 @@ function animateElement(el, frames, options) {
 function bursts(indices, points, chain, bonus = []) {
   const bounds = $('playfield').getBoundingClientRect();
   const centers = indices.map(i => { const r = tileAt(i).getBoundingClientRect(); return { x: r.x - bounds.x + r.width / 2, y: r.y - bounds.y + r.height / 2, color: bonus.includes(i) ? '#ffd166' : classes.get(state.board[i].classId).color }; });
+  matchShow(chain,indices.length,bonus.length);
   const center = centers[Math.floor(centers.length / 2)];
   if (!state.reduced) for (const c of centers.slice(0, 8)) for (let i = 0; i < 7; i++) {
     const el = document.createElement('i'); el.className = 'particle'; el.style.setProperty('--p', c.color);
@@ -331,7 +334,7 @@ function bursts(indices, points, chain, bonus = []) {
     const animation = animateElement(el, [{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(angle) * distance}px,${Math.sin(angle) * distance + 16}px) rotate(160deg) scale(.1)`, opacity: 0 }], { duration: 540, easing: 'cubic-bezier(.1,.65,.3,1)', fill: 'forwards' });
     animation?.finished.catch(() => {}).finally(() => el.remove());
   }
-  const el = document.createElement('span'); el.className = 'score-popup'; el.textContent = '+' + points.toLocaleString();
+  const el = document.createElement('span'); el.className = 'score-popup'; el.textContent = (chain>1?'×'+chain+'  ':'')+'+'+points.toLocaleString();
   el.style.left = Math.max(55, Math.min(bounds.width - 75, center.x)) + 'px'; el.style.top = center.y + 'px';
   el.style.transform = 'translate(-50%,-50%)'; $('fx').append(el);
   if (state.reduced) setTimeout(() => el.remove(), 400);
@@ -363,6 +366,8 @@ function animateRowSweeps(rows) {
 }
 
 function prepareStage() {
+  document.querySelector('#welcome strong').textContent='Find your flow.';
+  document.querySelectorAll('.partyRain').forEach(el=>el.remove());
   state.progress = stage().goals.map(() => 0); state.score = 0; state.moves = stage().moves;
   state.charge = 0; state.hints = 3; state.scans = 2; state.best = read(bestKey());
   state.selected = -1; state.marked = []; state.hits = []; state.bonusHits = []; state.focusIndex = 0; state.won = false;
@@ -416,6 +421,7 @@ function finish() {
   renderCampaignSummary();
   render();
   message(state.won ? 'Stage cleared! Your stars and next stage are saved.' : 'No moves left. Your best score is saved.');
+  winShow(earned);
   $('result').focus({ preventScroll: true });
   $('result').scrollIntoView({ behavior: state.reduced ? 'instant' : 'smooth', block: 'nearest' });
 }
@@ -492,6 +498,7 @@ async function move(a, b) {
   }
 }
 function tap(index) {
+  if(state.playing&&!state.busy&&!state.paused&&window.inspectPharmaTile?.(index))return;
   if (!state.playing || state.busy || state.paused) return;
   state.focusIndex = index;
   if (state.selected === index) state.selected = -1;
@@ -514,6 +521,7 @@ $('board').addEventListener('pointerup', e => {
   if ($('board').hasPointerCapture?.(e.pointerId)) $('board').releasePointerCapture(e.pointerId);
   const dx = e.clientX - g.x, dy = e.clientY - g.y;
   if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) { lastSwipe = performance.now(); tap(g.index); return; }
+  if($('inspectMed').getAttribute("aria-pressed")==="true"){lastSwipe=performance.now();return;}
   const neighbor = g.index + (Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : 4 * Math.sign(dy));
   lastSwipe = performance.now(); void move(g.index, neighbor);
 });
