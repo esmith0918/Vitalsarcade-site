@@ -1480,19 +1480,54 @@ function hallway(r){
 }
 function home(){
  if(isCare&&(location.hash==='#library'||location.hash==='#today'||location.hash==='#journey'||location.hash==='#courses'||location.hash.startsWith('#course-')))try{history.replaceState(null,'',location.pathname+location.search)}catch{}
- const r=store.run
- show('<header>🔔 Call Light Chaos '+button('courses','Courses ▾','dark')+'</header><div class="hero">'+skyline()+'<div class="duo"><div class="face"></div><div class="dennis"><div class="face"></div></div>'+beep()+'</div><h1>'+esc(course.title)+'</h1><p>'+all.length+' scenarios · '+new Set(pack.bank.map(q=>q.topic)).size+' topics · Night shift</p></div>'+
- xpCard()+todayLink()+(isCare?nightEntry():'')+button('hub','<span>✎</span><div>Study Hub<small>Topics, drills & randomized exams</small></div><i>›</i>','hubEntry')+materialLink()+shelfLink()+
- (store.lastReport||r?.complete?button('last','View last Shift Report','dark'):'')+
+ // Home layout (Dec 15): one main start card, then Today/Trouble, Play, Study, and a More drawer. Every earlier action is still here.
+ const r=store.run,p=player(),lvl=level(p.xp),topicCount=new Set(pack.bank.map(q=>q.topic)).size
+ const unseen=all.filter(id=>!store.seen.includes(id)).length,trouble=store.missed.filter(id=>all.includes(id)).length
+ const sizes=Object.entries(modes).filter(([m])=>!['Who first?','All scenarios'].includes(m))
+ const cy=store.cycle?.day===localDay()?store.cycle:{},done=[dailyResult?.day===localDay(),!!cy.round,!trouble||!!cy.practice]
+ const step=(n,ok)=>'<span class="h2n'+(ok?' ok':'')+'" aria-label="Step '+n+(ok?', done':'')+'">'+(ok?'✓':n)+'</span>'
+ const play=[
+  priority.length&&modes['Who first?']?['start:Who first?','Who first?',priority.length+' priority calls'+(store.best['Who first?']!=null?' · Best '+store.best['Who first?']:'')]:null,
+  isCare?['challenge','Night Shift',(store.challenge&&!store.challenge.complete?'Resume · '+(store.challenge.at+Number(!!store.challenge.first))+' of 15':'3 shifts · bonus XP')]:null,
+  isCare&&pack.stories?.length?['stories','Patient Stories',pack.stories.length+' patients in order']:null,
+  isCare?['hall','Night hallway','9 calls with Jo']:null
+ ].filter(Boolean)
+ show('<header>🔔 Call Light Chaos '+button('courses','Courses ▾','dark')+'</header>'+
+ castBanner()+
+ '<div class="h2course"><div><h1>'+esc(course.title)+'</h1><small>'+all.length+' cases · '+topicCount+' topics · '+store.seen.filter(id=>all.includes(id)).length+' tried</small></div>'+
+ button('locker','<b>Lv '+lvl+' · '+p.xp+' XP</b><i><u style="width:'+p.xp%100+'%"></u></i>','h2lvl')+'</div>'+
  (r&&!r.complete?button('resume','Resume '+esc(r.mode)+' · '+(r.at+1)+' of '+r.ids.length,'gold'):'')+
- (isCare?button('beta','<span aria-hidden="true">✦</span><div>Try the latest ten<small>Private beta · Phyllis through Keisha</small></div><i>›</i>','demoStart')+
- button('demo','<span aria-hidden="true">✦</span><div>Bedside preview<small>All 20 bedside visits</small></div><i>›</i>','demoStart')+
- button('hall','<span aria-hidden="true">☾</span><div>Night hallway<small>9 calls · Jo’s nurses’ station</small></div><i>›</i>','hallstart')+storiesLink():'')+
- '<div class="rowlabel"><b>Choose a round</b><small>'+store.seen.length+' of '+all.length+' tried</small></div>'+
- Object.entries(modes).map(([mode,n])=>button('start:'+mode,'<span>'+n+'</span><div>'+mode+'<small>'+({'Who first?':'Four patients per decision','All scenarios':isCare?'In order, starting with Lorraine':'In course order'}[mode]||'Mixed scenarios')+(store.best[mode]!=null?' · Best '+store.best[mode]+'/'+n:'')+'</small></div><i>›</i>')).join('')+
- (store.missed.length?button('start:Practice','Practice missed · '+store.missed.length,'dark'):'')+
- journeyLink()+button('dashboard','My progress & achievements','dark')+soundControl()+(isCare?button('gallery','Meet the cast · '+(Object.keys(pack.atlas).length+2),'dark'):'')+button('motion','Game motion · '+(store.still?'Off':'On'),'dark')+
- '<details><summary>Find a scenario</summary><label>Case<select id="case">'+pack.bank.map(q=>'<option value="'+q.id+'">'+q.id+' · '+esc(q.patients[0].name)+' · '+esc(q.topic)+'</option>').join('')+'</select></label>'+button('browse','Open scenario','gold')+'</details>')
+ '<div class="rowlabel h2cycle"><b>Today’s cycle</b><small>'+done.filter(Boolean).length+' of 3 done</small></div>'+
+ button('today',step(1,done[0])+'<div><strong>Today’s set</strong><small>'+(done[0]?'Done · '+dailyResult.score+'/'+dailyResult.plan.length+' first try':Math.min(5,all.length)+' cases picked for you')+'</small></div><i>›</i>','h2step h2today')+
+ (sizes.length?'<section class="h2start"><div class="h2head">'+step(2,done[1])+'<div><strong>Start a shift</strong><p>'+(unseen?'<span class="h2new">'+unseen+' new</span>':'<span class="h2new">All seen</span>')+(trouble?'<span class="h2tr">'+trouble+' trouble</span>':'')+' mixed in</p></div></div><div class="h2sizes">'+
+  sizes.map(([m,n])=>button('start:'+m,'<b>'+n+'</b><small>'+m.replace(' Round','')+'</small>'+(store.best[m]!=null?'<small class="h2best">Best '+store.best[m]+'</small>':''),'h2size')).join('')+'</div></section>':'')+
+ (trouble?button('start:Practice',step(3,done[2])+'<div><strong>Trouble cases · '+trouble+'</strong><small>Clear each with 2 right in a row</small></div><i>›</i>','h2step h2trouble'):'<div class="h2step h2trouble h2none">'+step(3,true)+'<div><strong>Trouble cases</strong><small>None right now</small></div></div>')+
+ (play.length?'<h2 class="h2label">Play</h2><div class="h2grid">'+play.map(([a,t,sub])=>button(a,'<strong>'+t+'</strong><small>'+sub+'</small>','h2play')).join('')+'</div>':'')+
+ '<h2 class="h2label">Study</h2><div class="h2list">'+button('hub','<strong>Study Hub</strong><small>topics, drills, exams ›</small>','h2row')+button('materials','<strong>Study Library</strong><small>documents ›</small>','h2row')+button('study','<strong>Saved cases</strong><small>'+shelf.length+' saved ›</small>','h2row')+'</div>'+
+ '<details class="h2more"><summary>More</summary>'+
+  (store.lastReport||r?.complete?button('last','View last Shift Report','dark'):'')+
+  (modes['All scenarios']?button('start:All scenarios','All '+all.length+' scenarios in order'+(isCare?' · starts with Lorraine':''),'dark'):'')+
+  '<label>Find a scenario<select id="case">'+pack.bank.map(q=>'<option value="'+q.id+'">'+q.id+' · '+esc(q.patients[0].name)+' · '+esc(q.topic)+'</option>').join('')+'</select></label>'+button('browse','Open scenario','gold')+
+  (isCare?button('beta','Try the latest ten · private beta','dark')+button('demo','Bedside preview · all 20 visits','dark'):'')+
+  journeyLink()+button('dashboard','My progress & achievements','dark')+(isCare?button('gallery','Meet the cast · '+(Object.keys(pack.atlas).length+2),'dark'):'')+
+  soundControl()+button('motion','Game motion · '+(store.still?'Off':'On'),'dark')+
+ '</details>')
+}
+function cycleToday(){if(store.cycle?.day!==localDay())store.cycle={day:localDay()};return store.cycle}
+// Banner: five illustrated patients from this course, a new group each day.
+function castBanner(){
+ const seenKeys=new Set(),cast=[]
+ for(const id of shuffle(all,String(localDay()).split('').reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261))){
+  const q=M.byId(id),entry=pack.byId[id]
+  for(const p of q.patients){
+   const key=entry?.patients.find(x=>x.patientId===p.id)?.characterKey
+   if(!key||key==='unknown-male'||!pack.atlas?.[key]||seenKeys.has(key)||!(p.age>=18))continue
+   seenKeys.add(key);cast.push([q,p]);break
+  }
+  if(cast.length===5)break
+ }
+ if(cast.length<3)return '<div class="hero">'+skyline()+'<div class="duo"><div class="face"></div><div class="dennis"><div class="face"></div></div>'+beep()+'</div></div>'
+ return '<div class="h2banner">'+skyline()+'<div class="h2cast">'+cast.map(([q,p],i)=>'<div class="h2face" style="--i:'+i+'">'+portrait(q,p,'neutral')+'</div>').join('')+'</div>'+beep()+'</div>'
 }
 // Patient Stories (December 14): the same patient across several calls, always in order.
 function storiesLink(){return pack.stories?.length?button('stories','<span aria-hidden="true">❖</span><div>Patient Stories<small>'+pack.stories.length+' patients · Each call picks up where the last one ended</small></div><i>›</i>','hallstart'):''}
@@ -1510,9 +1545,31 @@ function shuffle(a,seed){
  for(let i=v.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=Math.floor(seed/4294967296*(i+1));[v[i],v[j]]=[v[j],v[i]]}
  return v
 }
+// Trouble cases (Dec 15): a miss stays on the list until it is answered right on the first try twice in a row.
+const CLEAR_AFTER=2
+function troubleList(){
+ const t=(store.trouble??={})
+ for(const id of store.missed)t[id]??={miss:1,streak:0}
+ return t
+}
+function track(id,right){
+ const t=troubleList(),c=t[id]
+ if(!right){t[id]={miss:(c?.miss||0)+1,streak:0};store.missed=store.missed.filter(x=>x!==id);store.missed.push(id);return}
+ if(!c||!store.missed.includes(id))return
+ c.streak++
+ if(c.streak>=CLEAR_AFTER)store.missed=store.missed.filter(x=>x!==id)
+}
+// Rounds: about 1 in 5 from trouble cases, then cases not seen yet, then the rest. Order is shuffled.
+function pickRound(pool,n,seed){
+ const trouble=shuffle(store.missed.filter(id=>pool.includes(id)),seed)
+ const unseen=shuffle(pool.filter(id=>!store.seen.includes(id)&&!store.missed.includes(id)),seed^0x9e3779b9)
+ const rest=shuffle(pool.filter(id=>store.seen.includes(id)&&!store.missed.includes(id)),seed^0x85ebca6b)
+ const k=Math.min(trouble.length,Math.ceil(n/5))
+ return shuffle([...trouble.slice(0,k),...unseen,...trouble.slice(k),...rest].slice(0,n),seed^0xc2b2ae35)
+}
 function start(mode,id,custom,story){
  const seed=crypto.getRandomValues(new Uint32Array(1))[0]
- const ids=story?story.ids.slice():custom?shuffle(custom,seed):id?all.slice(all.indexOf(id)):mode==='All scenarios'?all.slice():mode==='Practice'?store.missed.slice():shuffle(mode==='Who first?'?priority:all,seed).slice(0,modes[mode])
+ const ids=story?story.ids.slice():custom?shuffle(custom,seed):id?all.slice(all.indexOf(id)):mode==='All scenarios'?all.slice():mode==='Practice'?store.missed.slice():pickRound(mode==='Who first?'?priority:all,modes[mode],seed)
  if(!ids.length)return home()
  if(store.run&&!store.run.complete&&!confirm('Replace your current round? Your missed cases and personal bests will stay.'))return
  store.run={xpStart:player().xp,ids,seed,at:0,score:0,mode,picks:[],result:null,first:null,errors:[]}
@@ -1727,8 +1784,7 @@ function submit(){
  if(demo)return paint()
  if(r.challenge){save();return paint()}
  if(!store.seen.includes(q.id))store.seen.push(q.id)
- store.missed=store.missed.filter(id=>id!==q.id)
- if(!result.right)store.missed.push(q.id)
+ if(!r.retried)track(q.id,result.right)
  save();paint()
 }
 root.addEventListener('input',e=>{
@@ -1826,6 +1882,7 @@ root.onclick=event=>{
  r.newBest=store.best[r.mode]!=null&&r.score>store.best[r.mode]
  if(modes[r.mode])store.best[r.mode]=Math.max(store.best[r.mode]||0,r.score)
  recordShift(r)
+ if(['Quick Round','Power Round','Ultimate Round'].includes(r.mode)||r.mode==='Practice'){const c=cycleToday();c[r.mode==='Practice'?'practice':'round']=true}
  if(r.story){store.stories??={};store.stories[r.story]=Math.max(store.stories[r.story]??0,r.score)}
  const bonus=20+25*r.unlocks.length
  const finishLevel=grant(bonus)
@@ -1888,4 +1945,40 @@ root.addEventListener('submit',async e=>{
 })
 window.addEventListener('hashchange',()=>{if(gateOpen)openFromLink()})
 gateOpen?openFromLink():gate()
-</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></html>
+</script><style id="home2">
+.h2cycle{margin:14px 0 8px}.h2cycle b{font-size:13px;letter-spacing:.09em;text-transform:uppercase}.h2cycle small{color:#9fc2e6}
+.h2n{display:grid;place-items:center;flex:none;width:32px;height:32px;min-width:32px;border-radius:50%;background:#0b2247;color:#ffda56;font-weight:900;font-size:15px;border:2px solid #ffda56}
+.h2n.ok{background:#1f9d62;border-color:#8ff0bf;color:#fff}
+button.h2step,div.h2step{display:flex;align-items:center;gap:12px;text-align:left;width:100%;margin:0 0 10px;padding:12px;border-radius:16px;color:#fff;border:1.5px solid #62e6cb;background:linear-gradient(120deg,#06605e,#143858)}
+.h2step div{flex:1;min-width:0}.h2step strong{display:block;font-size:16px}.h2step small{color:#cde4f5;font-size:12.5px}
+.h2step.h2trouble{border-color:#ff8a65;background:linear-gradient(120deg,#5a2433,#2c2346);margin-bottom:0}
+.h2head{display:flex;align-items:center;gap:12px;margin-bottom:10px}.h2head strong{font-size:16px}.h2head p{margin:2px 0 0;font-size:13.5px}
+.h2start .h2n{background:#0f2f5c}.h2start .h2n.ok{background:#1f9d62}
+.h2banner{position:relative;isolation:isolate;height:132px;margin:12px 0 4px;border-radius:18px;overflow:hidden;background:linear-gradient(#17336e,#0b1c44)}
+.h2banner .sky{position:absolute;inset:auto 0 0 0;height:100%;width:100%;z-index:0;opacity:.8;mask-image:none}.h2cast{z-index:1}
+.h2cast{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;padding:0 8px}
+.h2face{width:72px;margin:0 -6px;transform:rotate(calc((var(--i) - 2) * 4deg)) translateY(calc(var(--i) * 0px));z-index:calc(10 - (var(--i) - 2) * (var(--i) - 2))}
+.h2face:nth-child(odd){transform:rotate(calc((var(--i) - 2) * 4deg)) translateY(6px)}
+.h2face .avatar{width:100%;border-radius:16px;border:2px solid #4be1ff;overflow:hidden;background-color:#0f2a5a;box-shadow:0 4px 10px #0007}
+.h2face:nth-child(even) .avatar{border-color:#ffda56}
+.h2banner .beep{position:absolute;right:8px;top:8px;width:34px;z-index:2}
+.h2course{display:flex;align-items:center;gap:10px;margin:10px 0 12px}.h2course h1{margin:0;font-size:26px}.h2course small{color:#9fc2e6;font-size:13px}
+button.h2lvl{margin-left:auto;flex-direction:column;align-items:flex-end;gap:5px;background:none;border:0;padding:4px;width:auto;color:#ffda56}
+.h2lvl b{font-size:13px;white-space:nowrap}.h2lvl i{display:block;width:84px;height:5px;border-radius:3px;background:#1d3a6e;overflow:hidden}.h2lvl u{display:block;height:100%;background:#ffda56;text-decoration:none}
+.h2start{background:#eaf9ff;color:#0b1a3c;border-radius:18px;padding:14px;border:2px solid #4be1ff;margin:10px 0}
+.h2start>small{font-weight:800;color:#2a6f8a;font-size:11.5px;letter-spacing:.07em}.h2start p{color:#304a6e;margin:6px 0 10px;font-size:14px}
+.h2new,.h2tr{display:inline-block;border-radius:8px;padding:2px 8px;font-size:12.5px;font-weight:800;margin-right:5px}.h2new{background:#d4f5df;color:#14693a}.h2tr{background:#ffe1d6;color:#a3371a}
+.h2sizes{display:flex;gap:8px}button.h2size{flex:1;flex-direction:column;gap:0;justify-content:center;background:#0f2f5c;color:#fff;border:2px solid #0f2f5c;border-radius:14px;padding:10px 4px;margin:0;width:auto}
+.h2size b{color:#ffda56;font-size:22px;line-height:1.1}.h2size small{font-size:12.5px;color:#d6e8ff}.h2size .h2best{font-size:11px;color:#8fe9ff}
+.h2two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.h2tile{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border-radius:16px;padding:12px;margin:0;border:1.5px solid #62e6cb;background:linear-gradient(120deg,#06605e,#143858);color:#fff;width:auto}
+.h2tile em{font-style:normal;font-size:24px;font-weight:900;color:#ffda56;line-height:1.1}.h2tile strong{font-size:15px}.h2tile small{color:#cde4f5;font-size:12px}
+.h2trouble{border-color:#ff8a65;background:linear-gradient(120deg,#5a2433,#2c2346)}.h2trouble em{color:#ff9e80}.h2none{opacity:.6}
+.h2label{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:#ffda56;margin:18px 0 8px}
+.h2grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.h2play{flex-direction:column;align-items:flex-start;gap:2px;text-align:left;margin:0;padding:11px 12px;border-radius:14px;background:#132f5e;border:1.5px solid #3f6aa3;color:#fff;width:auto}
+.h2play strong{font-size:14.5px}.h2play small{font-size:12px;color:#a9c6e8}
+.h2list{border:1.5px solid #3f6aa3;border-radius:14px;overflow:hidden}.h2list>button{margin:0;border:0;border-radius:0;border-bottom:1px solid #24497c;background:#102a55;color:#fff;width:100%}
+.h2list>button:last-child{border-bottom:0}button.h2row{justify-content:space-between}.h2row small{color:#9fc2e6}
+.h2more{margin-top:14px;border:1.5px dashed #3f6aa3;border-radius:14px;padding:2px 12px 10px}.h2more summary{font-size:15px}.h2more label{display:block;margin:10px 0 4px;color:#cce5ff;font-size:14px}
+</style><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></html>
