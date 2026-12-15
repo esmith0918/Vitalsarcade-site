@@ -1,5 +1,5 @@
-// Build 40e5554399
-const CACHE='clc-app-v1',SHELL=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png']
+// Build dosemath-20261215
+const CACHE='clc-app-v1',SHELL=['./','dose-math.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png']
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)))})
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',e=>{
