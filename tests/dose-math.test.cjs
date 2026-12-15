@@ -99,3 +99,25 @@ test('a round has 10 challenges, every type once, extras on weak types',()=>{
   assert.equal(D.buildRound(3,undefined).length,10);
   assert.equal(D.buildRound(3,{drip:{seen:0,right:0},junk:{seen:5,right:0}}).length,10);
 });
+
+test('walkthrough uses dimensional analysis and its chain multiplies out to the answer',()=>{
+  for(const type of D.TYPES)for(let seed=1;seed<=500;seed++){
+    const p=D.make(type,seed),all=p.steps.map(s=>s.label+' '+s.text).join(' ');
+    assert.ok(!/Desired|Have \(on hand\)/.test(all),type+' has no desired-over-have wording');
+    if(type==='intake')continue;
+    assert.match(p.steps[0].text,/^Put it on the left: X /,type);
+    const chained=p.steps.filter(s=>s.frac);
+    assert.ok(chained.length>=1,type+' shows a fraction chain');
+    const full=chained.at(-1);
+    assert.ok(full.lead.startsWith('X ')&&full.lead.endsWith('='));
+    for(const f of full.frac)assert.ok(f.top&&f.bottom&&typeof f.top==='string');
+    const top=p.chain.reduce((a,r)=>a*r.t[0],1),bottom=p.chain.reduce((a,r)=>a*r.b[0],1);
+    assert.ok(Math.abs(top/bottom-p.raw)<1e-9,type+' '+seed+' chain '+top+'/'+bottom+' vs '+p.raw);
+    assert.equal(full.frac.length,p.chain.length);
+    assert.ok(p.unit.startsWith(p.chain[0].t[1]),type+' starts with the wanted unit on top');
+  }
+  const h=(()=>{for(let s=1;s<5000;s++){const p=D.make('injectable',s);if(/8,000 units/.test(p.stem))return p}})();
+  assert.equal(h.steps.find(s=>s.frac&&s.frac.length===2).text,'X mL = 1 mL / 10,000 units × 8,000 units / 1');
+  const d=(()=>{for(let s=1;s<5000;s++){const p=D.make('drip',s);if(/1,500 mL/.test(p.stem)&&/10 hr/.test(p.stem)&&/15 gtt/.test(p.stem))return p}})();
+  assert.equal(d.steps.filter(s=>s.frac).at(-1).text,'X gtt/min = 15 gtt / 1 mL × 1,500 mL / 10 hr × 1 hr / 60 min');
+});

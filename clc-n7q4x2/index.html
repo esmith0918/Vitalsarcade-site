@@ -1822,6 +1822,11 @@ function startMath(){
  m.run={seed,plan:DoseMath.buildRound(seed,m.types),at:0,score:0,marks:[],xp:0,opened:0,tries:0,typed:'',note:'',result:null,complete:false}
  save();mathScreen()
 }
+// A dimensional analysis step draws its ratios as stacked fractions. The one-line text stays for screen readers.
+function mathStep(s){
+ if(!s.frac)return '<span>'+esc(s.text)+'</span>'
+ return '<span class="mda" role="img" aria-label="'+esc(s.text)+'"><em>'+esc(s.lead)+'</em>'+s.frac.map((f,i)=>'<span class="mgrp">'+(i?'<u>×</u>':'')+'<span class="mfr"><b>'+esc(f.top)+'</b><i>'+esc(f.bottom)+'</i></span></span>').join('')+'</span>'
+}
 function mathProblem(r){const x=r.plan[r.at];return DoseMath.make(x.type,x.seed)}
 function mathScreen(){
  const m=mathState(),r=m.run
@@ -1830,7 +1835,7 @@ function mathScreen(){
  const total=r.plan.length,p=mathProblem(r),res=r.result,who=p.child?null:mathCaller(r.plan[r.at].seed)
  const call='<div class="mcall">'+(who?'<div class="mface">'+portrait(who[0],who[1],'neutral')+'</div><p><b>Room '+esc(who[1].room)+' is next</b> · Jo: Work this practice order with me first.</p>':'<p><b>Pediatric unit</b> · Jo: Work this practice order with me first.</p>')+'</div>'
  const shown=res?p.steps:p.steps.slice(0,r.opened)
- const steps=shown.length?'<article class="msteps"><b>'+(res?'How to work it':'Steps so far · '+shown.length+' of '+p.steps.length)+'</b><ol>'+shown.map(s=>'<li><strong>'+esc(s.label)+'</strong><span>'+esc(s.text)+'</span></li>').join('')+'</ol></article>':''
+ const steps=shown.length?'<article class="msteps"><b>'+(res?'How to work it':'Steps so far · '+shown.length+' of '+p.steps.length)+'</b><ol>'+shown.map(s=>'<li><strong>'+esc(s.label)+'</strong>'+mathStep(s)+'</li>').join('')+'</ol></article>':''
  const banner=res?'<h1 class="result '+(res.right?'success':'review')+'"><span aria-hidden="true">'+(res.right?'✓':'↺')+'</span><div>'+(res.right?'You got it!':'Not yet')+'<small>'+esc(res.label)+' · +'+res.xp+' XP</small></div></h1><p class="manswer"><b>Answer</b> · '+esc(DoseMath.format(p.answer))+' '+esc(p.unit)+(res.right?'':' · You typed '+esc(res.typed))+'</p>':''
  const field=res?'':'<label class="mfield" for="mathAnswer">Your answer<span><input id="mathAnswer" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="24" aria-label="Your answer in '+esc(p.unit)+'" value="'+esc(r.typed)+'"><i>'+esc(p.unit)+'</i></span></label>'+
   (r.note?'<p class="mnote" role="status">'+esc(r.note)+'</p>':'')+button('math-check','Check','gold')+
@@ -2055,6 +2060,8 @@ gateOpen?openFromLink():gate()
 .mnote{margin:10px 0 0;padding:9px 11px;border-radius:10px;border:1.5px solid #ffcd66;background:#3a2c0d;color:#ffe6a6;font-weight:650}
 .manswer{margin:8px 0 12px;font-size:17px}
 .msteps{margin-top:12px}.msteps ol{margin:8px 0 0;padding-left:22px}.msteps li{margin:0 0 9px}.msteps li strong{display:block;color:#88f6ff;font-size:13.5px}.msteps li span{display:block}
+.msteps li span.mda{display:flex;flex-wrap:wrap;align-items:center;gap:8px 7px;margin-top:6px}.mda em{font-style:normal;font-weight:700;white-space:nowrap}.mda u{text-decoration:none;color:#ffda56;font-weight:800}.msteps li span.mgrp{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.msteps li span.mfr{display:inline-flex;flex-direction:column;align-items:center;text-align:center}.mfr b,.mfr i{font-style:normal;font-weight:650;color:#fff;padding:1px 6px;white-space:nowrap}.mfr b{border-bottom:2px solid #9fc2e6}
 .mfine{margin:16px 0 0;font-size:12.5px;color:#9fc2e6}.mxp{margin:12px 0;font-weight:700;color:#ffda56}
 .mrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #24497c}.mrow:last-child{border-bottom:0}
 .mrow b.first{color:#8ff0bf}.mrow b.guided,.mrow b.second{color:#6fdcff}.mrow b.notyet{color:#ffcd66}
