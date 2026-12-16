@@ -1170,7 +1170,11 @@ function finishDaily(r){
 const materialTypes='pdf doc docx ppt pptx xls xlsx csv txt md rtf jpg jpeg png webp heic odt odp ods json'.split(' ')
 let folder='Pathophysiology',subject='Study guide',materialDb
 // Built-in study guides ship with the game and open as pages. They are not stored in the browser library.
-const builtInGuides=[{folder:'Pathophysiology',subject:'Study guide',title:'Exam 4 approach',note:'Checklist, key terms and compare tables · Modules 7 and 8',href:'../study-guides/patho-exam4-approach.html'}]
+const builtInGuides=[{folder:'Pathophysiology',subject:'Study guide',title:'Exam 4 approach',note:'Checklist, key terms and compare tables · Modules 7 and 8',href:'../study-guides/patho-exam4-approach.html'},
+ {folder:'ABCs of Care',subject:'Study guide',title:'Final Review Guide',note:'Read 8 topics: electrolytes, I&O, data, who first, wounds, safety, meds, oxygen',href:'../study-guides/abcs-final-review.html'}]
+// Reading guide for the open course (December 16): shown on home under Study. The library opens on that course's guides.
+const readGuide=builtInGuides.find(g=>g.folder===course.title)
+if(readGuide)folder=readGuide.folder
 const materialLink=()=>button('materials','<span aria-hidden="true">▤</span><div>Study Library<small>Documents, courses & topics</small></div><i>›</i>','hubEntry')
 function openMaterials(){
  if(materialDb)return materialDb
@@ -1516,7 +1520,7 @@ function home(){
   sizes.map(([m,n])=>button('start:'+m,'<b>'+n+'</b><small>'+m.replace(' Round','')+'</small>'+(store.best[m]!=null?'<small class="h2best">Best '+store.best[m]+'</small>':''),'h2size')).join('')+'</div></section>':'')+
  (trouble?button('start:Practice',step(3,done[2])+'<div><strong>Trouble cases · '+trouble+'</strong><small>Clear each with 2 right in a row</small></div><i>›</i>','h2step h2trouble'):'<div class="h2step h2trouble h2none">'+step(3,true)+'<div><strong>Trouble cases</strong><small>None right now</small></div></div>')+
  (play.length?'<h2 class="h2label">Play</h2><div class="h2grid">'+play.map(([a,t,sub])=>button(a,'<strong>'+t+'</strong><small>'+sub+'</small>','h2play')).join('')+'</div>':'')+
- '<h2 class="h2label">Study</h2><div class="h2list">'+button('hub','<strong>Study Hub</strong><small>topics, drills, exams ›</small>','h2row')+button('materials','<strong>Study Library</strong><small>documents ›</small>','h2row')+button('study','<strong>Saved cases</strong><small>'+shelf.length+' saved ›</small>','h2row')+'</div>'+
+ '<h2 class="h2label">Study</h2><div class="h2list">'+(readGuide?button('read-guide','<strong>Read: '+esc(readGuide.title)+'</strong><small>what you need to know ›</small>','h2row'):'')+button('hub','<strong>Study Hub</strong><small>topics, drills, exams ›</small>','h2row')+button('materials','<strong>Study Library</strong><small>documents ›</small>','h2row')+button('study','<strong>Saved cases</strong><small>'+shelf.length+' saved ›</small>','h2row')+'</div>'+
  '<details class="h2more"><summary>More</summary>'+
   (store.lastReport||r?.complete?button('last','View last Shift Report','dark'):'')+
   (modes['All scenarios']?button('start:All scenarios','All '+all.length+' scenarios in order'+(isCare?' · starts with Lorraine':''),'dark'):'')+
@@ -1915,6 +1919,7 @@ root.onclick=event=>{
  if(mathAction(b.dataset.action))return
  const r=demo||night||store.run,k=b.dataset.action,id=b.dataset.pick
  if(k==='materials')return materialShelf()
+ if(k==='read-guide'&&readGuide){location.href=readGuide.href;return}
  if(k==='today')return todayScreen()
  if(k==='daily-start'||k==='daily-errors')return startStudy(k==='daily-start'?dayPlan.map(p=>p.id):dailyResult.errors,true,dayPlan)
  if(k==='journey')return journey()
@@ -2023,6 +2028,14 @@ function openFromLink(){
  if(requestedCourse().id!==course.id)return location.reload()
  if(location.hash==='#courses'||(location.hash.startsWith('#course-')&&location.hash.slice(8)!==course.id))return courseLibrary()
  if(location.hash==='#library')return materialShelf()
+ if(location.hash.startsWith('#practice-')){
+  // From the reading guide (December 16): practice one topic, or Who first?, as a Study Hub set.
+  let want='';try{want=decodeURIComponent(location.hash.slice(10))}catch{}
+  const ids=want==='who-first'?priority:topics().find(t=>t.name===want)?.ids
+  try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+  if(ids?.length)return startStudy(shuffle(ids,crypto.getRandomValues(new Uint32Array(1))[0]),true)
+  return studyHub()
+ }
  if(location.hash==='#today')return todayScreen()
  if(location.hash==='#journey')return journey()
  if(location.hash==='#challenge')return nightLobby()
