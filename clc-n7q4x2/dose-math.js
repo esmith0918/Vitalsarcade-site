@@ -488,5 +488,5 @@
   return plan
  }
 
- return {TYPES,TITLES,LEVELS,roundTo,format,check,make,buildRound}
+ return {TYPES,TITLES,LEVELS,roundTo,format,amount,check,make,buildRound}
 })
