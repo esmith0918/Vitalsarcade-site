@@ -38,7 +38,10 @@ test('check accepts the right value in the right format only',()=>{
 });
 
 test('every type builds valid problems across 2,000 seeds',()=>{
-  assert.deepEqual(D.TYPES,['solid','liquid','injectable','weight','pump','drip','convert','intake']);
+  // December 17: Adult Care types (ms-*) and two new NURS 104 types joined; the original eight stay first.
+  assert.deepEqual(D.TYPES.slice(0,8),['solid','liquid','injectable','weight','pump','drip','convert','intake']);
+  assert.deepEqual(D.LEVELS.core,['solid','liquid','injectable','weight','pump','drip','convert','intake','bag','insulin']);
+  assert.ok(D.LEVELS.medsurg.every(t=>t.startsWith('ms-')&&D.TYPES.includes(t)));
   for(const type of D.TYPES)for(let seed=1;seed<=2000;seed++){
     const p=D.make(type,seed);
     assert.equal(p.type,type);assert.equal(p.seed,seed);
@@ -53,7 +56,8 @@ test('every type builds valid problems across 2,000 seeds',()=>{
     assert.ok(!/NaN|undefined|Infinity/.test(JSON.stringify(p)),type+' '+seed+' clean text');
     if(type==='solid')assert.ok(Number.isInteger(p.raw)&&p.raw<=3);
     assert.equal(typeof p.child,'boolean');
-    assert.ok(p.source==='module'||p.source==='class');
+    assert.ok(['module','class','fund','medsurg','ati'].includes(p.source),type+' '+seed+' source');
+    assert.ok(!/NURS|LPVN|Med-Surg/.test(p.stem+p.title),type+' '+seed+' no course names in player text');
     assert.equal(D.check(p,D.format(p.answer)).right,true);
   }
 });
@@ -85,9 +89,40 @@ test('known examples from the source work out',()=>{
   assert.equal(find('convert',p=>/60 oz/.test(p.stem)).answer,1800);
 });
 
+test('course worksheet answers come out of the game (December 17)',()=>{
+  const find=(type,pred)=>{for(let s=1;s<300000;s++){const p=D.make(type,(s*2654435761)>>>0);if(pred(p))return p}};
+  const eq=(type,pred,want)=>{const p=find(type,pred);assert.ok(p,type+' example missing');assert.equal(p.answer,want,p.stem);assert.ok(D.check(p,D.format(want)).right)};
+  eq('liquid',p=>/15 mg PO every 4 hr PRN/.test(p.stem),1.5);
+  eq('liquid',p=>/Zofran\) 8 mg/.test(p.stem),10);
+  eq('liquid',p=>/Augmentin\) 150 mg/.test(p.stem),1.2);
+  eq('injectable',p=>/atropine 0.5 mg/.test(p.stem),1.3);
+  eq('insulin',p=>/at 20 units\/hr/.test(p.stem),50);
+  eq('convert',p=>/weighs 175.4 lb/.test(p.stem),79.7);
+  eq('convert',p=>/tsp are in 1 cup\?/.test(p.stem),48);
+  eq('ms-dose',p=>/naloxone/.test(p.stem),0.5);
+  eq('ms-dose',p=>/cefoperazone/.test(p.stem),0.6);
+  eq('ms-safe',p=>/Levaquin/.test(p.stem)&&/155 lb/.test(p.stem),704.5);
+  eq('ms-ivpb',p=>/vancomycin 1 g/.test(p.stem)&&/10 gtt/.test(p.stem),42);
+  eq('ms-titrate',p=>/at 4 mcg\/kg\/min/.test(p.stem)&&/57 kg/.test(p.stem),68.4);
+  const bag=find('ms-bag',p=>/75 mL\/hr/.test(p.stem)&&/500 mL bag/.test(p.stem));
+  assert.equal(bag.answer,6.7);assert.ok(D.check(bag,'6.6').right&&D.check(bag,'6.7').right&&!D.check(bag,'6.5').right);
+});
+
+test('new problems every visit: a round skips problems served recently',()=>{
+  const stats={},seen=new Set();let repeats=0;
+  for(let v=1;v<=8;v++)for(const x of D.buildRound(v*7+3,stats))
+   {const st=D.make(x.type,x.seed).stem;if(seen.has(st))repeats++;seen.add(st)}
+  assert.ok(Array.isArray(stats._recent)&&stats._recent.length<=400);
+  assert.ok(repeats<=8,'only small pools may repeat in 8 visits, got '+repeats);
+});
+
 test('a round has 10 challenges, every type once, extras on weak types',()=>{
   const r=D.buildRound(5,{});assert.equal(r.length,10);
-  assert.equal(new Set(r.map(x=>x.type)).size,8);
+  for(const t of D.LEVELS.core.slice(0,8))assert.ok(r.some(x=>x.type===t),t+' in every round');
+  assert.ok(r.every(x=>D.LEVELS.core.includes(x.type)),'NURS 104 round stays NURS 104');
+  const ms=D.buildRound(5,{},10,'medsurg');assert.equal(ms.length,10);
+  for(const t of D.LEVELS.medsurg)assert.ok(ms.some(x=>x.type===t),t+' in every Adult Care round');
+  assert.ok(ms.every(x=>x.type.startsWith('ms-')),'Adult Care round stays Adult Care');
   assert.deepEqual(D.buildRound(5,{}),r);
   assert.notDeepEqual(D.buildRound(6,{}),r);
   const stats=Object.fromEntries(D.TYPES.map(t=>[t,{seen:10,right:10}]));
@@ -114,10 +149,16 @@ test('walkthrough uses dimensional analysis and its chain multiplies out to the 
     const top=p.chain.reduce((a,r)=>a*r.t[0],1),bottom=p.chain.reduce((a,r)=>a*r.b[0],1);
     assert.ok(Math.abs(top/bottom-p.raw)<1e-9,type+' '+seed+' chain '+top+'/'+bottom+' vs '+p.raw);
     assert.equal(full.frac.length,p.chain.length);
-    assert.ok(p.unit.startsWith(p.chain[0].t[1]),type+' starts with the wanted unit on top');
+    // December 17 (Eric's tutor and course): start with what is ordered, end with what is available.
+    // Dose and drip problems end on the factor that carries the wanted unit (label or drop factor).
+    if(/^(solid|liquid|injectable|weight|drip|insulin|ms-dose|ms-titrate)$/.test(type))
+     assert.ok(p.unit.startsWith(p.chain.at(-1).t[1]),type+' '+seed+' ends with what is available');
+    if(/^(solid|liquid|injectable)$/.test(type))
+     assert.ok(p.chain[0].b[0]===1&&p.chain[0].b[1]==='',type+' '+seed+' starts with what is ordered');
   }
   const h=(()=>{for(let s=1;s<5000;s++){const p=D.make('injectable',s);if(/8,000 units/.test(p.stem))return p}})();
-  assert.equal(h.steps.find(s=>s.frac&&s.frac.length===2).text,'X mL = 1 mL / 10,000 units × 8,000 units / 1');
+  assert.equal(h.steps.find(s=>s.frac&&s.frac.length===2).text,'X mL = 8,000 units / 1 × 1 mL / 10,000 units');
+  assert.equal(h.steps[1].label,'Start with what is ordered');
   const d=(()=>{for(let s=1;s<5000;s++){const p=D.make('drip',s);if(/1,500 mL/.test(p.stem)&&/10 hr/.test(p.stem)&&/15 gtt/.test(p.stem))return p}})();
-  assert.equal(d.steps.filter(s=>s.frac).at(-1).text,'X gtt/min = 15 gtt / 1 mL × 1,500 mL / 10 hr × 1 hr / 60 min');
+  assert.equal(d.steps.filter(s=>s.frac).at(-1).text,'X gtt/min = 1,500 mL / 10 hr × 1 hr / 60 min × 15 gtt / 1 mL');
 });

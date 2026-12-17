@@ -1507,7 +1507,8 @@ function home(){
   isCare&&pack.stories?.length?['stories','Patient Stories',pack.stories.length+' patients in order']:null,
   isCare&&pack.finalReview?.ids?.length?['final-review',pack.finalReview.title,pack.finalReview.ids.length+' challenges'+(store.finalBest!=null?' · Best '+store.finalBest:' · electrolytes, I&O, wounds')]:null,
   isCare?['hall','Night hallway','9 calls with Jo']:null,
-  mathOn?['math','Dosage Math',mathTile()]:null
+  mathOn?['math','Dosage Math',mathTile()]:null,
+  mathOn?['math-ms','Adult Care Dosage Math',mathTile('medsurg')]:null
  ].filter(Boolean)
  show('<header>🔔 Call Light Chaos '+button('courses','Courses ▾','dark')+'</header>'+
  castBanner()+
@@ -1817,9 +1818,13 @@ root.addEventListener('change',e=>{
 // Dosage Math (December 15): typed-answer rounds built by dose-math.js, new numbers every time.
 // All of its state lives in store.math, so case rounds, personal bests and saved progress are untouched.
 const mathOn=isCare&&typeof DoseMath==='object'
-function mathState(){const m=(store.math??={});m.types??={};m.best??=null;return m}
-function mathTile(){
+let mathLevel='core'
+// Adult Care dosage math (December 17) keeps its own run, stats and best in store.mathMS, apart from NURS 104.
+function mathState(){const m=mathLevel==='medsurg'?(store.mathMS??={}):(store.math??={});m.types??={};m.best??=null;return m}
+function mathTile(level='core'){
+ const keep=mathLevel;mathLevel=level
  const m=mathState(),r=m.run
+ mathLevel=keep
  return r&&!r.complete?'Resume · '+(r.at+1)+' of '+r.plan.length:'10 challenges · typed answers'+(m.best!=null?' · Best '+m.best:'')
 }
 // An adult from the cast waits in the next room. The practice order is not that patient's order.
@@ -1835,7 +1840,7 @@ function mathCaller(seed){
 }
 function startMath(){
  const seed=crypto.getRandomValues(new Uint32Array(1))[0],m=mathState()
- m.run={seed,plan:DoseMath.buildRound(seed,m.types),at:0,score:0,marks:[],xp:0,opened:0,tries:0,typed:'',note:'',result:null,complete:false}
+ m.run={seed,level:mathLevel,plan:DoseMath.buildRound(seed,m.types,10,mathLevel),at:0,score:0,marks:[],xp:0,opened:0,tries:0,typed:'',note:'',result:null,complete:false}
  save();mathScreen()
 }
 // A dimensional analysis step draws its ratios as stacked fractions. The one-line text stays for screen readers.
@@ -1856,7 +1861,7 @@ function mathScreen(){
  const field=res?'':'<label class="mfield" for="mathAnswer">Your answer<span><input id="mathAnswer" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="24" aria-label="Your answer in '+esc(p.unit)+'" value="'+esc(r.typed)+'"><i>'+esc(p.unit)+'</i></span></label>'+
   (r.note?'<p class="mnote" role="status">'+esc(r.note)+'</p>':'')+button('math-check','Check','gold')+
   (r.opened<p.steps.length?button('math-steps',r.opened?'Show the next step':'Show me the steps','dark'):'')
- show('<header>'+button('home','‹ Rounds','dark')+'<span>Dosage Math · '+(r.at+1)+' of '+total+'</span></header><progress max="'+total+'" value="'+(r.at+Number(!!res))+'"></progress>'+
+ show('<header>'+button('home','‹ Rounds','dark')+'<span>'+(mathLevel==='medsurg'?'Adult Care Math':'Dosage Math')+' · '+(r.at+1)+' of '+total+'</span></header><progress max="'+total+'" value="'+(r.at+Number(!!res))+'"></progress>'+
  '<div class="saveLine"><div class="meta">'+esc(p.title)+' · '+r.score+' pts'+(r.opened&&!res?' · Guided':'')+'</div></div>'+call+
  '<'+(res?'h2':'h1')+' class="mstem">'+esc(p.stem)+'</'+(res?'h2':'h1')+'><p class="mround">'+esc(p.roundLine)+'</p>'+banner+field+steps+
  (res?button('math-next',r.at+1<total?'Next challenge →':'Finish round →','gold'):'')+
@@ -1897,7 +1902,7 @@ function mathReport(m,r){
  const total=r.plan.length,pct=Math.round(100*r.score/total),perfect=r.score===total
  const names={first:'✓ First try',guided:'Guided',second:'Second try',notyet:'Not yet'}
  const rows=r.plan.map((x,i)=>'<div class="mrow"><span>'+(i+1)+'. '+esc(DoseMath.TITLES[x.type])+'</span><b class="'+(r.marks[i]||'notyet')+'">'+names[r.marks[i]||'notyet']+'</b></div>').join('')
- show('<header>'+button('home','‹ Rounds','dark')+'<span>Dosage Math</span></header><h1>Round report</h1>'+
+ show('<header>'+button('home','‹ Rounds','dark')+'<span>'+(mathLevel==='medsurg'?'Adult Care Math':'Dosage Math')+'</span></header><h1>Round report</h1>'+
  '<article class="scorecard '+(perfect||r.newBest?'victory':'')+'">'+(perfect||r.newBest?stars():'')+'<div class="dial" style="--score:'+pct+'%"><strong>'+pct+'%</strong></div><div><b>'+(perfect?'Perfect round!':r.newBest?'New personal best!':'Round complete')+'</b><h2>'+r.score+' of '+total+'</h2>First try, no steps<small>Personal best · '+m.best+'/'+total+'</small></div></article>'+
  '<p class="mxp">+'+(r.xp+20)+' XP · Answers +'+r.xp+' · Finish +20</p><article class="mrows">'+rows+'</article>'+
  '<p class="mfine">First try with no steps = 1 point and 10 XP. Guided, second try or answer shown = 5 XP.</p>'+
@@ -1905,7 +1910,7 @@ function mathReport(m,r){
 }
 function mathAction(k){
  if(!mathOn||!k?.startsWith('math'))return false
- if(k==='math'){const r=mathState().run;r&&!r.complete?mathScreen():startMath()}
+ if(k==='math'||k==='math-ms'){mathLevel=k==='math-ms'?'medsurg':'core';const r=mathState().run;r&&!r.complete?mathScreen():startMath()}
  else if(k==='math-new')startMath()
  else if(k==='math-check')mathCheck()
  else if(k==='math-steps'){const r=mathState().run;if(r&&!r.result){mathKeep(r);r.opened++;r.note='';save();mathScreen()}}
