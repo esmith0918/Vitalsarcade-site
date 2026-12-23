@@ -6,7 +6,7 @@ A separate Android Studio project with a Java Activity, AndroidX WebKit, an offl
 
 The video reference informed general motion principles, not art, levels, or other proprietary assets: column-synchronized acceleration, short crush animation, overlapping particles, and nonblocking reward sparks for newly credited objective progress. Medication data and scoring are unchanged.
 
-## Build and install on Android (not yet compiled)
+## Build and install on Android (debug APK compiled Dec 23, 2026; not yet run on a device)
 * Install Android Studio with Android SDK Platform **36**, SDK Build Tools, platform-tools, a JDK 17 Gradle runtime, and current Android System WebView on the test device.
 * Extract the ZIP; open the folder containing `settings.gradle` in Android Studio.
 * Gradle plugin 8.13.2 requires Gradle 8.13. The project does not include the Gradle wrapper binary because Gradle is unavailable in the authoring environment. Install standalone Gradle 8.13 from https://gradle.org/releases/ and run `gradle wrapper --gradle-version 8.13` in the project, then sync. Android Studio can also use an installed Gradle distribution. Use Android Studio's SDK/JDK configuration rather than hard-coded paths. Internet access is needed for initial build dependency resolution.
@@ -24,7 +24,18 @@ The video reference informed general motion principles, not art, levels, or othe
 - Local device storage saves completed turns, stars and preferences; uninstall clears this app’s game data. Browser and app saves do not sync.
 
 ## Testing status
-Authoring environment lacks Android SDK, Gradle, Java compiler, Android emulator and a working local Chromium executable. This ZIP contains source, not an APK or AAB. Native compilation, Gradle dependency resolution, motion/visual checks on real hardware and store review still need to be performed.
+**Debug build, December 23, 2026 (Claude Code cloud workspace, Linux):** `gradle :app:assembleDebug` succeeded with Gradle 8.14.3, AGP 8.13.2, JDK 21, Android SDK Platform 36 and Build Tools 36.0.0. Output `app/build/outputs/apk/debug/app-debug.apk` (about 3.2 MB, package `com.vitalsarcade.pharmacrush`, versionName 0.1.0, versionCode 1, minSdk 23, targetSdk 36, debuggable, debug-signed v1+v2). The first source snapshot compiled with no code changes. The only build failures were temporary HTTP 429 rate limits from Maven Central during dependency download; retrying fixed them. `:app:lintDebug` then reported 2 errors and 5 warnings; the 2 errors are fixed (see below) and lint now reports 0 errors, 5 warnings.
+
+Fixes made on this branch after the first build:
+- `saveCurrentRun()` called a global `saveRun()`, but the game is a module script and has no such global, so the native save on pause/exit did nothing. It now dispatches `pagehide`, which the game's own listener uses to save. (The game also saves after every completed turn, so no data loss was observed.)
+- `android:windowLightNavigationBar` (API 27) moved to `values-v27/styles.xml` because minSdk is 23.
+- `onBackPressed()` keeps working for Android 15 and older; the lint `GestureBackNavigation` error is suppressed because Android 16+ uses the `OnBackInvokedCallback` already registered in `onCreate`.
+
+Remaining lint warnings (not changed): webkit 1.18.0 is available (project pins 1.15.0); portrait lock is ignored on large screens from Android 16; `setJavaScriptEnabled`; `allowBackup` without `dataExtractionRules`.
+
+Known open item: the native `audio.suspend()/resume()` snippets in `onPause`/`onResume` are also no-ops for the same module-scope reason. The game suspends audio itself on `visibilitychange`; confirm on a device that sound stops when the app is backgrounded.
+
+**Not done:** no emulator or phone was available (the workspace has no KVM), so the APK has not been installed or launched. The bundled v1.8 `index.html` was playtested in headless desktop Chrome at phone sizes instead: layout at 360, 412, 800 px and landscape with and without Large Text (no overflow, no clipped names), offline load with zero external requests, valid/invalid tap and swipe moves in all four directions, move accounting, save after each turn, relaunch and Resume run, full stage 1 to 3 stars, reduced motion (in-game and OS setting) and sound off. All passed with no console errors. That is Chrome, not Android System WebView, so everything in the device acceptance checklist below still needs a real device. No APK or AAB is committed to Git.
 
 From project root with Node.js:
 ```

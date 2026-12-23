@@ -1,5 +1,6 @@
 package com.vitalsarcade.pharmacrush;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -106,7 +107,9 @@ public final class MainActivity extends Activity {
         return true; // Never load third-party pages into the game WebView.
     }
 
-    @Override @SuppressWarnings("deprecation")
+    // Android 12 and older, and 13-15 without the opt-in flag, still call this.
+    // Android 16+ uses the OnBackInvokedCallback registered in onCreate.
+    @Override @SuppressWarnings("deprecation") @SuppressLint("GestureBackNavigation")
     public void onBackPressed() { requestExit(); }
 
     private void requestExit() {
@@ -123,8 +126,10 @@ public final class MainActivity extends Activity {
     }
 
     private void saveCurrentRun() {
+        // The bundled game is a module script, so saveRun() is not a global. Its own
+        // 'pagehide' listener calls saveRun(); dispatching that event reaches it.
         if (game != null) game.evaluateJavascript(
-            "try{if(typeof saveRun==='function')saveRun()}catch(e){}", null);
+            "try{window.dispatchEvent(new Event('pagehide'))}catch(e){}", null);
     }
 
     @Override protected void onPause() {

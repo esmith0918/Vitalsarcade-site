@@ -1,0 +1,6 @@
+<resources>
+    <!-- windowLightNavigationBar exists from API 27; minSdk is 23. -->
+    <style name="AppTheme" parent="AppTheme.Base">
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
