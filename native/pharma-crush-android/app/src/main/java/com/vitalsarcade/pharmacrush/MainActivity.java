@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -19,11 +20,26 @@ import android.widget.FrameLayout;
 import android.widget.Toast;
 import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewClientCompat;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
 import java.io.ByteArrayInputStream;
+import java.util.Collections;
 
 public final class MainActivity extends Activity {
     private static final String ORIGIN = "appassets.androidplatform.net";
     private static final String ENTRY = "https://" + ORIGIN + "/assets/index.html";
+    // The bundled game is a module script: its AudioContext ("audio") is not a global,
+    // so native code cannot reach it by name. This shim runs before the game and only
+    // records each AudioContext the page creates. The v1.8 HTML is not modified.
+    private static final String AUDIO_SHIM = "(function(){if(window.__pcAudio)return;var l=[];"
+        + "Object.defineProperty(window,'__pcAudio',{value:l});"
+        + "['AudioContext','webkitAudioContext'].forEach(function(n){var O=window[n];if(!O)return;"
+        + "var W=function(o){var c=o===undefined?new O():new O(o);l.push(c);return c;};"
+        + "W.prototype=O.prototype;window[n]=W;});})();";
+    // Silence on background. No native resume: the game resumes its own context on
+    // 'visibilitychange' and before the next sound, and only when Sound is on.
+    private static final String AUDIO_SUSPEND = "try{(window.__pcAudio||[]).forEach(function(c){"
+        + "try{if(c.state==='running'){var p=c.suspend();if(p&&p.catch)p.catch(function(){});}}catch(e){}});}catch(e){}";
     private WebView game;
     private boolean exitDialogShowing;
 
@@ -63,7 +79,15 @@ public final class MainActivity extends Activity {
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
             .build();
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            WebViewCompat.addDocumentStartJavaScript(game, AUDIO_SHIM,
+                Collections.singleton("https://" + ORIGIN));
+        }
         game.setWebViewClient(new WebViewClientCompat() {
+            @Override public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                // Fallback for older WebView builds; the shim ignores a second run.
+                view.evaluateJavascript(AUDIO_SHIM, null);
+            }
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 if ("https".equals(uri.getScheme()) && ORIGIN.equals(uri.getHost())) {
@@ -135,7 +159,7 @@ public final class MainActivity extends Activity {
     @Override protected void onPause() {
         saveCurrentRun();
         if (game != null) {
-            game.evaluateJavascript("try{if(typeof audio!=='undefined'&&audio)audio.suspend().catch(()=>{})}catch(e){}", null);
+            game.evaluateJavascript(AUDIO_SUSPEND, null);
             game.onPause();
         }
         super.onPause();
@@ -145,7 +169,6 @@ public final class MainActivity extends Activity {
         super.onResume();
         if (game != null) {
             game.onResume();
-            game.evaluateJavascript("try{if(typeof audio!=='undefined'&&audio&&state.sound&&!document.hidden)audio.resume().catch(()=>{})}catch(e){}", null);
         }
     }
 
