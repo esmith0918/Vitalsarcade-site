@@ -1,0 +1,31 @@
+const fs=require('fs'),assert=require('node:assert/strict');
+const html=fs.readFileSync(require('node:path').join(__dirname,'../app/src/main/assets/index.html'),'utf8');
+const js=html.match(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/)[1];
+const code=js.slice(0,js.indexOf('const data ='));
+const {createCore,stages,planChargeClear,poweredCombo,creditMatches,createTurn,awardStage,splitSuffix,applyCharges,pointsForClear}=new Function(code+'\nreturn {createCore,stages,planChargeClear,poweredCombo,creditMatches,createTurn,awardStage,splitSuffix,applyCharges,pointsForClear};')();
+const pool=['ace-inhibitors','arb','dhp-ccb','beta-blockers','statins'].map((classId,i)=>({classId,id:'m'+i}));
+let id=0,seed=127;
+const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/2**32;};
+const core=createCore({pool,rng:random,makeTile:m=>({...m,uid:++id})});
+const results=[];
+const check=(name,f)=>{assert(f(),name);results.push(name)};
+check('100 seeded starting boards contain 32 unique capsules, no starting matches, and legal moves',()=>{
+for(let i=0;i<100;i++){const b=core.generate();if(b.length!==32||new Set(b.map(m=>m.uid)).size!==32||core.matches(b).length||!core.legalMoves(b).length)return false;}return true;
+});
+check('100 legal swaps produce matches and collapse preserves 32 unique capsules',()=>{
+for(let i=0;i<100;i++){let b=core.generate(),[a,c]=core.legalMoves(b)[0];b=core.attempt(b,a,c);const h=core.matches(b);if(h.length<3)return false;const n=core.collapse(b,h);if(n.board.length!==32||new Set(n.board.map(m=>m.uid)).size!==32)return false;for(const f of n.falls)if(f.distance<1)return false;}return true;
+});
+check('No row wrapping',()=>!core.adjacent(3,4)&&!core.adjacent(7,8)&&core.adjacent(0,4));
+check('Invalid swap is rejected',()=>{const b=core.generate();return core.attempt(b,3,4)===null;});
+check('Four-match charge and survivor',()=>{const b=core.generate(),line=[0,4,8,12];line.forEach(i=>b[i]={...pool[0],uid:++id});const p=planChargeClear(b,[line],{preferred:[8]});return p.charges.length===1&&p.charges[0]===8&&p.prisms.length===0&&!p.cleared.includes(8);});
+check('Five-match prism and survivor',()=>{const b=core.generate(),line=[0,4,8,12,16];line.forEach(i=>b[i]={...pool[0],uid:++id});const p=planChargeClear(b,[line],{preferred:[8]});return p.prisms[0]===8&&!p.cleared.includes(8)&&applyCharges(b,p.charges,p.prisms)[8].special==='prism';});
+check('Row charge clears its full row without including collateral in matches',()=>{const b=core.generate();b[0]={...pool[0],uid:++id,charged:true,special:'row'};b[4]={...pool[0],uid:++id};b[8]={...pool[0],uid:++id};const p=planChargeClear(b,[[0,4,8]]);return [0,1,2,3,4,8].every(i=>p.cleared.includes(i))&&p.bonus.includes(1)&&p.matched.length===3;});
+check('Prism clears same class',()=>{const b=core.generate();b[0]={...pool[0],uid:++id,charged:true,special:'prism'};b[4]={...pool[0],uid:++id};b[8]={...pool[0],uid:++id};const p=planChargeClear(b,[[0,4,8]]);return b.every((m,i)=>m.classId!==pool[0].classId||p.cleared.includes(i));});
+check('Two adjacent row powers fuse',()=>{const b=core.generate();b[0]={...b[0],charged:true,special:'row'};b[1]={...b[1],charged:true,special:'row'};const c=poweredCombo(b,0,1);return c.name==='CROSSWAVE!'&&c.cleared.length===18;});
+check('Mixed prism/row power fuses',()=>{const b=core.generate();b[0]={...b[0],charged:true,special:'prism'};b[1]={...b[1],charged:true,special:'row'};return poweredCombo(b,0,1).name==='PRISM FUSION!';});
+check('Bonus clear never credits mission',()=>{const s=stages[0],p=[0,0,0];return JSON.stringify(creditMatches(s,p,[pool[0]],{blast:true}))===JSON.stringify(p);});
+check('Same class counts once per turn, even in cascades',()=>{const s=stages[0],p=[0,0,0],t=createTurn(s,p);const n=creditMatches(s,p,[pool[0]],{turn:t});const nn=creditMatches(s,n,[pool[0]],{turn:t});return n[0]===1&&nn[0]===1;});
+check('12 stages, unlock next and award 3 stars',()=>stages.length===12&&awardStage(0,12,stages.map(()=>0),0).unlocked===1&&awardStage(0,12,stages.map(()=>0),0).medals[0]===3);
+check('Whole medication names preserved in suffix splitting',()=>[['lisinopril','-pril'],['candesartan','-sartan'],['atorvastatin','-statin']].every(([n,h])=>splitSuffix(n,h).join('')===n));
+check('Cascade points and sweep bonus accounting',()=>pointsForClear(3,2,2).total===800);
+console.log(JSON.stringify({passed:results.length,results},null,2));
