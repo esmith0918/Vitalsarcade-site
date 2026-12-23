@@ -900,6 +900,9 @@ html[data-large=true] #neuralField{font-size:18px}
  .playfield{--capsule-height:54px}
  #board.large{--capsule-height:70px;min-width:560px;gap:5px 4px!important}
 }
+
+/* A goal celebration must never resize or move the tray. */
+#milestone:not([hidden]){position:absolute;left:0;right:0;bottom:0;margin:0!important;z-index:7;pointer-events:none;min-height:0;background:#144a39f5;box-shadow:0 4px 12px #040b1c88}
 </style>
 </head>
 <body>
@@ -2426,7 +2429,7 @@ $('board').addEventListener('pointerdown', e => {
   tile.classList.add('drag-origin');
   $('board').setPointerCapture?.(e.pointerId);
 });
-let previewFrame=0;
+let previewFrame=0,earlyPointer=null;
 function clearDragPreview() {
   if (previewFrame){cancelAnimationFrame(previewFrame);previewFrame=0;}
   $('board').querySelectorAll('.drag-origin,.drag-destination').forEach(el=>{
@@ -2483,16 +2486,19 @@ $('board').addEventListener('pointermove', e => {
     previewFrame=0;
     if(gesture&&!state.busy&&!state.paused){
       const g=gesture,p=applyDragPreview(g,g.dx,g.dy);
-      if(shouldCommitEarly(p)&&$('inspectMed').getAttribute('aria-pressed')!=='true')commitDrag(g,p);
+      if(shouldCommitEarly(p)&&$('inspectMed').getAttribute('aria-pressed')!=='true')commitDrag(g,p,true);
     }
   });
 });
-function commitDrag(g,p){
+function commitDrag(g,p,early=false){
+ if(early)earlyPointer=g.id;
  const before=positions([g.index,p.destination]);
  lastSwipe=performance.now();gesture=null;clearDragPreview();
  if($('board').hasPointerCapture?.(g.id))$('board').releasePointerCapture(g.id);
  void move(g.index,p.destination,before);
 }
+// Prevent a very long held swipe from becoming an extra click after the cascade.
+for(const type of ['pointerup','pointercancel'])document.addEventListener(type,e=>{if(e.pointerId===earlyPointer){lastSwipe=performance.now();earlyPointer=null;}},true);
 $('board').addEventListener('pointercancel', () => cancelGesture());
 $('board').addEventListener('lostpointercapture', e => { if(gesture?.id===e.pointerId)cancelGesture(); });
 $('board').addEventListener('pointerup', e => {
