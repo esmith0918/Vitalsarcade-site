@@ -9,6 +9,8 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.CookieManager;
@@ -30,7 +32,7 @@ public final class MainActivity extends Activity {
     private static final String ENTRY = "https://" + ORIGIN + "/assets/index.html";
     // The bundled game is a module script: its AudioContext ("audio") is not a global,
     // so native code cannot reach it by name. This shim runs before the game and only
-    // records each AudioContext the page creates. The v1.8 HTML is not modified.
+    // records each AudioContext the page creates. The game owns its sound preference.
     private static final String AUDIO_SHIM = "(function(){if(window.__pcAudio)return;var l=[];"
         + "Object.defineProperty(window,'__pcAudio',{value:l});"
         + "['AudioContext','webkitAudioContext'].forEach(function(n){var O=window[n];if(!O)return;"
@@ -42,6 +44,8 @@ public final class MainActivity extends Activity {
         + "try{if(c.state==='running'){var p=c.suspend();if(p&&p.catch)p.catch(function(){});}}catch(e){}});}catch(e){}";
     private WebView game;
     private boolean exitDialogShowing;
+    private boolean foreground;
+    private long lastHaptic;
 
     @Override public void onCreate(Bundle previous) {
         super.onCreate(previous);
@@ -83,6 +87,32 @@ public final class MainActivity extends Activity {
             WebViewCompat.addDocumentStartJavaScript(game, AUDIO_SHIM,
                 Collections.singleton("https://" + ORIGIN));
         }
+        // Origin-scoped messages: only a small set of haptic cues, never arbitrary native actions.
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
+            WebViewCompat.addWebMessageListener(game, "PharmaNative",
+                Collections.singleton("https://" + ORIGIN),
+                (view, message, sourceOrigin, isMainFrame, replyProxy) -> {
+                    if (!foreground || !isMainFrame || !"https".equals(sourceOrigin.getScheme())
+                        || !ORIGIN.equals(sourceOrigin.getHost())) return;
+                    String cue;
+                    try { cue = message.getData(); } catch (RuntimeException ignored) { return; }
+                    if (cue == null) return;
+                    int effect;
+                    switch (cue) {
+                        case "match": effect = HapticFeedbackConstants.CLOCK_TICK; break;
+                        case "chain":
+                        case "power":
+                        case "win": effect = Build.VERSION.SDK_INT >= 30
+                            ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.LONG_PRESS; break;
+                        default: return;
+                    }
+                    long now = SystemClock.elapsedRealtime();
+                    if (now - lastHaptic < 60) return;
+                    lastHaptic = now;
+                    // Respect the device's own touch feedback preference.
+                    view.performHapticFeedback(effect);
+                });
+        }
         game.setWebViewClient(new WebViewClientCompat() {
             @Override public void onPageStarted(WebView view, String url, Bitmap favicon) {
                 // Fallback for older WebView builds; the shim ignores a second run.
@@ -123,8 +153,11 @@ public final class MainActivity extends Activity {
         boolean approved = "https".equals(uri.getScheme()) && host != null
             && (host.equals("vitalsarcade.com") || host.equals("dailymed.nlm.nih.gov")
                 || host.equals("www.ncbi.nlm.nih.gov") || host.equals("pmc.ncbi.nlm.nih.gov")
+                || host.equals("pubchem.ncbi.nlm.nih.gov") || host.equals("medlineplus.gov")
+                || host.equals("www.fda.gov") || host.equals("www.nhlbi.nih.gov")
                 || host.equals("tally.so"));
-        if (userGesture && approved) {
+        if (userGesture && approved && uri.getUserInfo() == null
+            && (uri.getPort() == -1 || uri.getPort() == 443)) {
             try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); }
             catch (Exception ex) { Toast.makeText(this, "No browser is available.", Toast.LENGTH_SHORT).show(); }
         }
@@ -157,6 +190,7 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onPause() {
+        foreground = false;
         saveCurrentRun();
         if (game != null) {
             game.evaluateJavascript(AUDIO_SUSPEND, null);
@@ -167,6 +201,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        foreground = true;
         if (game != null) {
             game.onResume();
         }
