@@ -1,0 +1,42 @@
+const {chromium}=require('playwright');const L=require('./lib.cjs');const fs=require('fs');const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
+const seed=()=>{let s=12345;Math.random=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}};
+const hooks=()=>{window.__vib=[];navigator.vibrate=p=>{window.__vib.push(p);return true};window.__ac=[];const O=window.AudioContext;window.AudioContext=function(o){const c=o===undefined?new O():new O(o);window.__ac.push(c);return c};window.AudioContext.prototype=O.prototype;window.__osc=0;const co=O.prototype.createOscillator;O.prototype.createOscillator=function(){window.__osc++;return co.call(this)};const cb=O.prototype.createBufferSource;O.prototype.createBufferSource=function(){window.__osc++;return cb.call(this)}};
+async function boot(b,{world='',init=[],media}={}){const ctx=await b.newContext({...L.S23,viewport:{width:384,height:760},...(media?{reducedMotion:'reduce'}:{})});const page=await ctx.newPage();const log=[];L.watch(page,log);for(const f of init)await page.addInitScript(f);await page.goto(L.url+world);await page.waitForFunction(()=>document.querySelectorAll('#board .tile').length===32);return {ctx,page,log,cdp:await ctx.newCDPSession(page)}}
+const busyDone=async(page)=>{const t0=Date.now();let prev='',stable=0;while(Date.now()-t0<25000){const s=await page.evaluate(()=>{const b=document.getElementById('board');return [...b.querySelectorAll('.tile')].map(x=>x.dataset.index+':'+x.dataset.uid).sort().join(',')+'|'+document.getAnimations().filter(a=>a.playState==='running'&&a.effect?.target&&b.contains(a.effect.target)).length+'|'+b.querySelectorAll('.matching,.swept').length});if(s===prev&&s.endsWith('|0|0')){if(++stable>=2)return Date.now()-t0-200}else stable=0;prev=s;await page.waitForTimeout(100)}return -1};
+async function firstTurn(b,label,setup,media){const {ctx,page,log,cdp}=await boot(b,{init:[seed,hooks],media});if(setup)await page.evaluate(setup);await page.tap('#play');await page.waitForTimeout(1200);const out=[];
+ for(let i=0;i<4;i++){const bd=await L.board(page);const mv=L.moves(bd).sort((a,c)=>c.s-a.s||a.a-c.a)[0];await L.swipe(cdp,bd[mv.a].r.slice(0,2),bd[mv.c].r.slice(0,2));const ms=await busyDone(page);out.push(ms+'ms '+await page.evaluate(()=>(document.getElementById('message').textContent.match(/Chain ×\d+/)||['×1'])[0]))}
+ const st=await page.evaluate(()=>({reduced:document.getElementById('reducedMotion').checked,party:document.querySelectorAll('.partyRain').length,vib:window.__vib.length,ac:window.__ac.map(c=>c.state),osc:window.__osc,score:document.getElementById('score').textContent}));
+ console.log(label.padEnd(34),out.join(' | '),JSON.stringify(st),log.length?log:'');await ctx.close()}
+(async()=>{const {s,url}=await L.serve();L.url=url;const b=await chromium.launch();
+ const click=id=>`document.getElementById('${id}').click()`;
+ await firstTurn(b,'default');
+ await firstTurn(b,'reduce motion (in-game)',click('reducedMotion'));
+ await firstTurn(b,'reduce motion (system setting)',null,true);
+ await firstTurn(b,'combo spotlight on',click('comboSpotlight'));
+ await firstTurn(b,'spotlight + reduce motion',click('comboSpotlight')+';'+click('reducedMotion'));
+ await firstTurn(b,'sound on',click('sound'));
+ await firstTurn(b,'touch feedback on (web vibrate)',click('haptics'));
+ await firstTurn(b,'canvas capsules on',click('canvasCapsules'));
+ // native bridge haptics
+ {const {ctx,page,log,cdp}=await boot(b,{init:[seed,()=>{window.__native=[];window.PharmaNative={postMessage:m=>window.__native.push(m)}}]});await page.evaluate(click('haptics'));await page.tap('#play');await page.waitForTimeout(1200);
+  for(let i=0;i<3;i++){const bd=await L.board(page);const mv=L.moves(bd).sort((a,c)=>c.s-a.s||a.a-c.a)[0];await L.swipe(cdp,bd[mv.a].r.slice(0,2),bd[mv.c].r.slice(0,2));await busyDone(page)}
+  console.log('native haptic cues:',await page.evaluate(()=>window.__native.join(',')),'| haptics option enabled:',await page.evaluate(()=>!document.getElementById('haptics').disabled));await ctx.close()}
+ // no vibrate support
+ {const {ctx,page}=await boot(b,{init:[()=>{delete Navigator.prototype.vibrate}]});console.log('no vibrate API → option disabled:',await page.evaluate(()=>[document.getElementById('haptics').disabled,document.getElementById('hapticsOption').innerText.replace(/\s+/g,' ')]));await ctx.close()}
+ // sound + background
+ {const {ctx,page,cdp}=await boot(b,{init:[seed,hooks]});await page.evaluate(click('sound'));await page.tap('#play');await page.waitForTimeout(1000);const bd=await L.board(page);const mv=L.moves(bd)[0];await L.swipe(cdp,bd[mv.a].r.slice(0,2),bd[mv.c].r.slice(0,2));await busyDone(page);
+  const st1=await page.evaluate(()=>window.__ac.map(c=>c.state));await page.evaluate(()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))});await page.waitForTimeout(300);const st2=await page.evaluate(()=>window.__ac.map(c=>c.state));
+  console.log('audio contexts after a move:',st1,'after going to background:',st2,'run saved:',await page.evaluate(()=>!!localStorage.getItem('pharma-dex-v43:pharma-crush-v40-run')));await ctx.close()}
+ // persistence of options across reload
+ {const {ctx,page}=await boot(b);await page.evaluate(()=>['largeText','reducedMotion','sound','comboSpotlight','haptics'].forEach(i=>document.getElementById(i).click()));await page.reload();await page.waitForFunction(()=>document.querySelectorAll('#board .tile').length===32);console.log('options after reload:',await page.evaluate(()=>Object.fromEntries(['largeText','reducedMotion','sound','comboSpotlight','haptics','focusMode','smartNames'].map(i=>[i,document.getElementById(i).checked]))));await ctx.close()}
+ // input stress
+ {const {ctx,page,log,cdp}=await boot(b,{world:'?world=neural'});await page.tap('#play');await page.waitForTimeout(1200);const box=await page.evaluate(()=>{const r=document.getElementById('board').getBoundingClientRect();return [r.x,r.y,r.width,Math.min(r.height,innerHeight-r.y-4)]});
+  for(let i=0;i<260;i++){const x=box[0]+Math.random()*box[2],y=box[1]+Math.random()*box[3];const d=[[70,0],[-70,0],[0,55],[0,-55]][i%4];if(i%9===0){await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1},{x:x+40,y:y+40,id:2}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})}else await L.swipe(cdp,[x,y],[x+d[0],y+d[1]]);await page.waitForTimeout(30+Math.random()*90);if(await page.evaluate(()=>!document.getElementById('result').hidden)){await page.evaluate(()=>document.getElementById('replay').click());await page.waitForTimeout(500)}}
+  const ms=await busyDone(page);const bd=await L.board(page);console.log('input stress: settled in',ms,'ms; tiles',bd.length,'; unknown tiles',bd.filter(t=>!t.k).length,'; legal moves',L.moves(bd).length,'; errors',log);await ctx.close()}
+ // axe + tiny fonts
+ {const {ctx,page}=await boot(b);const run=async name=>{await page.evaluate(axe);const r=await page.evaluate(async()=>{const r=await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag22aa']});return r.violations.map(v=>v.impact+' '+v.id+' ×'+v.nodes.length+' e.g. '+v.nodes[0].target.join(' ').slice(0,70))});console.log('axe '+name+':',r.length?'\n   '+r.join('\n   '):'no violations')};
+  await run('home/map');await page.tap('#play');await page.waitForTimeout(1300);await run('play');
+  console.log('text under 12px on play screen:',await page.evaluate(()=>{const o={};for(const e of document.querySelectorAll('body *')){if(!e.checkVisibility?.()||!e.childNodes.length)continue;if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const f=parseFloat(getComputedStyle(e).fontSize);if(f<12)o[(e.id||e.className||e.tagName)+'@'+f]=(e.textContent||'').trim().slice(0,18)}return o}));
+  await page.evaluate(()=>document.getElementById('pauseRun').click());await page.waitForTimeout(400);await run('pause dialog');await page.screenshot({path:'shots/50-pause.png'});await page.evaluate(()=>document.getElementById('resumePause').click());
+  await page.evaluate(()=>document.getElementById('openDex').click());await page.waitForTimeout(400);await page.evaluate(()=>document.querySelector('#dexList button').click());await page.waitForTimeout(500);await run('dex card');await page.screenshot({path:'shots/51-dex-card.png'});await ctx.close()}
+ await b.close();s.close()})();
