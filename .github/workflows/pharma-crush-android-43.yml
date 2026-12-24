@@ -1,0 +1,51 @@
+name: Pharma Crush Android v4.3 Alpha
+on:
+  push:
+    branches: [pharma-crush/android-v4.3]
+    paths:
+      - native/pharma-crush-android/**
+      - .github/workflows/pharma-crush-android-43.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  debug-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: native/pharma-crush-android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Install required Android platform
+        run: |
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+      - name: Validate game and native contract
+        run: |
+          node tests/v43-regression.cjs
+          node tests/android43.test.cjs
+      - name: Compile and lint debug app
+        run: gradle --no-daemon :app:assembleDebug :app:lintDebug
+      - name: Prepare verified APK
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/Pharma-Crush-v4.3-Android-Alpha.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose dist/Pharma-Crush-v4.3-Android-Alpha.apk
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging dist/Pharma-Crush-v4.3-Android-Alpha.apk > dist/badging.txt
+          head -n 12 dist/badging.txt
+          (cd dist && sha256sum Pharma-Crush-v4.3-Android-Alpha.apk > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pharma-Crush-v4.3-Android-Alpha
+          path: native/pharma-crush-android/dist/
+          if-no-files-found: error
