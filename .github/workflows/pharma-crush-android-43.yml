@@ -27,9 +27,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14.3'
-      - name: Install required Android platform
-        run: |
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+      - name: Provision Android SDK and required platform
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools platforms;android-36 build-tools;36.0.0
       - name: Validate game and native contract
         run: |
           node tests/v43-regression.cjs
