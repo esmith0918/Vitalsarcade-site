@@ -1,0 +1,109 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Vital Strike • Vitals Arcade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#040913;color:white;font:16px system-ui;display:grid;place-items:center;height:100dvh}main{position:relative;width:min(100vw,52.63dvh);aspect-ratio:10/19;overflow:hidden;container-type:inline-size;background:#091023}canvas{width:100%;height:100%;touch-action:none}section{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center;background:#060c20ce;padding:6%;gap:3cqw}section.home{justify-content:flex-start;padding-top:17%;background:linear-gradient(#05091baa,transparent 53%,#05091bdd 75%)}[hidden]{display:none}button{font:bold 4cqw system-ui;color:white;background:#112940;border:1px solid #406485;border-radius:14px;padding:3cqw;width:100%;cursor:pointer}button:hover{border-color:white}button:first-of-type{background:#39f4a1;color:#051921;border:none;box-shadow:0 4px #118c70;font-size:5cqw}h1{margin:0;font:italic 1000 11cqw/.94 system-ui;letter-spacing:-.05em;text-transform:uppercase;text-shadow:0 5px #15416a}b{color:#ffd166;letter-spacing:.17em;font-size:3.3cqw}em{display:block;color:#39f4a1;font-size:18cqw}p{margin:1cqw 0;font-size:4cqw;line-height:1.5;color:#d7edff}.home p{margin-top:auto}small{font-weight:500;display:block;font-size:3.5cqw}nav{position:absolute;right:2%;top:1%;display:flex;gap:1cqw}nav button,nav button:first-of-type{width:11cqw;height:11cqw;padding:0;background:#10213d;color:white;border:1px solid #477686;box-shadow:none;font-size:4cqw}a{color:#afcedf;font-size:3.5cqw}
+</style>
+<main><canvas width=800 height=1520 aria-label="Bloodstream Assault"></canvas><nav hidden><button aria-label="Toggle effects">FX</button><button aria-label="Pause">Ⅱ</button></nav><section></section></main>
+<script>
+const $=s=>document.querySelector(s),screen=$('canvas'),c=screen.getContext('2d'),panel=$('section'),nav=$('nav'),M='#39f4a1',Y='#ffd166',C='#55c9f4',R='#ff6978',pi=Math.PI;
+c.scale(2,2)
+let mode='home',time=0,t=0,w=0,x,y,hp,score,combo,charge,power,guard,gun,rate,spread,clock,foes=[],shots=[],bad=[],bits=[],keys={},drag,ac,fx=true,best=0;
+try{best=+localStorage.vs01||0}catch{}
+function sound(f,end,len=.09){
+ if(!fx||!ac)return
+ let o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime;o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,a+len);g.gain.value=.045;g.gain.exponentialRampToValueAtTime(.001,a+len);o.connect(g).connect(ac.destination);o.start();o.stop(a+len)
+}
+function menu(state,title,desc,options){
+ mode=state;drag=null;keys={};nav.hidden=true;panel.hidden=false;panel.className=state==='home'?'home':''
+ panel.innerHTML='<b>VITALS ARCADE　 /　 01</b><h1>'+title+'</h1><b>BLOODSTREAM ASSAULT</b><p>'+desc+'</p>'
+ for(let [name,fn] of options){let b=document.createElement('button');b.innerHTML=name;b.onclick=()=>{try{ac??=new AudioContext();ac.resume()}catch{}sound(360,830);fn()};panel.append(b)}
+ if(location.protocol.startsWith('http'))panel.insertAdjacentHTML('beforeend','<a href="../../../#gameList">Back to arcade</a>')
+}
+function home(){menu('home','Vital<em>Strike</em>','Drag to fly • Weapons fire automatically<br>Clear five swarms and the Clot King.<br>Best　'+best,[['LAUNCH　▶',start],['Field guide',guide]])}
+function guide(){menu('guide','Field guide','Red blood cells carry oxygen. They drift safely past you.<br><br>Purple rods split in two like dividing bacteria. Clear them early!<br><br>ATP supplies energy for cell work. Here it speeds up your cannons.<br><br>Ships, weapons and the Clot King are fantasy. Healthy clotting helps stop bleeding.',[['Back',home]])}
+function play(){mode='play';panel.hidden=true;nav.hidden=false}
+function pause(){if(mode==='play')menu('pause','Paused','Drag anywhere or use arrow keys. Dodge pink shots. Every 12 kills triggers Overdrive.',[['Resume',play],['Restart',start],['Hangar',home]])}
+nav.lastChild.onclick=pause;nav.firstChild.onclick=e=>{fx=!fx;e.target.textContent=fx?'FX':'Off'}
+document.onvisibilitychange=()=>{if(document.hidden)pause()};window.onblur=pause
+onkeydown=e=>{if(e.key==='Escape'){if(mode==='pause')play();else pause()}keys[e.key]=1};onkeyup=e=>delete keys[e.key]
+screen.onpointerdown=e=>{if(mode==='play'){screen.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y,e.pointerId]}}
+screen.onpointermove=e=>{if(drag&&drag[4]===e.pointerId){let k=480/screen.clientWidth;x=drag[2]+(e.clientX-drag[0])*k;y=drag[3]+(e.clientY-drag[1])*k;bound()}}
+screen.onlostpointercapture=()=>drag=null
+function bound(){x=Math.max(23,Math.min(377,x));y=Math.max(300,Math.min(696,y))}
+function start(){x=200;y=625;hp=5;score=combo=charge=power=guard=gun=spread=w=t=0;rate=.15;bits=[];next()}
+function next(){
+ w++;clock=0;shots=[];bad=[];foes=[];play()
+ for(let i=0;i<(w===6?1:15);i++){
+ let j=i%5-2,r=Math.floor(i/5),kind=w===6?3:w===1?0:(i+w)%3
+ let life=[2,4,3,110][kind]
+ foes.push({x:200,y:-80,X:200+j*66,Y:[0,130+r*55,108+r*50+(2-Math.abs(j))*29,130+r*62+j*14,125+r*58+Math.abs(j)*22,145+r*60+30*Math.cos(j*2),175][w],kind,i,life,fire:1.7+i*.27,split:kind===1?7+i*.3:Infinity})
+ }}
+function finish(win){best=Math.max(score,best);try{localStorage.vs01=best}catch{}menu('end',win?'Flow restored':'Hull down',score+' points • Best '+best+'<br>Wave '+w+' / 6<br>'+(win?'The red cells are carrying oxygen onward.':'Try sweeping one side clear first.'),[['Fly again',start],['Hangar',home]])}
+function upgrade(){menu('choice','Evolve','Wave '+w+' cleared • Choose a boost for this run.',[['ATP surge<small>Cell energy • 30% faster fire</small>',()=>{rate/=1.3;next()}],['Wing guns<small>Add two angled streams</small>',()=>{spread++;next()}],['Repair<small>Seal hull damage • Restore 3 of 5</small>',()=>{hp=Math.min(5,hp+3);next()}]])}
+function burst(a,col){for(let i=0;i<14;i++)bits.push({x:a.x,y:a.y,v:Math.random()*260-130,u:Math.random()*260-130,l:.42,col})}
+function hit(){if(guard>0)return;guard=1.5;hp--;combo=0;burst({x,y},R);sound(165,34,.28)}
+function update(d){
+ t+=d;clock+=d;guard-=d;power-=d;gun-=d
+ x+=320*d*((keys.ArrowRight||0)-(keys.ArrowLeft||0));y+=320*d*((keys.ArrowDown||0)-(keys.ArrowUp||0));bound()
+ if(gun<=0){gun=rate*(power>0?.57:1);let n=spread+(power>0?2:0);for(let j=-n;j<=n;j++)shots.push({x:x+j*9,y:y-21,v:j*72});sound(740,310,.04)}
+ for(let a of shots){a.y-=645*d;a.x+=a.v*d}
+ for(let a of bad){a.y+=a.u*d;a.x+=a.v*d;if(Math.hypot(x-a.x,y-a.y)<16){hit();a.y=900}}
+ for(let a of bits){a.x+=a.v*d;a.y+=a.u*d;a.l-=d}
+ bits=bits.filter(a=>a.l>0)
+ for(let a of foes.slice()){
+ let boss=a.kind===3,k=clock-a.i*.045
+ a.x=a.X+(boss?122:29)*Math.sin(k*(boss?1:1.55)+a.i*.18)
+ a.y=a.Y-Math.max(0,1-k)**2*410+10*Math.sin(k*3)
+ if(!boss&&a.kind===2)a.y+=305*Math.max(0,Math.sin(k*1.4+a.i))**6
+ if(clock>a.split){a.split=Infinity;a.life=2;foes.push({...a,X:a.X+(a.X>200?-29:29),Y:a.Y+35,fire:clock+2})}
+ if(clock>a.fire&&a.y<y-35){
+ let count=boss?(a.life<55?3:2):0,angle=Math.atan2(x-a.x,y-a.y)
+ for(let j=-count;j<=count;j++){let b=angle+j*.31;bad.push({x:a.x,y:a.y,v:155*Math.sin(b),u:155*Math.cos(b)})}
+ a.fire=clock+(boss?.99:4.8)
+ }
+ if(Math.hypot(x-a.x,y-a.y)<26)hit()
+ for(let s of shots)if(s.y>0&&Math.hypot(s.x-a.x,s.y-a.y)<(boss?59:20)){
+ s.y=-99;a.flash=.085;if(--a.life<=0){burst(a,boss?Y:M);sound(240,52,.15);score+=boss?5000:100+10*++combo;if(++charge===12){charge=0;power=5;sound(260,1600,.5)}break}}
+ a.flash=(a.flash||0)-d
+ }
+ shots=shots.filter(a=>a.y>0);bad=bad.filter(a=>a.y<780&&a.x>-10&&a.x<410);foes=foes.filter(a=>a.life>0)
+ if(hp<=0)finish(false);else if(!foes.length){if(w===6)finish(true);else if(w===2||w===4)upgrade();else next()}
+}
+function oval(x,y,r,h,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,r,h,0,0,pi*2);c.fill()}
+function poly(col,...p){c.fillStyle=col;c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();c.fill()}
+function label(s,x,y,col='white',size=14){c.fillStyle=col;c.font='bold '+size+'px system-ui';c.textAlign='center';c.fillText(s,x,y)}
+function ship(X,H,z){
+ c.save();c.translate(X,H);c.scale(z,z)
+ for(let j of [-1,1]){c.save();c.scale(j,1)
+ poly('#18b8d7',5,10,12,35+6*Math.sin(time*25),18,10);poly('white',8,10,12,25,15,10)
+ poly('#186898',3,-14,19,-7,33,19,4,11);poly(C,4,-12,18,-7,30,14,11,5);poly('#ccffff',9,-9,17,-6,25,7)
+ poly(M,18,11,21,-17,25,13);c.restore()}
+ poly('#e6ffff',0,-33,12,-6,10,16,0,23,-10,16,-12,-6);poly('#26ad99',0,-31,0,22,10,15,12,-5);oval(0,-5,7,13,'#082446');oval(-1,-8,4,8,C);oval(-2,-11,2,4,'white');c.restore()
+}
+function enemy(a){
+ c.save();c.translate(a.x,a.y);let k=a.kind
+ if(k===3){for(let i=0;i<12;i++){c.rotate(pi/6);oval(0,39,19,20,i%2?'#b02b53':'#f05a63');oval(2,48,7,4,'#ff9d83')}oval(0,0,43,43,'#6d123a');oval(0,0,30,29,R);oval(0,0,19,19,Y)}
+ else if(k===1){c.rotate(.45*Math.sin(time*3+a.i));oval(0,0,13,21,'#a861ed');oval(-2,-2,10,16,'#e7a1ff');for(let j=-1;j<=1;j++)oval(j*3,j*8,4,4,'#862bb1')}
+ else if(k===2){poly(Y,-20,-16,0,-5,20,-16,10,9,0,21,-10,9);oval(0,0,9,8,'#f37c23')}
+ else{c.rotate(time);for(let i=0;i<9;i++){c.rotate(pi*2/9);oval(0,13,3,6,M)}oval(0,0,13,13,'#139d85');oval(-2,-2,10,10,'#9cf764')}
+ if(k!==1){oval(0,1,7,7,'#16203a');oval(1,2,3,3,'white')}
+ if(a.flash>0)oval(0,0,k===3?33:14,k===3?33:14,'#ffffff88');c.restore()
+}
+let grad=c.createLinearGradient(0,0,400,0);['#841e43','#271337','#090f28','#151333','#801c42'].forEach((v,i)=>grad.addColorStop(i/4,v))
+function draw(){
+ c.fillStyle=grad;c.fillRect(0,0,400,760)
+ for(let i=0;i<125;i++){let h=(i*153+time*(28+i%7*9))%850-45,u=200+Math.sin(i*42.3)*194+9*Math.sin(h/108+time)
+ if(i<22){c.save();c.translate(u,h);c.rotate(i+time*.28);c.globalAlpha=.25+i%4*.08;let r=10+i%5*5;oval(0,0,r,r*.65,'#e33255');oval(0,0,r*.62,r*.34,'#8e173e');oval(0,-r*.48,r*.48,1.6,'#ffafa7');c.restore()}else oval(u,h,1,1,'#ffdafa66')}
+ if(mode==="home"){ship(200,390+7*Math.sin(time*2),2.42);return}
+ if(mode==='guide')return
+ foes.forEach(enemy)
+ for(let a of shots){oval(a.x,a.y,4,12,power>0?Y:M);oval(a.x,a.y,1.6,9,'white')}
+ for(let a of bad){oval(a.x,a.y,9,9,'#ff286055');oval(a.x,a.y,6,6,'#ff3268');oval(a.x,a.y,3,3,'white')}
+ for(let a of bits)oval(a.x,a.y,8*a.l,8*a.l,a.col)
+ if(guard>0)oval(x,y,37,37,'#55c9f455');ship(x,y,.88)
+ c.fillStyle='#080f25ef';c.fillRect(0,0,400,58);label(String(score).padStart(6,'0'),57,35,Y,21);label('WAVE  '+w+' / 6',193,33)
+ if(w===6&&foes.length){c.fillStyle=R;c.fillRect(0,58,400*foes[0].life/110,6)}
+ if(clock<1.55)label(['','VIRAL SWARM','SPLITTERS','DIVE ATTACK','DOUBLE BACK','FINAL SWARM','THE CLOT KING'][w],200,375,Y,22)
+ c.fillStyle='#080f25';c.fillRect(0,724,400,36);label('♥ '+hp,34,748,R,18);label(power>0?'OVERDRIVE':'CHARGE '+charge+'/12',190,747,M);label('×'+combo,350,748,Y,18)
+}
+let last=0;function frame(ms){let d=Math.min(.04,(ms-last)/1000);last=ms;if(mode!=='pause')time+=d;if(mode==='play')update(d);draw();requestAnimationFrame(frame)}home();requestAnimationFrame(frame)
+</script></html>
