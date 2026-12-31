@@ -2516,10 +2516,11 @@ function end46(s,win){
  }
  runSparks=win?s.saved*10+s.done*5:0;
  finish(win);
+ if(!win){const walk=document.createTreeWalker(panel,NodeFilter.SHOW_TEXT);while(walk.nextNode()){const n=walk.currentNode;n.data=n.data.replace(STAGES[stage].hint,['Stay close and move around the infection.','Fly inside a mint arc for triple damage.','Dodge the three red lanes up close for triple damage.','Follow green to the exit.'][s.done])}}
  const title=panel.querySelector('h1,h2');
  const recap=document.createElement('div');
  recap.style.cssText='color:#ffd166;font-weight:bold;font-size:3.7cqw;margin:6px 0';
- recap.textContent=(win?'Extracted':s.hp?'Time expired':'Ship lost')+' · '+s.done+'/3 sites cleared · '+s.saved+' rescued · O₂ +'+s.airCount*750;
+ recap.textContent=s.done+'/3 sites cleared · '+s.saved+' rescued · O₂ +'+s.airCount*750;
  if(title){title.textContent=win?'Deep Branches clear':s.hp?'Extraction missed':'Ship lost';title.after(recap)}else panel.prepend(recap);
  for(const b of panel.querySelectorAll('button'))if(b.textContent.includes('Deep Branches')){b.textContent='Retry rescue';b.onclick=start46}
 }
