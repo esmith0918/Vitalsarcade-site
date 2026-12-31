@@ -1741,13 +1741,13 @@ function draw39(){
  }
  g.fillStyle='#041026ed';g.fillRect(0,0,W,119);g.fillRect(0,704,W,56);
  if(s.branch){for(let i=0;i<3;i++){g.fillStyle=i<s.done?MINT:'#91405b';g.fillRect(16+i*125,109,118,4)}}
- text(s.branch?'Open  '+s.done+'/3':'Rescued  '+s.saved+'/3',16,84,s.branch?(s.done?MINT:CORAL):GOLD,16,'left');text(s.branch?'HP':'Hull',149,84,INK,14,'left');for(let i=0;i<5;i++){g.fillStyle=i<s.hp?(s.hp===1?CORAL:MINT):'#30415a';g.fillRect(187+i*17,72,13,12)}text((60-t).toFixed(1)+' s',382,85,t>=55?GOLD:MINT,22,'right');
+ text(s.branch?'Clear  '+s.done+'/3':'Rescued  '+s.saved+'/3',16,84,s.branch?(s.done?MINT:CORAL):GOLD,16,'left');text(s.branch?'HP':'Hull',149,84,INK,14,'left');for(let i=0;i<5;i++){g.fillStyle=i<s.hp?(s.hp===1?CORAL:MINT):'#30415a';g.fillRect(187+i*17,72,13,12)}text((60-t).toFixed(1)+' s',382,85,t>=55?GOLD:MINT,22,'right');
  g.fillStyle='#233656';g.fillRect(16,99,368,5);g.fillStyle=t>=55?GOLD:MINT;g.fillRect(16,99,368*(1-t/60),5);
  text(s.branch?kit46[s.weapon]:guns41[gun41],16,738,colors41[s.weapon??gun41],16,'left');
  if(s.branch)text('O₂ '+s.airCount+'/3',192,738,'#82eaff',15);
  text(s.branch?s.saved+' RESCUED  /  3':s.kills+' CLEARED',382,738,GOLD,15,'right');
  if(s.branch&&s.t>=0&&!(s.until>s.t)){
- const msg=s.riding?(s.goal.gate?'FLOW BOOST  ›  EXIT':'FLOW BOOST  ›  NEXT NEST'):s.contact?'BLOCKED  ·  STRAFE TO DODGE':s.goal.gate?'GREEN GATE   /   EXTRACT':Math.hypot(px-s.goal.x,py-s.goal.y)<196?'IN RANGE   /   DODGE & FIRE':'FOLLOW PINK   /   CLOSE IN';
+ const msg=s.riding?(s.goal.gate?'FLOW BOOST  ›  EXIT':'FLOW BOOST  ›  NEXT SITE'):s.contact?'BLOCKED  ·  STRAFE TO DODGE':s.goal.gate?'GREEN GATE   /   EXTRACT':Math.hypot(px-s.goal.x,py-s.goal.y)<196?'CLEAR THE INFECTION':'FOLLOW PINK   /   CLOSE IN';
  g.fillStyle='#041026dd';g.fillRect(51,651,298,36);text(msg,200,675,s.goal.gate?MINT:'white',16)
  }else if(s.until>s.t||s.chain>=3&&s.t-s.lastKill<.65){
  const msg=s.until>s.t?s.note:'CHAIN  × '+s.chain;
@@ -2225,7 +2225,7 @@ function intro() {endPractice();jaw=null;cpIndex=-1;cpo=null;
 }
 function pause() {
   if (mode !== 'play') return; persist(); mode = 'pause'; syncMusic();
-  if(swarm38?.branch)return showPanel('Deep Branches','Pink arrow · clear nests. Gold · rescue. Green · exit.',[['Resume',resume],['Retry rescue',()=>start46(swarm38.demo?swarm38.weapon:undefined)],['Headquarters',intro]]);
+  if(swarm38?.branch)return showPanel('Deep Branches','Pink · clear infection. Blue · bonus. Gold · rescue. Green · exit.',[['Resume',resume],['Retry rescue',()=>start46(swarm38.demo?swarm38.weapon:undefined)],['Headquarters',intro]]);
   if(swarm38?.free)return showPanel('Flight paused','Hold to fly. Release to coast.',[['Resume',resume],['Restart flight',start39],['Leave for Body Explorer',map42],['Change steering · restart',()=>{endPractice();brief39()}],['Headquarters',intro]]);
   if(swarm38)return showPanel('Ambush paused','Drag to dodge. Your ship aims automatically.',[['Resume',resume],['Restart ambush',start38],['Headquarters',intro]]);
   if(drill35)return showPanel('Flight Academy','Line up under the enemies. Dodge their shots.',[['Resume',resume],['Restart wave',train35],...(next23()===0?[['Skip to mission 1',()=>{endPractice();mission45()}]]:[]),['Headquarters',intro]]);
@@ -2442,8 +2442,8 @@ function airway47(s){
 function brief46(back){
  const k=SHIPS.findIndex(q=>q.id===save.ship);
  transmission('Deep Branches','05 / OXYGEN FRONTIER',
- 'The Titan left three nests behind. Follow the pink arrow and stay close. Your '+kit46[k]+' fires on its own.',
- 'Break three seals. Ride mint for speed or grab blue O₂ for +750. Gold rescues grant upgrades. Reach the green exit in time.',
+ 'The Titan infected three airway sites. Follow the pink arrow and stay close. Your '+kit46[k]+' fires on its own.',
+ 'Clear the infection. Ride mint for speed or grab blue O₂ for +750. Gold rescues grant upgrades. Reach the green exit in time.',
  [['Launch rescue · 60s',start46],['Classic waves',()=>beginNode(4)],['Back',back]])
 }
 function start46(test){
@@ -2455,21 +2455,21 @@ function start46(test){
  s.branch=true;s.airCount=0;s.flow48=0;s.weapon=SHIPS.findIndex(q=>q.id===save.ship);s.damage=0;s.done=0;s.nextSOS=4;
  const turn=Math.random()<.5?-1:1;
  s.sites=[[0,-284],[650*turn,-100],[-350*turn,490],[0,0]].map(([x,y],i)=>({x,y,gate:i===3,life:42,dx:0,dy:0,speed:0}));
- s.goal=s.sites[0];nodeName.textContent='05   /   DEEP BRANCHES';say('Follow the pink arrow. Stay near each nest to fire.')
+ s.goal=s.sites[0];nodeName.textContent='05   /   DEEP BRANCHES';say('Follow the pink arrow. Stay close to each infection site to fire.')
 }
 function end46(s,win){
  const pts=s.airCount*750+s.done*1000+s.saved*500+s.kills*25+(win?Math.max(0,Math.floor(60-s.t))*50:0);
  swarm38=null;drag=null;keys={};px=200;py=620;hp=s.hp;hitsTaken=s.damage;score=pts;bestCombo=s.best;
  if(s.demo){
  endPractice();mode='runover';navbar.classList.remove('play');syncMusic();
- return showPanel(win?'Extracted':s.hp?'Time expired':'Ship lost',pip25(win?'star':'sincere')+'<strong>'+kit46[s.weapon]+' · '+pts+' points</strong><br>'+s.done+'/3 nests · '+s.saved+' rescued · '+s.kills+' kills<br>O₂ bonus · +'+s.airCount*750+' points', [['Fly again',()=>start46(s.weapon)],['Switch ship',trial46],['Headquarters',intro]],'Practice · Campaign progress unchanged')
+ return showPanel(win?'Extracted':s.hp?'Time expired':'Ship lost',pip25(win?'star':'sincere')+'<strong>'+kit46[s.weapon]+' · '+pts+' points</strong><br>'+s.done+'/3 sites cleared · '+s.saved+' rescued · '+s.kills+' kills<br>O₂ bonus · +'+s.airCount*750+' points', [['Fly again',()=>start46(s.weapon)],['Switch ship',trial46],['Headquarters',intro]],'Practice · Campaign progress unchanged')
  }
  runSparks=win?s.saved*10+s.done*5:0;
  finish(win);
  const title=panel.querySelector('h1,h2');
  const recap=document.createElement('div');
  recap.style.cssText='color:#ffd166;font-weight:bold;font-size:3.7cqw;margin:6px 0';
- recap.textContent=(win?'Extracted':s.hp?'Time expired':'Ship lost')+' · '+s.done+'/3 nests · '+s.saved+' rescued · O₂ +'+s.airCount*750;
+ recap.textContent=(win?'Extracted':s.hp?'Time expired':'Ship lost')+' · '+s.done+'/3 sites cleared · '+s.saved+' rescued · O₂ +'+s.airCount*750;
  if(title){title.textContent=win?'Deep Branches clear':s.hp?'Extraction missed':'Ship lost';title.after(recap)}else panel.prepend(recap);
  for(const b of panel.querySelectorAll('button'))if(b.textContent.includes('Deep Branches')){b.textContent='Retry rescue';b.onclick=start46}
 }
@@ -2499,14 +2499,14 @@ function draw46(s,ring){
  for(let j=0;j<8;j++){let u=j*Math.PI/4+(reduced?0:s.t*.32);oval(x+34*Math.cos(u),y+34*Math.sin(u),10,10,'#bc3355')}
  g.save();g.translate(x,y);foeArt('spirals',56,{flash:q.flash>s.t?1:0},false);g.restore();
  g.fillStyle='#230e29';g.fillRect(x-42,y-65,84,9);g.fillStyle=c;g.fillRect(x-42,y-65,84*q.life/42,9);
- text('NEST 0'+(s.done+1),x,y-74,'white',16)
+ text('INFECTION 0'+(s.done+1),x,y-74,'white',16)
  }
  if(r>104){g.save();g.translate(px+110*Math.cos(a),py+110*Math.sin(a));g.rotate(a);poly(c,16,0,-10,-12,-5,0,-10,12);g.restore()}
 }
 function trial46(){
  endPractice();region=0;
  transmission('Deep Branches','PRACTICE  /  CHOOSE A SHIP',
- 'Follow pink. Stay close to break each nest. Ride mint for speed or detour to blue O₂ for +750. Finish at the green exit.',
+ 'Clear the infection. Follow pink and stay close to each of the three sites. Ride mint for speed or detour to blue O₂ for +750. Finish at the green exit.',
  '60 seconds. Practice leaves campaign progress unchanged.',
  [...kit46.map((name,i)=>[SHIPS[i].name+'  ·  '+name,()=>start46(i)]),['Headquarters',intro]])
 }
