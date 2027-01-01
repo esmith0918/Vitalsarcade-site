@@ -5687,7 +5687,7 @@ $('#bPause').onclick = e => { mode === 'pause' ? resume() : pause(); };
 $('#bRestart').onclick = e => { audio(); if (inGame()) { commitScore(); restart19(); } e.currentTarget.blur(); };
 $('#bMute').onclick = e => { muted = !muted; e.currentTarget.setAttribute('aria-pressed', muted); syncMusic(); if (!muted) { audio(); tone(500, 800); } e.currentTarget.blur(); };
 $('#bMotion').onclick = e => { reduced = !reduced; document.body.classList.toggle('rm', reduced); e.currentTarget.setAttribute('aria-pressed', reduced); e.currentTarget.blur(); };
-navBtns.find(b => b.dataset.go === 'board').hidden = !LEADERBOARD; document.title = GAME_NAME+' • Headquarters v0.99.49 (experimental)';
+navBtns.find(b => b.dataset.go === 'board').hidden = !LEADERBOARD; document.title = GAME_NAME+' • Headquarters v0.99.54T (experimental)';
 $('#bMotion').setAttribute('aria-pressed', reduced); document.body.classList.toggle('rm', reduced);
 // A touch pointerup activates a control even when the browser suppresses
 // a synthesized click after a canvas drag. Click remains for mouse/keyboard.
